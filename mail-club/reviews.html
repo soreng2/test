@@ -85,7 +85,7 @@
         <span class="t-en">Letters back.</span><span class="t-ko">받은 편지들.</span>
       </h1>
       <p class="lead">
-        <span class="t-en">A sentence from the people who opened the envelope. What arrived, what stayed on the desk.</span><span class="t-ko">봉투를 뜯은 분들이 보내준 짧은 기록. 무엇이 도착했고, 무엇이 책상에 남았는지.</span>
+        <span class="t-en">A sentence from the people who opened the envelope. What arrived, what stayed on the desk.</span><span class="t-ko">봉투를 연 분들이 들려준 짧은 이야기. 무엇이 도착했고, 무엇이 책상에 남았는지.</span>
       </p>
     </div>
   </section>
@@ -103,8 +103,8 @@
       <noscript>
         <div class="empty">
           <div class="empty__mark"></div>
-          <p class="h3">아직 도착한 후기가 없습니다</p>
-          <p class="lead">후기 목록은 자바스크립트를 켜면 보입니다. 후기는 <a class="link-u" href="mailto:mon.mut.friends@gmail.com">메일</a>로도 보내실 수 있습니다.</p>
+          <p class="h3">아직 도착한 후기가 없어요</p>
+          <p class="lead">후기 목록은 자바스크립트를 켜면 볼 수 있어요. 후기는 <a class="link-u" href="mailto:mon.mut.friends@gmail.com">메일</a>로 보내셔도 괜찮아요.</p>
         </div>
       </noscript>
     </div>
@@ -115,9 +115,9 @@
     <div class="wrap">
       <div class="sec__head">
         <p class="label"><span class="t-en">Write a review</span><span class="t-ko">후기 남기기</span></p>
-        <h2 class="h2"><span class="t-en">One sentence is enough.</span><span class="t-ko">한 문장이면 충분합니다.</span></h2>
+        <h2 class="h2"><span class="t-en">One sentence is enough.</span><span class="t-ko">한 문장이면 충분해요.</span></h2>
         <p class="lead" style="font-size:14px">
-          <span class="t-en">Every note is read before it goes up. If you would rather send a photograph too, write to me by email.</span><span class="t-ko">남겨주신 글은 확인한 뒤에 올라갑니다. 사진도 함께 보내고 싶다면 메일로 보내주세요.</span>
+          <span class="t-en">Every note is read before it goes up. If you would rather send a photograph too, write to me by email.</span><span class="t-ko">남겨주신 글은 확인한 뒤에 올라가요. 사진도 함께 보내고 싶다면 메일로 보내주세요.</span>
         </p>
       </div>
 
@@ -147,7 +147,7 @@
         <div class="field field--full">
           <label class="field__l" for="rBody"><span class="t-en">Your note</span><span class="t-ko">후기 내용</span></label>
           <textarea id="rBody" name="comment" required></textarea>
-          <p class="field__h"><span class="t-en">Korean or English, either is fine.</span><span class="t-ko">한국어·영어 모두 괜찮습니다.</span></p>
+          <p class="field__h"><span class="t-en">Korean or English, either is fine.</span><span class="t-ko">한국어로도, 영어로도 괜찮아요.</span></p>
         </div>
         <div class="form__foot">
           <button class="btn" type="submit" id="revSend">
@@ -169,7 +169,7 @@
     <div class="ftr__top">
       <div>
         <p class="brand brand--big">Other than Works Mail Club</p>
-        <p class="ftr__note"><span class="t-en">A monthly paper letter from Korea.</span><span class="t-ko">한국에서 보내는 매달의 종이 편지.</span></p>
+        <p class="ftr__note"><span class="t-en">A monthly paper letter from Korea.</span><span class="t-ko">매달 한 통, 한국에서 보내는 종이 편지.</span></p>
       </div>
       <div class="ftr__links">
         <a href="index.html"><span class="t-en">About</span><span class="t-ko">소개</span></a>
@@ -280,13 +280,13 @@ function langMeta(lang) {
       emptyBox.innerHTML = '';
       var d = el('div', 'empty');
       d.appendChild(el('div', 'empty__mark'));
-      d.appendChild(both('p', 'h3', 'No reviews yet', '아직 도착한 후기가 없습니다'));
+      d.appendChild(both('p', 'h3', 'No reviews yet', '아직 도착한 후기가 없어요'));
       d.appendChild(both('p', 'lead',
         'The first letters are on their way. When a subscriber writes back, their note appears here.',
-        '첫 우편이 가고 있습니다. 구독자분의 답장이 도착하면 이 자리에 하나씩 쌓입니다.'));
+        '첫 우편이 가고 있어요. 구독자분의 답장이 도착하면 이 자리에 하나씩 쌓여요.'));
       emptyBox.appendChild(d);
       countEl.innerHTML = '';
-      countEl.appendChild(both('span', '', 'No reviews yet', '아직 후기가 없습니다'));
+      countEl.appendChild(both('span', '', 'No reviews yet', '아직 후기가 없어요'));
       return;
     }
     list.hidden = false;
@@ -357,16 +357,16 @@ function langMeta(lang) {
         }).then(function () {
           form.reset();
           showNotice('ok', 'Thank you — it is on its way. It appears here once I have read it.',
-                           '감사합니다. 잘 보냈습니다. 확인한 뒤 이 자리에 올라갑니다.');
+                           '감사합니다. 잘 보냈어요. 확인한 뒤 이 자리에 올라가요.');
         }).catch(function () {
           showNotice('err', 'The webhook did not answer. Sending by email instead.',
-                            '전송에 실패했습니다. 대신 메일로 보내드릴게요.');
+                            '보내지 못했어요. 대신 메일 앱을 열어드릴게요.');
           window.location.href = mailLink(d);
         });
       } else {
         window.location.href = mailLink(d);
         showNotice('ok', 'Your mail app should open with the review already written — just press send. If nothing opens, use “Copy the text instead”.',
-                         '메일 앱이 열리면 내용이 미리 적혀 있습니다. 그대로 보내기만 누르시면 됩니다. 아무것도 열리지 않으면 ‘내용 복사하기’를 눌러 주세요.');
+                         '메일 앱이 열리면 내용이 미리 적혀 있어요. 그대로 보내기만 누르면 돼요. 아무것도 열리지 않으면 ‘내용 복사하기’를 눌러 주세요.');
       }
     });
   }
@@ -379,7 +379,7 @@ function langMeta(lang) {
       var text = asText(d);
       var done = function () {
         showNotice('ok', 'Copied. Paste it into a message to ' + MAIL + '.',
-                         '복사했습니다. ' + MAIL + ' 로 보내는 메일에 붙여넣어 주세요.');
+                         '복사했어요. ' + MAIL + ' 로 보내는 메일에 붙여넣어 주세요.');
       };
       try {
         if (navigator.clipboard && navigator.clipboard.writeText) {

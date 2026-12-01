@@ -245,12 +245,33 @@
     } catch (e) { /* no fetch — the button keeps the wording in the page */ }
   }
 
+  /* 사진 설명(alt) — 화면 언어를 따라간다. data-alt-ko 가 적힌 사진만
+     대상이고, JavaScript 가 없으면 페이지에 적힌 alt 그대로 남는다. */
+  function applyLangAlt() {
+    var ko = document.getElementById('lang-ko');
+    var isKo = !!(ko && ko.checked);
+    var list = document.querySelectorAll('img[data-alt-ko]');
+    for (var i = 0; i < list.length; i++) {
+      var img = list[i];
+      if (!img.getAttribute('data-alt-en')) {
+        img.setAttribute('data-alt-en', img.getAttribute('alt') || '');
+      }
+      var en = img.getAttribute('data-alt-en') || '';
+      img.setAttribute('alt', isKo ? (img.getAttribute('data-alt-ko') || en) : en);
+    }
+  }
+
   if (document.readyState === 'loading') {
-    document.addEventListener('DOMContentLoaded', function () { revealReviews(); applyWaitlistCta(); });
+    document.addEventListener('DOMContentLoaded', function () { revealReviews(); applyWaitlistCta(); applyLangAlt(); });
   } else {
     revealReviews();
     applyWaitlistCta();
+    applyLangAlt();
   }
+  document.addEventListener('change', function (e) {
+    var t = e.target;
+    if (t && t.name === 'lang') { applyLangAlt(); }
+  });
 
   w.OTWMC = {
     todaySeoul: todaySeoul,
@@ -269,6 +290,7 @@
     itemsPaired: itemsPaired,
     find: find,
     issueHref: issueHref,
-    revealReviews: revealReviews
+    revealReviews: revealReviews,
+    applyLangAlt: applyLangAlt
   };
 })(window);

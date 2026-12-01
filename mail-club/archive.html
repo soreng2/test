@@ -8,7 +8,7 @@
 <title data-en="Archive — Other than Works Mail Club" data-ko="지난 호 — 아더댄웍스 메일 클럽" id="docTitle">Archive — Other than Works Mail Club</title>
 <meta name="description" id="docDesc"
   data-en="Every past issue of the Other than Works Mail Club — one drawing, printed small, posted from Korea."
-  data-ko="아더댄웍스 메일 클럽의 지난 호 모음. 매달 한 장의 그림을 작게 인쇄해 한국에서 보냅니다."
+  data-ko="아더댄웍스 메일 클럽의 지난 호 모음. 매달 그린 그림 한 장을 작게 인쇄해 한국에서 보내요."
   content="Every past issue of the Other than Works Mail Club — one drawing, printed small, posted from Korea.">
 <link rel="preconnect" href="https://fonts.googleapis.com"><link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
 <link href="https://fonts.googleapis.com/css2?family=Gowun+Batang:wght@400;700&family=Noto+Serif+KR:wght@400;600;700&display=swap" rel="stylesheet">
@@ -85,7 +85,7 @@
         <span class="t-en">Letters already sent.</span><span class="t-ko">이미 보낸 편지들.</span>
       </h1>
       <p class="lead">
-        <span class="t-en">Every issue, photographed before it went to the post office. One drawing, a sticker sheet, a folded note with that month's drawing prompt, one sheet of blank drawing paper, an envelope.</span><span class="t-ko">우체국에 맡기기 전에 찍어 둔 매달의 기록. 그림 한 장, 스티커 시트, 그달의 드로잉 미션이 적힌 접힌 노트, 빈 드로잉 종이 한 장, 그리고 봉투까지.</span>
+        <span class="t-en">Every issue, photographed before it went to the post office. One drawing, a sticker sheet, a folded note with that month's drawing prompt, one sheet of blank drawing paper, an envelope.</span><span class="t-ko">우체국에 맡기기 전에 찍어 둔 매달의 기록. 그림 한 장, 스티커 시트, 그달의 드로잉 제안이 적힌 접힌 노트, 빈 드로잉 종이 한 장, 그리고 봉투까지.</span>
       </p>
     </div>
   </section>
@@ -117,13 +117,13 @@
       <noscript>
         <div class="empty">
           <div class="empty__mark"></div>
-          <p class="h3">첫 번째 우편이 곧 공개됩니다</p>
-          <p class="lead">지난 호 사진은 자바스크립트를 켜면 보입니다. 구독 안내는 <a class="link-u" href="subscribe.html">가입하기</a> 페이지에 있습니다.</p>
+          <p class="h3">첫 우편이 곧 올라와요</p>
+          <p class="lead">지난 호 사진은 자바스크립트를 켜면 볼 수 있어요. 구독 안내는 <a class="link-u" href="subscribe.html">가입하기</a> 페이지에 있어요.</p>
         </div>
       </noscript>
 
       <p class="micro" style="margin-top:26px">
-        <span class="t-en">Back issues are sent by ordinary post — $20 each, postage included.</span><span class="t-ko">지난 호는 일반우편으로 보내드립니다. 한 호 $20, 배송비 포함.</span>
+        <span class="t-en">Back issues are sent by ordinary post — $20 each, postage included.</span><span class="t-ko">지난 호는 일반우편으로 보내드려요. 한 호 $20, 배송비 포함.</span>
       </p>
     </div>
   </section>
@@ -135,7 +135,7 @@
     <div class="ftr__top">
       <div>
         <p class="brand brand--big">Other than Works Mail Club</p>
-        <p class="ftr__note"><span class="t-en">A monthly paper letter from Korea.</span><span class="t-ko">한국에서 보내는 매달의 종이 편지.</span></p>
+        <p class="ftr__note"><span class="t-en">A monthly paper letter from Korea.</span><span class="t-ko">매달 한 통, 한국에서 보내는 종이 편지.</span></p>
       </div>
       <div class="ftr__links">
         <a href="index.html"><span class="t-en">About</span><span class="t-ko">소개</span></a>
@@ -301,15 +301,15 @@ function langMeta(lang) {
     var d = el('div', 'empty');
     d.appendChild(el('div', 'empty__mark'));
     if (hasFeature) {
-      d.appendChild(both('p', 'h3', 'No past issues yet', '아직 지난 호가 없습니다'));
+      d.appendChild(both('p', 'h3', 'No past issues yet', '아직 지난 호가 없어요'));
       d.appendChild(both('p', 'lead',
         'The letter above has not gone out yet. Once it does, it moves down here and stays.',
-        '위의 편지는 아직 발송 전입니다. 발송되면 이 자리로 내려와 쌓입니다.'));
+        '위의 편지는 아직 발송 전이에요. 발송되면 이 자리로 내려와 쌓여요.'));
     } else {
-      d.appendChild(both('p', 'h3', 'First issue dispatches soon', '첫 번째 우편이 곧 공개됩니다'));
+      d.appendChild(both('p', 'h3', 'First issue dispatches soon', '첫 우편이 곧 올라와요'));
       d.appendChild(both('p', 'lead',
         'The first letter is being drawn now. Subscribers receive it on the 26th — its photographs will appear here right after.',
-        '지금 첫 번째 편지를 그리고 있습니다. 구독하시면 26일에 발송되고, 그 사진이 이 자리에 바로 올라옵니다.'));
+        '지금 첫 편지를 그리고 있어요. 구독하시면 26일에 발송되고, 그 사진이 이 자리에 바로 올라와요.'));
       d.appendChild(both('p', 'micro', 'Cut-off — the 25th · Dispatch — the 26th', '신청 마감 — 25일 · 발송 — 26일'));
     }
     emptyBox.appendChild(d);
@@ -359,7 +359,7 @@ function langMeta(lang) {
       render();
       var n = el('div', 'notice notice--err');
       n.appendChild(both('span', '', 'The archive could not be loaded. Please open this page again in a moment.',
-        '지난 호 목록을 불러오지 못했습니다. 잠시 후 다시 열어 주세요.'));
+        '지난 호 목록을 불러오지 못했어요. 잠시 후 다시 열어 주세요.'));
       emptyBox.appendChild(n);
     });
   } catch (e) {}

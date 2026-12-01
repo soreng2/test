@@ -8,7 +8,7 @@
 <title data-en="Issue — Other than Works Mail Club" data-ko="한 통의 편지 — 아더댄웍스 메일 클럽" id="docTitle">Issue — Other than Works Mail Club</title>
 <meta name="description" id="docDesc"
   data-en="One issue of the Other than Works Mail Club — one drawing, printed small, posted from Korea."
-  data-ko="아더댄웍스 메일 클럽의 한 통. 매달 한 장의 그림을 작게 인쇄해 한국에서 보냅니다."
+  data-ko="아더댄웍스 메일 클럽의 한 통. 매달 그린 그림 한 장을 작게 인쇄해 한국에서 보내요."
   content="One issue of the Other than Works Mail Club — one drawing, printed small, posted from Korea.">
 <link rel="preconnect" href="https://fonts.googleapis.com"><link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
 <link href="https://fonts.googleapis.com/css2?family=Gowun+Batang:wght@400;700&family=Noto+Serif+KR:wght@400;600;700&display=swap" rel="stylesheet">
@@ -117,13 +117,13 @@
         </button>
       </div>
       <p class="iss__note" id="issCopyNote" hidden>
-        <span class="t-en">Link copied — paste it anywhere.</span><span class="t-ko">링크를 복사했습니다. 어디에든 붙여 넣으세요.</span>
+        <span class="t-en">Link copied — paste it anywhere.</span><span class="t-ko">링크를 복사했어요. 어디에든 붙여넣으세요.</span>
       </p>
 
       <noscript>
         <div class="notice" style="margin-top:26px">
-          이 페이지는 자바스크립트로 그려집니다. 지난 호 전체는 <a class="link-u" href="archive.html">지난 호 페이지</a>에서,
-          구독 안내는 <a class="link-u" href="subscribe.html">가입하기</a>에서 보실 수 있습니다.
+          이 페이지는 자바스크립트로 그려져요. 지난 호 전체는 <a class="link-u" href="archive.html">지난 호 페이지</a>에서,
+          구독 안내는 <a class="link-u" href="subscribe.html">가입하기</a>에서 볼 수 있어요.
         </div>
       </noscript>
     </div>
@@ -135,7 +135,7 @@
     <div class="ftr__top">
       <div>
         <p class="brand brand--big">Other than Works Mail Club</p>
-        <p class="ftr__note"><span class="t-en">A monthly paper letter from Korea.</span><span class="t-ko">한국에서 보내는 매달의 종이 편지.</span></p>
+        <p class="ftr__note"><span class="t-en">A monthly paper letter from Korea.</span><span class="t-ko">매달 한 통, 한국에서 보내는 종이 편지.</span></p>
       </div>
       <div class="ftr__links">
         <a href="index.html"><span class="t-en">About</span><span class="t-ko">소개</span></a>
@@ -205,7 +205,7 @@ function langMeta(lang) {
     root.innerHTML = '';
     var wrap = el('div', 'wrap wrap--narrow');
     var box = el('div', 'notice');
-    box.appendChild(el('p', 'h3', '이 편지를 찾지 못했습니다'));
+    box.appendChild(el('p', 'h3', '이 편지를 찾지 못했어요'));
     box.appendChild(el('p', 'lead', textKo));
     var a = el('a', 'btn btn--line', '지난 호 전체 보기 →');
     a.href = 'archive.html';
@@ -391,7 +391,7 @@ function langMeta(lang) {
     var m = /[?&]id=([^&]*)/.exec(window.location.search || '');
     var id = m ? decodeURIComponent(m[1]) : '';
     if (!id) {
-      fail('주소에 편지 번호(issue.html?id=…)가 없습니다.');
+      fail('주소에 편지 번호(issue.html?id=…)가 없어요.');
       return;
     }
     fetch('data/archive.json', { cache: 'no-store' }).then(function (r) {
@@ -402,15 +402,15 @@ function langMeta(lang) {
       if (H) { it = H.find(list, id); }
       else { (list || []).forEach(function (x) { if (x && x.id === id) { it = x; } }); }
       if (!it) {
-        fail('이 번호의 편지가 아직 공개되지 않았거나 주소가 바뀌었습니다.');
+        fail('이 번호의 편지는 아직 공개되지 않았거나 주소가 바뀌었어요.');
         return;
       }
       render(it);
     }).catch(function () {
-      fail('지난 호 목록을 불러오지 못했습니다. 잠시 후 다시 열어 주세요.');
+      fail('지난 호 목록을 불러오지 못했어요. 잠시 후 다시 열어 주세요.');
     });
   } catch (e) {
-    fail('페이지를 그리지 못했습니다. 지난 호 페이지에서 다시 열어 주세요.');
+    fail('페이지를 그리지 못했어요. 지난 호 페이지에서 다시 열어 주세요.');
   }
 
   /* share */
