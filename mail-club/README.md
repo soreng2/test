@@ -10,7 +10,9 @@
 ## v10에서 달라진 것 (2026-12-02)
 
 1. **작업실 탭을 따로 뺐습니다.** 소개 페이지에 있던 작업실·가게 사진 여덟 장을 걷어내고 `studio.html` 한 페이지로 옮겼습니다. 소개 페이지에는 한 줄 안내(`#studio-link`)와 링크만 남겼습니다.
-2. **작업실 페이지는 사진 한 장입니다.** 소형 님이 만든 플랫레이(`downloads/otw_studio_prints_flatlay.png` → `assets/studio-flatlay.jpg`, 최대 1400px · JPEG q88)를 1px 테두리로 넓게 걸었습니다. 사진마다 카드를 만들지 않아 페이지가 조용합니다.
+2. **작업실 페이지는 편집 사진 두 장입니다.** 소형 님이 고른 최종 이미지 두 장을 1000px 칸 안에서 세로로, 넉넉한 여백을 두고 걸었습니다(1px 테두리). 사진마다 카드를 만들지 않아 페이지가 조용합니다.
+   - `downloads/otw_equip_v2_real.png` → `assets/studio-equipment.jpg` (1400px · JPEG q88) — 캡션 `Binding, printing, cutting & heat press in our studio / 작업실에서 직접 인쇄·재단·제본·굿즈 마감을 해요.`
+   - `downloads/otw_shop_v2_real.png` → `assets/studio-shop.jpg` (1400px · JPEG q88) — 캡션 `Bookshelves, desk & studio shop space / 작업실 한쪽의 작은 책방과 굿즈 공간이에요.`
 3. **상단 메뉴·푸터에 `Studio / 작업실`** 이 여섯 페이지 모두에 들어갔습니다(소개 · 지난 호 · 작업실 · 가입 · 후기 · 상세). 순서는 소개 → 지난 호 → 작업실 → 가입 → 후기.
 4. **오픈 알림이 진짜 명단이 됐습니다.** `subscribe.html` 의 `mailto:` 버튼을 **이메일 한 줄 + `Notify me / 오픈 알림 받기`** 로 바꿨습니다. 보내면 화면을 떠나지 않고 감사 문구로 바뀝니다. 주소는 **구글 설문지 `Other than Works Mail Club — Waitlist`**(mon.mut.friends@gmail.com 계정)로 바로 들어갑니다.
    - 응답 보기(편집): https://docs.google.com/forms/d/1TLaC2zBR74IpQ5LKZQK-Q3a5elsRPI75lq4hzOZ64-Y/edit
@@ -19,7 +21,7 @@
    - JavaScript 가 없으면 같은 폼이 설문지 응답 페이지로 그대로 넘어갑니다(그래도 명단에 들어갑니다).
 5. **가입 페이지 첫 카드의 한국어를 `첫 결제` → `첫 봉투에 함께`** 로 고쳤습니다.
 6. **25일 기준을 한 곳에서.** 이번 호 미리보기(`#joinFeatEmpty`)와 첫 편지 안내(`#firstIssue`)가 같은 `nextDispatch()`(한국 시간 오늘 · 25일 마감 → 26일 발송)를 씁니다. 사진이 아직 없을 때 보이는 자리도 "12월 편지 · 12월 26일에 보내요"처럼 같은 기준으로 적힙니다.
-7. **검사 추가.** `tools/verify_local.py` 가 (a) 작업실 페이지 사진이 **한 장뿐**이고 실제로 불러와지는지, (b) 오픈 알림 입력·버튼이 화면 안에 있고(JS OFF 포함) 잘못된 주소는 막고 맞는 주소는 감사 문구로 바뀌는지, (c) 모든 페이지의 모든 사진이 `naturalWidth > 0` 인지 확인합니다. 전송은 가로채서 실제 명단에 테스트 응답을 남기지 않습니다.
+7. **검사 추가.** `tools/verify_local.py` 가 (a) 작업실 페이지 사진이 **정해 준 두 장**이고 1000px를 넘지 않으며 실제로 불러와지는지, (b) 오픈 알림 입력·버튼이 화면 안에 있고(JS OFF 포함) 잘못된 주소는 막고 맞는 주소는 감사 문구로 바뀌는지, (c) 모든 페이지의 모든 사진이 `naturalWidth > 0` 인지 확인합니다. 전송은 가로채서 실제 명단에 테스트 응답을 남기지 않습니다.
 
 ## v9에서 달라진 것 (2026-12-02)
 
@@ -71,7 +73,7 @@ ChatGPT·Claude 감사를 합쳐 반영한 판입니다. **디자인 규칙(흰 
 |---|---|
 | `index.html` | 소개(About) — 히어로 편지 + 한 줄 카피("One print to keep. One sheet to make your own."), **이번 호 카드**, 구성(**매달 기본** / **달마다 달라지는 구성** — 이번 호 `items` 자동), 발송 일정, 지난 호 미리보기, FAQ |
 | `archive.html` | 지난 호 게시판 — **이번 달 우편**(발송 전) + **지난 호** 그리드, 각 호는 `issue.html?id=…` 로 연결 |
-| `studio.html` | 작업실 — 사진 한 장(플랫레이)과 두 줄 소개, 구독 CTA |
+| `studio.html` | 작업실 — 편집 사진 두 장(장비 · 책방/굿즈)과 두 줄 소개, 구독 CTA |
 | `issue.html` | 한 호의 상세 페이지 — 제목 · 발송일 · 이번 호/지난 호 표시 · 사진 · 소제목/글/사진 블록 · 구성 · 구독 CTA |
 | `subscribe.html` | 가입 안내 — **첫 화면에 이번 호 카드 · `$15` · 알림/결제 버튼**, 구독에 포함되는 것, 이달의 드로잉 미션, 혜택(창립 멤버 001–050 · ID 카드 · 생일 달 프린트), 발송 안내, FAQ |
 | `reviews.html` | 후기 게시판 — `data/reviews.json` 목록 + ‘후기 남기기’ 폼 |
