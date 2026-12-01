@@ -1,4 +1,4 @@
-# Other than Works Mail Club — v8 (5 페이지 + `/admin`)
+# Other than Works Mail Club — v9 (5 페이지 + `/admin`)
 
 월 $15 글로벌 일러스트 우편 구독 사이트입니다. **소개 · 지난 호 · 가입 · 후기** 네 페이지, 호 하나를 보여 주는 **상세 페이지(`issue.html`)**, 그리고 소형 님이 직접 사진과 글을 올리는 **`/admin`** 으로 이루어져 있습니다.
 
@@ -6,6 +6,17 @@
 - **관리자**: https://soreng2.github.io/test/mail-club/admin/
 - 원본(워크스페이스): `documents/vintage-mail-club/` → `soreng2/test` 레포의 `mail-club/` 로 올립니다.
 - 디자인: 흰 종이(#FFFFFF) · 검정 잉크(#111111) · 1px 헤어라인 · 포인트 컬러 1개(#E2542C) · Instrument Serif + Gowun Batang + Noto Serif KR + IBM Plex Mono.
+
+## v9에서 달라진 것 (2026-12-02)
+
+소형 님이 고른 **작업실·가게 사진 여덟 장**을 소개 페이지에 넣었습니다(`index.html` 의 `#studio`, `#inside` 다음 · 발송 일정 앞).
+
+1. **`From the studio / 작업실`** — 장비 세 장(`assets/studio-1~3.jpg`, 인쇄·재단 / 제본·압착 / 커팅·굿즈 마감). 3칸 · 16:9.
+2. **`The shop / 가게`** — 가게 사진 다섯 장(`assets/shop-1~5.jpg`). 12칸 격자에 **7칸 전경 + 5칸 테이블**, 그 아래 **4+4+4**. 760px 이하에서는 전경이 한 줄 전체, 나머지가 2+2로 내려갑니다.
+3. **색은 CSS 로만 아주 살짝 눌렀습니다** — `filter:saturate(.84) contrast(1.03) brightness(1.01)`. 흰 종이 화면에서 노란 기가 튀지 않게 하는 정도이고, 마우스를 올리면 원래 색에 가깝게 돌아옵니다(`.st-fig:hover`). 사진 파일 자체는 손대지 않았습니다(최대 폭 1200px · JPEG q86 로만 줄임).
+4. **문구는 한/영 쌍**(`.t-en` / `.t-ko`)이고 사진 설명은 `data-alt-ko` 로 언어를 따라갑니다(`assets/issues.js` 의 `applyLangAlt()`).
+
+`tools/capture_live_studio.py` 가 라이브에서 여덟 장이 실제로 불러와지는지 확인하고 `preview/live-studio-section-1440-kr.png` · `-390-kr.png` 를 남깁니다.
 
 ## v8에서 달라진 것 (2026-12-01 밤)
 
@@ -197,6 +208,7 @@ ChatGPT·Claude 감사를 합쳐 반영한 판입니다. **디자인 규칙(흰 
 - 목록·상세는 자바스크립트로 JSON을 읽어 그립니다(데이터가 있어야 보입니다). `<noscript>` 안내는 각 페이지에 있습니다.
 - `.blk` 안에서는 `.t-en`/`.t-ko` 가 `block` 이어야 해서 `assets/style.css` v6 구역에 따로 규칙이 있습니다. 새 블록 종류를 넣으면 같은 규칙을 따라 주세요.
 - `[hidden]` 은 `display:none !important` 로 잡아 두었습니다(flex 카드가 hidden 을 무시하지 않도록).
+- 사진 캡션의 `.t-en` / `.t-ko` 에는 **`display` 규칙을 새로 주지 마세요** — `.page .t-ko{display:none}` 을 이겨서 두 언어가 같이 보입니다. (`.blk` 만 예외로 `#lang-ko:checked~.page` 로 명시해 두었습니다.) 스튜디오·가게 사진도 그 규칙을 그대로 따릅니다.
 
 ## 검증
 
@@ -207,6 +219,8 @@ python3 tools/verify_local.py --shots      # 5페이지 × 1440/390, EN|KR, JS O
 python3 tools/verify_fixtures.py           # 샘플 데이터로 발송일 규칙·이번 호 카드·지난 호 그리드·issue.html 블록 순서 확인
 python3 tools/verify_admin_mock.py         # /admin 블록 편집·저장·편집(수정)·override·삭제를 가짜 GitHub API로 끝까지 확인
 python3 tools/capture_live.py              # 라이브 URL 캡처 (preview/live-*.png)
+python3 tools/capture_live_studio.py       # 라이브 작업실·가게 섹션 캡처 + 사진 8장 로드 확인
+                                           # (preview/live-studio-section-1440-kr.png · -390-kr.png)
 python3 tools/build_standalone.py          # index-standalone.html 다시 만들기
 ```
 
