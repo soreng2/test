@@ -3,21 +3,26 @@
     "id": "2026-12-mx4nsdv3",
     "month": "2026-12",
     "dispatch": "2026-12-26",
-    "title_en": "겨울 크리스마스",
-    "title_ko": "A warm winter in December.",
+    "title_en": "A warm winter in December.",
+    "title_ko": "겨울 크리스마스",
     "items_en": [
-      "ArArt Printa 5",
-      "NumberArt print A5",
-      "1 sheet of stickers",
-      "Folded mini jeans",
-      "Letter",
-      "Tom's Sticker",
-      "Card",
-      "봉투"
+      "A5 art print",
+      "1 sticker sheet",
+      "8-page mini zine",
+      "A personal letter",
+      "Monthly drawing prompt & A5 paper",
+      "Hand-addressed envelope"
     ],
-    "items_ko": [],
+    "items_ko": [
+      "A5 아트 프린트",
+      "스티커 시트 1장",
+      "8쪽 미니 진",
+      "편지",
+      "이달의 드로잉 미션 & A5 드로잉 종이",
+      "손글씨 봉투"
+    ],
     "note_en": "I painted a pretty and warm winter image",
-    "note_ko": "이쁜 겨울그리",
+    "note_ko": "이쁜 겨울 그림",
     "cover": "assets/archive/2026-12-01.jpg",
     "images": [
       "assets/archive/2026-12-01.jpg",

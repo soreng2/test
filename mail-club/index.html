@@ -6,9 +6,9 @@
 <link rel="icon" href="data:image/svg+xml,%3Csvg xmlns='http://www.w3.org/2000/svg' viewBox='0 0 64 64'%3E%3Crect width='64' height='64' fill='%23ffffff'/%3E%3Crect x='9' y='9' width='46' height='46' fill='none' stroke='%23111111' stroke-width='4'/%3E%3C/svg%3E">
 <title data-en="Other than Works Mail Club — a monthly illustrated paper letter" data-ko="아더댄웍스 메일 클럽 — 매달 도착하는 종이 편지" id="docTitle">Other than Works Mail Club — a monthly illustrated paper letter</title>
 <meta name="description" id="docDesc"
-  data-en="A monthly illustrated paper letter from Other than Works, a design studio in Korea. One drawing, printed small, posted worldwide. $15 a month."
-  data-ko="한국 아더댄웍스의 디자이너가 매달 한 통의 종이 편지와 그림을 보냅니다. 월 $15, 전 세계 배송."
-  content="A monthly illustrated paper letter from Other than Works, a design studio in Korea. One drawing, printed small, posted worldwide. $15 a month.">
+  data-en="A monthly illustrated paper letter from Other than Works, a design studio in Korea. One drawing printed small, a monthly drawing prompt, and a blank sheet of drawing paper. Posted worldwide, $15 a month."
+  data-ko="한국 아더댄웍스의 디자이너가 매달 한 통의 종이 편지와 그림을 보냅니다. 이달의 드로잉 미션과 빈 드로잉 종이 한 장까지. 월 $15, 전 세계 배송."
+  content="A monthly illustrated paper letter from Other than Works, a design studio in Korea. One drawing printed small, a monthly drawing prompt, and a blank sheet of drawing paper. Posted worldwide, $15 a month.">
 <!-- Korean serif webfonts (free, Google Fonts). Loaded over the network;
      the local subsets below cover the page offline / in an in-app viewer. -->
 <link rel="preconnect" href="https://fonts.googleapis.com"><link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
@@ -62,6 +62,7 @@
         <div class="letter">
           <p><span class="t-en">I have been drawing for seventeen years, and almost all of it has ended up on a screen. This club goes the other way round: something that arrives folded, opens under a finger, and stays on a desk.</span><span class="t-ko">17년 동안 그림을 그려왔지만, 거의 전부가 화면 위에 머물렀습니다. 이 클럽은 그 반대입니다. 접힌 채 도착해서, 손끝으로 뜯어 열고, 책상 한쪽에 남는 것.</span></p>
           <p><span class="t-en">Each month I make one new drawing and print it small — a letter, a few sheets of paper, an envelope with your name written by hand. Nothing to scroll. Just post.</span><span class="t-ko">매달 새 그림 한 장을 그려 작게 인쇄합니다. 편지 한 통, 종이 몇 장, 받는 분 이름을 손으로 쓴 봉투까지. 스크롤할 것은 없고, 우편함에만 도착합니다.</span></p>
+          <p><span class="t-en">One sheet in the envelope is left blank on purpose: a piece of good A5 drawing paper, with a short prompt for the month on the folded note. The print is for your wall — that sheet is for your hand.</span><span class="t-ko">봉투 속 종이 한 장은 일부러 비워 둡니다. 좋은 드로잉 종이 A5 한 장, 그리고 접힌 노트에 적어 넣은 이달의 짧은 미션. 프린트는 벽에 거는 그림이고, 그 종이는 받는 분 손을 위한 것입니다.</span></p>
         </div>
 
         <p class="sign">
@@ -79,11 +80,12 @@
         </div>
       </div>
 
-      <figure class="slot slot--hero">
-        <div class="slot__in">
-          <span class="slot__t"><span class="t-en">Hero photo</span><span class="t-ko">히어로 사진</span></span>
-          <span class="slot__m">4:3 · 1600 × 1200</span>
-          <span class="slot__file">assets/hero-letter.jpg</span>
+      <figure class="slot slot--hero" id="heroSlot">
+        <img class="slot__img" id="heroImg" alt="" hidden>
+        <div class="hero-card" id="heroType">
+          <p class="hero-card__k">Other than Works · Mail Club</p>
+          <p class="hero-card__t"><span class="t-en">One drawing a month,<br>printed small and posted.</span><span class="t-ko">한 달에 한 장,<br>작게 인쇄해 우편으로.</span></p>
+          <p class="hero-card__d"><span class="t-en">A5 print · sticker sheet · drawing prompt · drawing paper</span><span class="t-ko">A5 프린트 · 스티커 · 드로잉 미션 · 드로잉 종이</span></p>
         </div>
       </figure>
     </div>
@@ -111,56 +113,43 @@
       <div class="sec__head">
         <p class="label"><span class="t-en">What's inside</span><span class="t-ko">구성</span></p>
         <h2 class="h2">
-          <span class="t-en">Four pieces of paper, every month.</span><span class="t-ko">매달, 네 가지 종이.</span>
+          <span class="t-en">Five things in the envelope, every month.</span><span class="t-ko">매달, 봉투에 담기는 다섯 가지.</span>
         </h2>
       </div>
 
       <div class="cards">
         <article class="card">
-          <figure class="slot slot--card">
-            <div class="slot__in">
-              <span class="slot__m">4:5 · 1000 × 1250</span>
-              <span class="slot__file">assets/item-01-art-print.jpg</span>
-            </div>
-          </figure>
           <p class="card__no">01</p>
           <h3 class="card__t h3"><span class="t-en">Art Print</span><span class="t-ko">아트 프린트</span></h3>
-          <p class="card__d"><span class="t-en">One new drawing, printed on uncoated matte paper. A5.</span><span class="t-ko">이달의 새 그림 한 장. 무코팅 매트지에 A5로 인쇄합니다.</span></p>
+          <p class="card__spec"><span class="t-en">A5 · uncoated matte</span><span class="t-ko">A5 · 무코팅 매트지</span></p>
+          <p class="card__d"><span class="t-en">One new drawing, printed on uncoated matte paper. A5 — frame it, or send it on as a postcard.</span><span class="t-ko">이달의 새 그림 한 장. 무코팅 매트지에 A5로 인쇄합니다. 액자에 넣거나 엽서처럼 보내도 좋습니다.</span></p>
         </article>
 
         <article class="card">
-          <figure class="slot slot--card">
-            <div class="slot__in">
-              <span class="slot__m">4:5 · 1000 × 1250</span>
-              <span class="slot__file">assets/item-02-sticker-sheet.jpg</span>
-            </div>
-          </figure>
           <p class="card__no">02</p>
           <h3 class="card__t h3"><span class="t-en">Sticker Sheet</span><span class="t-ko">스티커 시트</span></h3>
+          <p class="card__spec"><span class="t-en">die-cut · one sheet</span><span class="t-ko">다이컷 · 한 장</span></p>
           <p class="card__d"><span class="t-en">A small sheet of die-cut stickers, cut from the same drawing.</span><span class="t-ko">같은 그림으로 만든 소형 다이컷 스티커 한 장.</span></p>
         </article>
 
         <article class="card">
-          <figure class="slot slot--card">
-            <div class="slot__in">
-              <span class="slot__m">4:5 · 1000 × 1250</span>
-              <span class="slot__file">assets/item-03-folded-note.jpg</span>
-            </div>
-          </figure>
           <p class="card__no">03</p>
-          <h3 class="card__t h3"><span class="t-en">Mini Zine / Folded Note</span><span class="t-ko">미니 진 · 접힌 노트</span></h3>
-          <p class="card__d"><span class="t-en">Eight pages, folded and stapled by hand.</span><span class="t-ko">여덟 쪽. 손으로 접고 스테이플러로 묶습니다.</span></p>
+          <h3 class="card__t h3"><span class="t-en">Folded Note · Drawing Prompt</span><span class="t-ko">접힌 노트 · 드로잉 미션</span></h3>
+          <p class="card__spec"><span class="t-en">eight pages · hand-folded</span><span class="t-ko">여덟 쪽 · 손으로 접어서</span></p>
+          <p class="card__d"><span class="t-en">Eight pages, folded and stapled by hand — and inside, one gentle prompt for the month.</span><span class="t-ko">여덟 쪽. 손으로 접고 스테이플러로 묶고, 안쪽에 이달의 드로잉 미션을 하나 적어 넣습니다.</span></p>
         </article>
 
         <article class="card">
-          <figure class="slot slot--card">
-            <div class="slot__in">
-              <span class="slot__m">4:5 · 1000 × 1250</span>
-              <span class="slot__file">assets/item-04-envelope.jpg</span>
-            </div>
-          </figure>
           <p class="card__no">04</p>
+          <h3 class="card__t h3"><span class="t-en">Drawing Paper</span><span class="t-ko">드로잉 종이</span></h3>
+          <p class="card__spec"><span class="t-en">A5 · one blank sheet</span><span class="t-ko">A5 · 빈 종이 한 장</span></p>
+          <p class="card__d"><span class="t-en">One blank sheet of good A5 drawing paper — the same size as the print, so the two can sit side by side.</span><span class="t-ko">고급 드로잉 종이 A5 한 장. 프린트와 같은 크기라, 나란히 두고 그리기 좋습니다.</span></p>
+        </article>
+
+        <article class="card">
+          <p class="card__no">05</p>
           <h3 class="card__t h3"><span class="t-en">Custom Envelope</span><span class="t-ko">손편지 봉투</span></h3>
+          <p class="card__spec"><span class="t-en">hand-addressed · paper tape</span><span class="t-ko">손글씨 · 종이 테이프</span></p>
           <p class="card__d"><span class="t-en">Your name written by hand, sealed with paper tape.</span><span class="t-ko">받는 분 이름을 손으로 쓰고, 종이 테이프로 봉합니다.</span></p>
         </article>
       </div>
@@ -203,24 +192,10 @@
           <p style="margin-top:16px"><a class="micro link-u" href="archive.html"><span class="t-en">See every issue</span><span class="t-ko">지난 호 전체 보기</span> →</a></p>
         </div>
         <div class="archive__grid" id="arcTeaser">
-          <figure class="archive__item" style="margin:0">
-            <div class="slot slot--arc">
-              <div class="slot__in">
-                <span class="slot__m">3:2 · 900 × 600</span>
-                <span class="slot__file">assets/archive-01.jpg</span>
-              </div>
-            </div>
-            <div class="archive__cap"><span class="micro">No. 01</span><span class="micro">$20</span></div>
-          </figure>
-          <figure class="archive__item" style="margin:0">
-            <div class="slot slot--arc">
-              <div class="slot__in">
-                <span class="slot__m">3:2 · 900 × 600</span>
-                <span class="slot__file">assets/archive-02.jpg</span>
-              </div>
-            </div>
-            <div class="archive__cap"><span class="micro">No. 02</span><span class="micro">$20</span></div>
-          </figure>
+          <div class="arc-teaser-note" id="arcTeaserNote">
+            <p class="card__d"><span class="t-en">The first letter is posted on the 26th of each month. Past issues and their photographs collect here.</span><span class="t-ko">우편은 매달 26일에 발송합니다. 지난 호와 그 사진은 이 자리에 차곡차곡 쌓입니다.</span></p>
+            <p style="margin-top:14px"><a class="micro link-u" href="archive.html"><span class="t-en">See every issue</span><span class="t-ko">지난 호 전체 보기</span> →</a></p>
+          </div>
         </div>
       </div>
     </div>
@@ -245,7 +220,11 @@
         </details>
         <details>
           <summary><span class="t-en">What is in the envelope?</span><span class="t-ko">봉투에 무엇이 들어 있나요?</span></summary>
-          <p><span class="t-en">An art print, a sticker sheet, a folded note and a hand-addressed envelope — under 50 g in total.</span><span class="t-ko">아트 프린트, 스티커 시트, 접힌 노트, 손으로 쓴 봉투까지. 모두 합쳐 50g이 넘지 않습니다.</span></p>
+          <p><span class="t-en">An A5 art print, a sticker sheet, a folded note with this month's drawing prompt, one blank sheet of drawing paper, and a hand-addressed envelope — under 50 g in total.</span><span class="t-ko">A5 아트 프린트, 스티커 시트, 이달의 드로잉 미션이 적힌 접힌 노트, 빈 드로잉 종이 한 장, 손으로 쓴 봉투까지. 모두 합쳐 50g이 넘지 않습니다.</span></p>
+        </details>
+        <details>
+          <summary><span class="t-en">Do I have to draw?</span><span class="t-ko">그림을 꼭 그려야 하나요?</span></summary>
+          <p><span class="t-en">No — but that is what the blank sheet is for. The prompt is a nudge, not homework: ten minutes, no posting, no one marking it. If it stays empty on your desk for a month, that is fine too.</span><span class="t-ko">아니요. 다만 빈 종이는 그 일을 위해 들어 있습니다. 미션은 숙제가 아니라 살짝 미는 손가락입니다. 십 분, 올리지도 않고, 채점하는 사람도 없습니다. 한 달 동안 책상 위에 비어 있어도 괜찮습니다.</span></p>
         </details>
         <details>
           <summary><span class="t-en">Can I cancel?</span><span class="t-ko">해지할 수 있나요?</span></summary>
@@ -316,13 +295,30 @@ try {
   var tmCards = document.getElementById('thisMonthCards');
   var tmSec = document.getElementById('thisMonth');
   var teaser = document.getElementById('arcTeaser');
-  if (tmCards || teaser) {
+  var heroImg = document.getElementById('heroImg');
+  var heroType = document.getElementById('heroType');
+  if (tmCards || teaser || heroImg) {
     fetch('data/archive.json', { cache: 'no-store' }).then(function (r) {
       return r.ok ? r.json() : null;
     }).then(function (list) {
       if (!Array.isArray(list) || !list.length) { return; }
       var H = window.OTWMC;
       var parts = H ? H.split(list, H.todaySeoul()) : { current: [], past: list };
+
+      /* 히어로 사진 — 이번 호(없으면 가장 최근 호)의 첫 사진이 있을 때만.
+         사진이 없거나 아직 올린 호가 없으면 위의 글짜 카드를 그대로 둔다. */
+      if (heroImg) {
+        var pick = parts.current[0] || (parts.past.length ? parts.past[0] : list[0]);
+        var hp = (pick && H) ? H.photosOf(pick) : ((pick && pick.images) || []);
+        if (hp.length) {
+          heroImg.src = hp[0];
+          heroImg.hidden = false;
+          if (heroType) { heroType.hidden = true; }
+        } else {
+          heroImg.hidden = true;
+          if (heroType) { heroType.hidden = false; }
+        }
+      }
 
       if (tmCards && tmSec && parts.current.length) {
         var cur = parts.current[0];
@@ -368,30 +364,52 @@ try {
         tmSec.hidden = false;
       }
 
-      if (teaser && parts.past.length) {
-        teaser.innerHTML = '';
-        parts.past.slice(0, 2).forEach(function (it) {
-          var photos2 = H ? H.photosOf(it) : (it.images || []);
-          var a2 = document.createElement('a');
-          a2.className = 'archive__item'; a2.style.margin = '0';
-          a2.href = H ? H.issueHref(it) : ('issue.html?id=' + encodeURIComponent(it.id || ''));
-          var box = document.createElement('div'); box.className = 'slot slot--arc';
-          if (photos2.length) {
-            var img = document.createElement('img');
-            img.className = 'slot__img'; img.src = photos2[0]; img.alt = '';
-            box.appendChild(img);
-          } else {
-            var inn2 = document.createElement('div'); inn2.className = 'slot__in';
-            inn2.textContent = it.month || '';
-            box.appendChild(inn2);
-          }
-          var cap = document.createElement('div'); cap.className = 'archive__cap';
-          var mk = document.createElement('span'); mk.className = 'micro'; mk.textContent = it.month || '';
-          var pk = document.createElement('span'); pk.className = 'micro'; pk.textContent = '$20';
-          cap.appendChild(mk); cap.appendChild(pk);
-          a2.appendChild(box); a2.appendChild(cap);
-          teaser.appendChild(a2);
-        });
+      if (teaser) {
+        if (parts.past.length) {
+          teaser.innerHTML = '';
+          parts.past.slice(0, 2).forEach(function (it) {
+            var photos2 = H ? H.photosOf(it) : (it.images || []);
+            var a2 = document.createElement('a');
+            a2.className = 'archive__item'; a2.style.margin = '0';
+            a2.href = H ? H.issueHref(it) : ('issue.html?id=' + encodeURIComponent(it.id || ''));
+            var box = document.createElement('div'); box.className = 'slot slot--arc';
+            if (photos2.length) {
+              var img = document.createElement('img');
+              img.className = 'slot__img'; img.src = photos2[0]; img.alt = '';
+              box.appendChild(img);
+            } else {
+              var inn2 = document.createElement('div'); inn2.className = 'slot__in';
+              inn2.textContent = it.month || '';
+              box.appendChild(inn2);
+            }
+            var cap = document.createElement('div'); cap.className = 'archive__cap';
+            var mk = document.createElement('span'); mk.className = 'micro'; mk.textContent = it.month || '';
+            var pk = document.createElement('span'); pk.className = 'micro'; pk.textContent = '$20';
+            cap.appendChild(mk); cap.appendChild(pk);
+            a2.appendChild(box); a2.appendChild(cap);
+            teaser.appendChild(a2);
+          });
+        } else if (H && parts.current.length) {
+          /* 지난 호가 아직 없을 때 — 가짜 지난 호 대신 첫 우편 안내 */
+          var c0 = parts.current[0];
+          var d0 = H.publishDate(c0);
+          teaser.innerHTML = '';
+          var nbox = document.createElement('div'); nbox.className = 'arc-teaser-note';
+          var np = document.createElement('p'); np.className = 'card__d';
+          var ne = document.createElement('span'); ne.className = 't-en';
+          ne.textContent = "No past issues yet. The first letter, “" + H.title(c0, 'en') + "”, posts " + H.dateShort(d0, 'en') + '.';
+          var nk = document.createElement('span'); nk.className = 't-ko';
+          nk.textContent = "아직 지난 호가 없습니다. 첫 우편은 「" + H.title(c0, 'ko') + "」 — " + H.dateShort(d0, 'ko') + ' 발송 예정입니다.';
+          np.appendChild(ne); np.appendChild(nk);
+          var nl = document.createElement('p'); nl.style.marginTop = '14px';
+          var na = document.createElement('a'); na.className = 'micro link-u'; na.href = H.issueHref(c0);
+          var naE = document.createElement('span'); naE.className = 't-en'; naE.textContent = 'See this letter';
+          var naK = document.createElement('span'); naK.className = 't-ko'; naK.textContent = '이번 편지 보기';
+          na.appendChild(naE); na.appendChild(naK); na.appendChild(document.createTextNode(' \u2192'));
+          nl.appendChild(na);
+          nbox.appendChild(np); nbox.appendChild(nl);
+          teaser.appendChild(nbox);
+        }
       }
     }).catch(function () {});
   }
