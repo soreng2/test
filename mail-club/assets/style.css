@@ -825,3 +825,76 @@ details p{padding:0 24px 20px 0;font-size:13.5px;line-height:1.7;color:var(--ink
 #lang-ko:checked~.page .ftr__credit{
   font-family:var(--mono);text-transform:uppercase;letter-spacing:.1em;font-size:10.5px;
 }
+
+/* ==================================================================
+   v8 — 작업실 · 가게 사진 (From the studio / The shop)
+   · .studio      작업실 장비 세 장 — 3칸, 16:9
+   · .shop        가게 사진 다섯 장 — 7+5 아래 4+4+4 (모바일 1+2+2)
+   · 색은 그대로 두지 않고 아주 살짝만 눌러(#FFFFFF·1px 격자에 맞춤),
+     마우스를 올리면 원래 색에 가깝게 돌아온다.
+   ================================================================== */
+.studio{display:grid;grid-template-columns:repeat(3,1fr);gap:clamp(12px,1.7vw,20px)}
+.shop{display:grid;grid-template-columns:repeat(12,1fr);gap:clamp(12px,1.7vw,20px)}
+.st-fig{
+  margin:0;display:flex;flex-direction:column;min-width:0;
+  background:#fff;border:1px solid var(--line);
+}
+.st-fig__ph{position:relative;background:var(--fill);overflow:hidden;border-bottom:1px solid var(--line-soft)}
+.st-fig__ph::before{content:"";display:block;padding-top:56.25%}
+.st-fig__ph img{
+  position:absolute;top:0;left:0;width:100%;height:100%;object-fit:cover;
+  filter:saturate(.84) contrast(1.03) brightness(1.01);
+  transition:transform .7s ease,filter .5s ease;
+}
+.st-fig:hover .st-fig__ph img{
+  filter:saturate(.97) contrast(1.02) brightness(1.01);
+  transform:scale(1.015);
+}
+.st-fig__cap{padding:13px 14px 16px;display:flex;flex-direction:column;gap:5px;flex:1 1 auto}
+.st-fig__n{
+  font-family:var(--mono);font-size:9.5px;letter-spacing:.16em;color:var(--ink-3);line-height:1;
+}
+.st-fig__t{font-size:13.5px;font-weight:500;line-height:1.45;color:var(--ink)}
+#lang-ko:checked~.page .st-fig__t{
+  font-family:var(--kr-display);font-weight:400;font-size:13.5px;
+  line-height:1.55;letter-spacing:-.03em;
+}
+.st-fig__d{font-size:12px;line-height:1.62;color:var(--ink-3)}
+#lang-ko:checked~.page .st-fig__d{
+  font-family:var(--kr-text);font-size:12.4px;line-height:1.78;letter-spacing:-.01em;
+}
+
+/* 가게 — 7칸 전경 + 5칸 테이블, 그 아래 세 칸 */
+.studio__sub{
+  display:flex;flex-direction:column;gap:10px;max-width:64ch;
+  margin:clamp(32px,4.4vw,54px) 0 clamp(16px,2vw,22px);
+  padding-top:clamp(24px,3.2vw,34px);border-top:1px solid var(--line);
+}
+.studio__sub-d{font-size:13px;line-height:1.72;color:var(--ink-2);max-width:56ch}
+#lang-ko:checked~.page .studio__sub-d{
+  font-family:var(--kr-text);font-size:12.9px;line-height:1.88;letter-spacing:-.01em;
+}
+.shop__fig{grid-column:span 4}
+.shop__fig--overview{grid-column:span 7}
+.shop__fig--lamp{grid-column:span 5}
+.shop .st-fig__ph::before{padding-top:125%}
+.shop__fig--lamp .st-fig__ph::before{padding-top:177.2%}
+/* 사진마다 잘리는 자리가 달라서, 눈에 중요한 쪽으로 조금씩 옮겨 둔다 */
+.shop__fig--overview .st-fig__ph img{object-position:50% 46%}
+.shop__fig--lamp .st-fig__ph img{object-position:50% 54%}
+.shop__fig--stickers .st-fig__ph img{object-position:50% 50%}
+.shop__fig--shelf .st-fig__ph img{object-position:50% 40%}
+.shop__fig--shelf2 .st-fig__ph img{object-position:50% 46%}
+
+@media (max-width:760px){
+  .studio{grid-template-columns:1fr}
+  .shop{grid-template-columns:1fr 1fr}
+  .shop__fig,.shop__fig--lamp,.shop__fig--stickers,
+  .shop__fig--shelf,.shop__fig--shelf2{grid-column:span 1}
+  .shop__fig--overview{grid-column:span 2}
+  .shop__fig--lamp .st-fig__ph::before{padding-top:125%}
+}
+@media (max-width:560px){
+  .st-fig__cap{padding:11px 12px 14px;gap:4px}
+  .studio__sub{margin-top:26px;padding-top:22px}
+}
