@@ -1,0 +1,936 @@
+<!DOCTYPE html>
+<html lang="ko">
+<head>
+<meta charset="utf-8">
+<meta name="viewport" content="width=device-width, initial-scale=1, viewport-fit=cover">
+<meta name="robots" content="noindex,nofollow">
+<link rel="icon" href="data:image/svg+xml,%3Csvg xmlns='http://www.w3.org/2000/svg' viewBox='0 0 64 64'%3E%3Crect width='64' height='64' fill='%23ffffff'/%3E%3Crect x='9' y='9' width='46' height='46' fill='none' stroke='%23111111' stroke-width='4'/%3E%3C/svg%3E">
+<title>관리자 — 아더댄웍스 메일 클럽</title>
+<style>
+/* ------------------------------------------------------------------
+   /admin — a working page, not a display page. Same ink and 1px rules,
+   larger type, everything thumb-sized.
+-------------------------------------------------------------------*/
+:root{
+  --ink:#111111; --ink-2:#5B5B5B; --ink-3:#8E8E8E;
+  --line:#E5E5E5; --line-soft:#EFEFEF; --fill:#FBFBFB;
+  --accent:#E2542C; --ok:#2F6B33; --err:#A63A22;
+  --sans:-apple-system,BlinkMacSystemFont,"Apple SD Gothic Neo","Pretendard","Helvetica Neue",Arial,sans-serif;
+  --mono:"IBM Plex Mono",ui-monospace,Menlo,Consolas,monospace;
+  --serif:"Instrument Serif",Georgia,serif;
+}
+*,*::before,*::after{box-sizing:border-box}
+html{-webkit-text-size-adjust:100%}
+body{
+  margin:0;background:#fff;color:var(--ink);font-family:var(--sans);
+  font-size:16px;line-height:1.6;-webkit-font-smoothing:antialiased;
+}
+a{color:inherit}
+h1,h2,h3,p,ul{margin:0}
+ul{padding:0;list-style:none}
+.wrap{max-width:820px;margin:0 auto;padding:0 20px 80px}
+.top{border-bottom:1px solid var(--line);background:#fff}
+.top__in{max-width:820px;margin:0 auto;padding:14px 20px;display:flex;align-items:baseline;justify-content:space-between;gap:12px;flex-wrap:wrap}
+.top__brand{font-family:var(--mono);font-size:10.5px;letter-spacing:.16em;text-transform:uppercase;color:var(--ink-3)}
+.top__back{font-size:12.5px;color:var(--ink-2);border-bottom:1px solid var(--line)}
+h1{font-family:var(--serif);font-weight:400;font-size:34px;line-height:1.1;letter-spacing:-.01em;margin:26px 0 6px}
+.sub{font-size:13.5px;color:var(--ink-2);margin-bottom:22px}
+.card{border:1px solid var(--line);padding:18px;margin-bottom:18px}
+.card--fill{background:var(--fill)}
+.card__t{font-size:14px;font-weight:600;margin-bottom:4px}
+.card__d{font-size:12.5px;color:var(--ink-2);line-height:1.6}
+.row2{display:grid;grid-template-columns:1fr 1fr;gap:12px}
+.field{display:flex;flex-direction:column;gap:6px;margin-bottom:14px}
+.field--full{grid-column:1/-1}
+.field label,.lbl{font-family:var(--mono);font-size:10.5px;letter-spacing:.12em;text-transform:uppercase;color:var(--ink-3)}
+input,textarea,select{
+  font-family:var(--sans);font-size:16px;line-height:1.5;color:var(--ink);background:#fff;
+  border:1px solid var(--line);border-radius:0;padding:12px;width:100%;
+  -webkit-appearance:none;appearance:none;
+}
+textarea{min-height:90px;resize:vertical}
+input:focus,textarea:focus,select:focus{outline:none;border-color:var(--ink)}
+.hint{font-size:11.5px;color:var(--ink-3);line-height:1.5}
+.btn{
+  display:inline-flex;align-items:center;justify-content:center;gap:8px;
+  font-family:var(--sans);font-size:14px;font-weight:600;
+  border:1px solid var(--ink);background:var(--ink);color:#fff;
+  padding:13px 20px;border-radius:0;cursor:pointer;-webkit-appearance:none;appearance:none;
+  min-height:46px;
+}
+.btn:disabled{opacity:.45}
+.btn--ghost{background:#fff;color:var(--ink)}
+.btn--sm{min-height:36px;padding:8px 12px;font-size:12.5px;font-weight:500}
+.btn--del{background:#fff;color:var(--err);border-color:#E8C7BE}
+.btn-row{display:flex;gap:10px;flex-wrap:wrap;align-items:center}
+.status{display:inline-flex;align-items:center;gap:7px;font-size:12.5px;color:var(--ink-2)}
+.dot{width:7px;height:7px;border-radius:50%;background:var(--ink-3);flex:0 0 auto}
+.dot--on{background:var(--ok)}
+.dot--off{background:var(--err)}
+details{border-top:1px solid var(--line-soft);margin-top:14px;padding-top:12px}
+summary{cursor:pointer;font-size:13px;font-weight:600;list-style:none}
+summary::-webkit-details-marker{display:none}
+summary::after{content:" +";color:var(--ink-3);font-weight:400}
+details[open] summary::after{content:" –"}
+ol.guide{margin:12px 0 0;padding-left:18px;font-size:12.8px;color:var(--ink-2);line-height:1.75}
+ol.guide code{font-family:var(--mono);font-size:11.5px;background:var(--fill);padding:1px 5px;border:1px solid var(--line-soft)}
+.tabs{display:flex;gap:0;border:1px solid var(--line);margin:6px 0 20px}
+.tabs button{
+  flex:1;font-family:var(--sans);font-size:13px;font-weight:600;color:var(--ink-2);
+  background:#fff;border:0;border-left:1px solid var(--line);padding:13px 8px;cursor:pointer;min-height:46px;
+}
+.tabs button:first-child{border-left:0}
+.tabs button[aria-selected="true"]{background:var(--ink);color:#fff}
+.panel[hidden]{display:none}
+.thumbs{display:flex;gap:8px;flex-wrap:wrap;margin-top:10px}
+.thumbs img{width:76px;height:76px;object-fit:cover;border:1px solid var(--line);background:var(--fill)}
+.log{margin-top:14px;font-size:12px;line-height:1.7;color:var(--ink-2);white-space:pre-wrap;font-family:var(--mono);
+  background:var(--fill);border:1px solid var(--line);padding:10px 12px;max-height:220px;overflow:auto}
+.log:empty{display:none}
+.msg{margin-top:12px;font-size:13px;line-height:1.65;padding:12px 14px;border:1px solid var(--line);background:var(--fill)}
+.msg--ok{border-color:#D5E2D3;background:#F7FAF6;color:var(--ok)}
+.msg--err{border-color:#EBC9C0;background:#FDF6F4;color:var(--err)}
+.msg:empty{display:none}
+.list{border-top:1px solid var(--line);margin-top:8px}
+.item{display:flex;gap:12px;align-items:center;padding:12px 0;border-bottom:1px solid var(--line)}
+.item img{width:56px;height:56px;object-fit:cover;border:1px solid var(--line);background:var(--fill);flex:0 0 auto}
+.item__b{flex:1 1 auto;min-width:0}
+.item__t{font-size:13.5px;font-weight:600;line-height:1.4;word-break:break-word}
+.item__d{font-size:11.5px;color:var(--ink-3);margin-top:2px;word-break:break-word}
+.item .btn{flex:0 0 auto}
+.foot{margin-top:30px;padding-top:16px;border-top:1px solid var(--line);font-size:11.5px;color:var(--ink-3);line-height:1.7}
+.top__lock{font-family:var(--sans);font-size:12px;color:var(--ink-2);background:none;border:1px solid var(--line);padding:6px 10px;cursor:pointer}
+.gate{max-width:400px;margin:min(10vh,80px) auto 0;padding:0 20px 60px}
+.gate__box{border:1px solid var(--line);padding:22px}
+.gate h1{margin-top:12px;font-size:30px}
+@media(max-width:560px){
+  h1{font-size:28px}
+  .row2{grid-template-columns:1fr}
+  .card{padding:14px}
+  .tabs button{font-size:12px;padding:12px 6px}
+}
+</style>
+</head>
+<body>
+
+<div class="top">
+  <div class="top__in">
+    <span class="top__brand">Other than Works Mail Club — 관리자</span>
+    <span class="btn-row" style="gap:8px"><a class="top__back" href="../index.html">사이트 보기 ⇒</a><button class="top__lock" type="button" id="lockBtn" hidden>잠그기</button></span>
+  </div>
+</div>
+
+<!-- ============ 0. 열기 (아이디 · 비밀번호) ============ -->
+<div class="gate" id="gate">
+  <div class="gate__box">
+    <p class="top__brand">Other than Works Mail Club</p>
+    <h1>관리자</h1>
+    <p class="sub">아이디와 비밀번호를 넣으면 열립니다.</p>
+    <form id="gateForm" novalidate>
+      <div class="field">
+        <label for="gUser">아이디</label>
+        <input id="gUser" type="text" autocomplete="username" autocapitalize="off" autocorrect="off" spellcheck="false">
+      </div>
+      <div class="field">
+        <label for="gPass">비밀번호</label>
+        <input id="gPass" type="password" autocomplete="current-password">
+      </div>
+      <button class="btn" type="submit" style="width:100%">열기</button>
+      <div class="msg" id="gMsg"></div>
+    </form>
+    <p class="hint" style="margin-top:14px">한 번 열면 이 브라우저에서는 다시 묻지 않습니다. 공용 기기에서 열었다면 위의 ‘잠그기’를 눌러 주세요.</p>
+  </div>
+</div>
+
+<div class="wrap" id="app" hidden>
+  <h1>관리자</h1>
+  <p class="sub">사진을 올리고, 후기를 관리하고, 결제 링크를 넣는 곳입니다. 토큰은 이 브라우저에만 저장되고 사이트 파일에는 저장되지 않습니다.</p>
+
+  <!-- ============ 1. 연결 ============ -->
+  <div class="card card--fill" id="connCard">
+    <div class="btn-row" style="justify-content:space-between">
+      <span class="status" id="connStatus"><span class="dot" id="connDot"></span><span id="connText">아직 연결되지 않았습니다</span></span>
+      <button class="btn btn--ghost btn--sm" type="button" id="connTest">연결 확인</button>
+    </div>
+
+    <div class="field" style="margin-top:14px">
+      <label for="token">GitHub 토큰 (github_pat_…)</label>
+      <input id="token" type="password" autocomplete="off" autocapitalize="off" spellcheck="false" placeholder="github_pat_…">
+      <p class="hint">한 번만 붙여넣으면 이 브라우저에 저장됩니다. 다른 기기(아이패드·PC)에서는 그 기기에서 한 번 더 붙여넣어 주세요.</p>
+    </div>
+    <div class="btn-row">
+      <button class="btn" type="button" id="connSave">연결 저장</button>
+      <button class="btn btn--ghost btn--sm" type="button" id="connClear">연결 해제</button>
+    </div>
+
+    <details>
+      <summary>토큰 만드는 방법 (3단계, 2분)</summary>
+      <ol class="guide">
+        <li><a href="https://github.com/settings/personal-access-tokens/new" target="_blank" rel="noopener"><b>github.com/settings/personal-access-tokens/new</b></a> 를 엽니다. (깃허브 로그인 필요)</li>
+        <li><b>Repository access</b> → <code>Only select repositories</code> → <code>test</code> 하나만 고릅니다.<br>
+            <b>Permissions</b> → <b>Repository permissions</b> → <code>Contents</code> 를 <b>Read and write</b> 로 바꿉니다. (나머지는 그대로)</li>
+        <li><b>Generate token</b> 을 누르고 <code>github_pat_…</code> 로 시작하는 값을 복사해 위 칸에 붙여넣습니다. Expiration 은 1년을 권합니다.</li>
+      </ol>
+      <p class="hint" style="margin-top:10px">이 토큰은 <b>test</b> 저장소의 파일만 고칠 수 있습니다. 잃어버리면 위 사이트에서 새로 만들면 되고, 이전 토큰은 같은 화면에서 지울 수 있습니다.</p>
+    </details>
+  </div>
+
+  <!-- ============ 2. 탭 ============ -->
+  <div class="tabs" role="tablist">
+    <button type="button" role="tab" id="tabArc" aria-selected="true" aria-controls="pArc">지난 호 사진</button>
+    <button type="button" role="tab" id="tabRev" aria-selected="false" aria-controls="pRev">후기 관리</button>
+    <button type="button" role="tab" id="tabCfg" aria-selected="false" aria-controls="pCfg">설정</button>
+  </div>
+
+  <!-- ---------- 지난 호 ---------- -->
+  <section class="panel" id="pArc" role="tabpanel" aria-labelledby="tabArc">
+    <div class="card">
+      <p class="card__t">새 호 올리기</p>
+      <p class="card__d" style="margin-bottom:16px">폰 사진을 고르면 자동으로 줄여서(최대 1600px) 올립니다. 첫 번째 사진이 대표 사진이 됩니다.</p>
+
+      <div class="row2">
+        <div class="field">
+          <label for="aMonth">호 (YYYY-MM)</label>
+          <input id="aMonth" type="text" inputmode="numeric" placeholder="2026-12" autocomplete="off">
+        </div>
+        <div class="field">
+          <label for="aDate">발송일 (선택)</label>
+          <input id="aDate" type="text" placeholder="2026-12-26" autocomplete="off">
+        </div>
+        <div class="field">
+          <label for="aTitleEn">제목 (영어)</label>
+          <input id="aTitleEn" type="text" placeholder="December — Cozy Winter">
+        </div>
+        <div class="field">
+          <label for="aTitleKo">제목 (한국어)</label>
+          <input id="aTitleKo" type="text" placeholder="12월 — 포근한 겨울">
+        </div>
+        <div class="field">
+          <label for="aItemsEn">구성 (영어, 한 줄에 하나)</label>
+          <textarea id="aItemsEn" placeholder="Art print A5&#10;Sticker sheet&#10;Folded mini zine&#10;Hand-addressed envelope"></textarea>
+        </div>
+        <div class="field">
+          <label for="aItemsKo">구성 (한국어, 한 줄에 하나)</label>
+          <textarea id="aItemsKo" placeholder="아트 프린트 A5&#10;스티커 시트&#10;접힌 미니 진&#10;손으로 쓴 봉투"></textarea>
+        </div>
+        <div class="field field--full">
+          <label for="aNoteEn">짧은 설명 (영어, 선택)</label>
+          <input id="aNoteEn" type="text" placeholder="One drawing of the winter window, printed small.">
+        </div>
+        <div class="field field--full">
+          <label for="aNoteKo">짧은 설명 (한국어, 선택)</label>
+          <input id="aNoteKo" type="text" placeholder="겨울 창문을 그린 그림 한 장을 작게 인쇄했습니다.">
+        </div>
+        <div class="field field--full">
+          <label for="aFiles">사진 (여러 장 고를 수 있습니다)</label>
+          <input id="aFiles" type="file" accept="image/*" multiple>
+          <div class="thumbs" id="aThumbs"></div>
+        </div>
+      </div>
+
+      <div class="btn-row" style="margin-top:4px">
+        <button class="btn" type="button" id="aSend">사이트에 바로 올리기</button>
+        <button class="btn btn--ghost btn--sm" type="button" id="aClear">입력 지우기</button>
+      </div>
+      <div class="msg" id="aMsg"></div>
+      <div class="log" id="aLog"></div>
+    </div>
+
+    <div class="card">
+      <div class="btn-row" style="justify-content:space-between;margin-bottom:6px">
+        <p class="card__t" style="margin:0">올라간 지난 호</p>
+        <button class="btn btn--ghost btn--sm" type="button" id="aReload">새로고침</button>
+      </div>
+      <div class="list" id="aList"><p class="hint">불러오는 중…</p></div>
+    </div>
+  </section>
+
+  <!-- ---------- 후기 ---------- -->
+  <section class="panel" id="pRev" role="tabpanel" aria-labelledby="tabRev" hidden>
+    <div class="card">
+      <p class="card__t">후기 직접 올리기</p>
+      <p class="card__d" style="margin-bottom:16px">메일·DM으로 받은 후기를 여기에 그대로 옮겨 올릴 수 있습니다.</p>
+
+      <div class="row2">
+        <div class="field">
+          <label for="rName">이름</label>
+          <input id="rName" type="text" placeholder="김민선">
+        </div>
+        <div class="field">
+          <label for="rLoc">계신 곳 (선택)</label>
+          <input id="rLoc" type="text" placeholder="서울 / Berlin">
+        </div>
+        <div class="field">
+          <label for="rStar">별점</label>
+          <select id="rStar">
+            <option value="5" selected>★★★★★ 5</option>
+            <option value="4">★★★★☆ 4</option>
+            <option value="3">★★★☆☆ 3</option>
+            <option value="2">★★☆☆☆ 2</option>
+            <option value="1">★☆☆☆☆ 1</option>
+          </select>
+        </div>
+        <div class="field">
+          <label for="rMonth">호 (선택)</label>
+          <input id="rMonth" type="text" placeholder="2026-12" autocomplete="off">
+        </div>
+        <div class="field field--full">
+          <label for="rBody">후기 내용</label>
+          <textarea id="rBody" placeholder="봉투를 뜯는 순간이 제일 좋았어요."></textarea>
+        </div>
+        <div class="field field--full">
+          <label for="rPhoto">사진 (선택)</label>
+          <input id="rPhoto" type="file" accept="image/*">
+          <div class="thumbs" id="rThumbs"></div>
+        </div>
+      </div>
+
+      <div class="btn-row">
+        <button class="btn" type="button" id="rSend">사이트에 올리기</button>
+      </div>
+      <div class="msg" id="rMsg"></div>
+      <div class="log" id="rLog"></div>
+    </div>
+
+    <div class="card">
+      <div class="btn-row" style="justify-content:space-between;margin-bottom:6px">
+        <p class="card__t" style="margin:0">올라간 후기</p>
+        <button class="btn btn--ghost btn--sm" type="button" id="rReload">새로고침</button>
+      </div>
+      <div class="list" id="rList"><p class="hint">불러오는 중…</p></div>
+    </div>
+  </section>
+
+  <!-- ---------- 설정 ---------- -->
+  <section class="panel" id="pCfg" role="tabpanel" aria-labelledby="tabCfg" hidden>
+    <div class="card">
+      <p class="card__t">결제·후기 링크</p>
+      <p class="card__d" style="margin-bottom:16px">비워 두면 사이트는 “메일로 가입” 안내를 보여줍니다. 링크가 생기면 붙여넣고 저장하세요 — 가입하기 페이지 버튼이 바로 그 링크로 바뀝니다.</p>
+
+      <div class="field">
+        <label for="cPayhip">Payhip 구독 링크</label>
+        <input id="cPayhip" type="url" placeholder="https://payhip.com/b/xxxx" autocomplete="off">
+      </div>
+      <div class="field">
+        <label for="cPaypal">PayPal 구독 링크</label>
+        <input id="cPaypal" type="url" placeholder="https://www.paypal.com/webapps/billing/..." autocomplete="off">
+      </div>
+      <div class="field">
+        <label for="cHook">후기 웹훅 주소 (Google Apps Script, 선택)</label>
+        <input id="cHook" type="url" placeholder="https://script.google.com/macros/s/.../exec" autocomplete="off">
+        <p class="hint">비워 두면 후기 ‘보내기’는 손님의 메일 앱으로 내용을 미리 적어 엽니다. 웹훅이 있으면 사이트에서 바로 접수됩니다.</p>
+      </div>
+      <div class="btn-row">
+        <button class="btn" type="button" id="cSave">설정 저장</button>
+        <button class="btn btn--ghost btn--sm" type="button" id="cReload">다시 읽기</button>
+      </div>
+      <div class="msg" id="cMsg"></div>
+      <div class="log" id="cLog"></div>
+    </div>
+  </section>
+
+  <p class="foot">
+    아더댄웍스 메일 클럽 관리자 · <span id="repoLine">soreng2/test · mail-club/</span><br>
+    올린 사진은 깃허브에 저장되고, 사이트에는 1분 안에 보입니다. 사이트 주소: <a href="https://soreng2.github.io/test/mail-club/">soreng2.github.io/test/mail-club</a>
+  </p>
+</div>
+
+<script>
+/* ------------------------------------------------------------------
+   /admin — everything talks to the GitHub Contents API directly from
+   the browser. The token is typed by the user, kept in localStorage,
+   and never written into a file in this repository.
+-------------------------------------------------------------------*/
+(function () {
+  var OWNER = 'soreng2', REPO = 'test', BRANCH = 'main', BASE = 'mail-club';
+  var API = 'https://api.github.com';
+  var LS = 'otw_mc_token';
+  var UNLOCK = 'otw_mc_admin';
+  /* SHA-256 of the admin password — the password itself is not in this file.
+     A static page can only keep casual visitors out; the real protection is
+     that nothing can be changed without the GitHub token stored on the device. */
+  var USER_NAME = 'soreng2';
+  var PASS_SHA = 'be0da091344c9118c037ffb81a3a3614b41272187ba0d4eae780b1ffecf20d68';
+  var token = '';
+
+  function $(id) { return document.getElementById(id); }
+  function msg(el, kind, text) {
+    el.className = 'msg' + (kind ? ' msg--' + kind : '');
+    el.textContent = text || '';
+  }
+  function logLine(el, text) {
+    el.textContent += (el.textContent ? '\n' : '') + text;
+    el.scrollTop = el.scrollHeight;
+  }
+  function clearLog(el) { el.textContent = ''; }
+
+  /* ---------- base64 (UTF-8 safe) ---------- */
+  function b64utf8(str) {
+    var bytes = new TextEncoder().encode(str), bin = '', i;
+    for (i = 0; i < bytes.length; i++) { bin += String.fromCharCode(bytes[i]); }
+    return btoa(bin);
+  }
+  function utf8b64(b64) {
+    var bin = atob(String(b64).replace(/\s+/g, '')), bytes = new Uint8Array(bin.length), i;
+    for (i = 0; i < bin.length; i++) { bytes[i] = bin.charCodeAt(i); }
+    return new TextDecoder().decode(bytes);
+  }
+  function dataUrlB64(dataUrl) { return String(dataUrl).split(',')[1] || ''; }
+
+  /* ---------- GitHub ---------- */
+  function headers(extra) {
+    var h = { 'Accept': 'application/vnd.github+json', 'X-GitHub-Api-Version': '2022-11-28' };
+    if (token) { h['Authorization'] = 'Bearer ' + token; }
+    if (extra) { for (var k in extra) { h[k] = extra[k]; } }
+    return h;
+  }
+  function api(path, opts) {
+    opts = opts || {};
+    return fetch(API + path, {
+      method: opts.method || 'GET',
+      headers: headers(opts.headers),
+      body: opts.body
+    }).then(function (res) {
+      return res.text().then(function (txt) {
+        var data = null;
+        try { data = txt ? JSON.parse(txt) : null; } catch (e) { data = { raw: txt }; }
+        if (!res.ok) {
+          var err = new Error((data && data.message) || ('HTTP ' + res.status));
+          err.status = res.status;
+          err.data = data;
+          throw err;
+        }
+        return data;
+      });
+    });
+  }
+
+  function verify() {
+    var dot = $('connDot'), txt = $('connText');
+    txt.textContent = '확인 중…';
+    dot.className = 'dot';
+    return api('/repos/' + OWNER + '/' + REPO).then(function (repo) {
+      var perms = repo.permissions || {};
+      return api('/user').then(function (u) {
+        txt.textContent = '연결됨 · @' + u.login + ' · ' + repo.full_name;
+        dot.className = 'dot dot--on';
+        return true;
+      }).catch(function () {
+        txt.textContent = '연결됨 · ' + repo.full_name;
+        dot.className = 'dot dot--on';
+        return true;
+      });
+    }).catch(function (e) {
+      dot.className = 'dot dot--off';
+      if (!token) { txt.textContent = '아직 연결되지 않았습니다'; }
+      else if (e.status === 401) { txt.textContent = '토큰이 올바르지 않거나 만료됐습니다'; }
+      else if (e.status === 403) { txt.textContent = '권한이 없습니다 (Contents: Read and write 확인)'; }
+      else if (e.status === 404) { txt.textContent = '저장소를 찾을 수 없습니다 (토큰 범위에 test 추가 필요)'; }
+      else { txt.textContent = '연결 실패: ' + e.message; }
+      return false;
+    });
+  }
+
+  function getFile(path) {
+    return api('/repos/' + OWNER + '/' + REPO + '/contents/' + path + '?ref=' + BRANCH)
+      .then(function (d) { return { sha: d.sha, text: utf8b64(d.content) }; })
+      .catch(function (e) {
+        if (e.status === 404) { return null; }
+        throw e;
+      });
+  }
+  function putFile(path, b64, message, sha) {
+    var body = { message: message, content: b64, branch: BRANCH };
+    if (sha) { body.sha = sha; }
+    return api('/repos/' + OWNER + '/' + REPO + '/contents/' + path, {
+      method: 'PUT',
+      body: JSON.stringify(body)
+    });
+  }
+  function putFileAuto(path, b64, message) {
+    return getFile(path).then(function (cur) {
+      return putFile(path, b64, message, cur ? cur.sha : null);
+    }).catch(function (e) {
+      if (e.status === 422) {
+        return getFile(path).then(function (cur) {
+          return putFile(path, b64, message, cur ? cur.sha : null);
+        });
+      }
+      throw e;
+    });
+  }
+  function getJson(path, fallback) {
+    return getFile(path).then(function (f) {
+      if (!f) { return { list: fallback, sha: null }; }
+      var v;
+      try { v = JSON.parse(f.text); } catch (e) { v = fallback; }
+      if (!Array.isArray(v) && Array.isArray(fallback)) { v = fallback; }
+      return { list: v, sha: f.sha };
+    });
+  }
+  function saveJson(path, obj, message) {
+    return getFile(path).then(function (cur) {
+      return putFile(path, b64utf8(JSON.stringify(obj, null, 2) + '\n'), message, cur ? cur.sha : null);
+    });
+  }
+
+  /* ---------- image handling ---------- */
+  function loadImage(file) {
+    return new Promise(function (resolve, reject) {
+      var url = URL.createObjectURL(file);
+      var img = new Image();
+      img.onload = function () { URL.revokeObjectURL(url); resolve(img); };
+      img.onerror = function () { URL.revokeObjectURL(url); reject(new Error('이미지를 읽을 수 없습니다')); };
+      img.src = url;
+    });
+  }
+  function compress(file, maxW, quality) {
+    maxW = maxW || 1600; quality = quality || 0.86;
+    return loadImage(file).then(function (img) {
+      var w0 = img.naturalWidth || img.width, h0 = img.naturalHeight || img.height;
+      var scale = Math.min(1, maxW / w0);
+      var w = Math.max(1, Math.round(w0 * scale)), h = Math.max(1, Math.round(h0 * scale));
+      var c = document.createElement('canvas');
+      c.width = w; c.height = h;
+      var ctx = c.getContext('2d');
+      ctx.fillStyle = '#ffffff';
+      ctx.fillRect(0, 0, w, h);
+      ctx.drawImage(img, 0, 0, w, h);
+      return c.toDataURL('image/jpeg', quality);
+    });
+  }
+
+  /* ---------- connection UI ---------- */
+  function setToken(t) {
+    token = t || '';
+    try {
+      if (token) { localStorage.setItem(LS, token); } else { localStorage.removeItem(LS); }
+    } catch (e) {}
+  }
+  try { token = localStorage.getItem(LS) || ''; } catch (e) { token = ''; }
+  if (token) { $('token').value = token; }
+
+  $('connSave').addEventListener('click', function () {
+    var v = ($('token').value || '').trim();
+    if (!v) { msg($('aMsg'), 'err', '토큰을 붙여넣어 주세요.'); return; }
+    setToken(v);
+    verify().then(function (ok) {
+      if (ok) { loadArchive(); loadReviews(); loadConfig(); }
+    });
+  });
+  $('connClear').addEventListener('click', function () {
+    setToken('');
+    $('token').value = '';
+    $('connDot').className = 'dot';
+    $('connText').textContent = '아직 연결되지 않았습니다';
+  });
+  $('connTest').addEventListener('click', function () {
+    var v = ($('token').value || '').trim();
+    if (v && v !== token) { setToken(v); }
+    verify();
+  });
+
+  /* ---------- tabs ---------- */
+  var tabs = [['tabArc', 'pArc'], ['tabRev', 'pRev'], ['tabCfg', 'pCfg']];
+  tabs.forEach(function (pair) {
+    $(pair[0]).addEventListener('click', function () {
+      tabs.forEach(function (p) {
+        var on = p[0] === pair[0];
+        $(p[0]).setAttribute('aria-selected', on ? 'true' : 'false');
+        $(p[1]).hidden = !on;
+      });
+      if (pair[1] === 'pArc') { loadArchive(); }
+      if (pair[1] === 'pRev') { loadReviews(); }
+      if (pair[1] === 'pCfg') { loadConfig(); }
+    });
+  });
+
+  /* ---------- archive ---------- */
+  var aImages = [];
+  $('aFiles').addEventListener('change', function (ev) {
+    aImages = Array.prototype.slice.call(ev.target.files || []);
+    var box = $('aThumbs');
+    box.innerHTML = '';
+    aImages.slice(0, 8).forEach(function (f) {
+      var url = URL.createObjectURL(f);
+      var img = document.createElement('img');
+      img.src = url; img.alt = '';
+      img.onload = function () { URL.revokeObjectURL(url); };
+      box.appendChild(img);
+    });
+  });
+
+  function slugMonth(v) {
+    var m = String(v || '').trim();
+    var t = m.match(/^(\d{4})[.\-\/ ]?(\d{1,2})$/);
+    if (t) { return t[1] + '-' + ('0' + t[2]).slice(-2); }
+    return '';
+  }
+
+  $('aSend').addEventListener('click', function () {
+    var msgEl = $('aMsg'), logEl = $('aLog');
+    clearLog(logEl); msg(msgEl, '', '');
+    if (!token) { msg(msgEl, 'err', '먼저 위에서 토큰을 연결해 주세요.'); return; }
+
+    var month = slugMonth($('aMonth').value);
+    if (!month) { msg(msgEl, 'err', '호를 2026-12 처럼 적어주세요.'); return; }
+    if (!aImages.length) { msg(msgEl, 'err', '사진을 한 장 이상 골라주세요.'); return; }
+
+    var btn = $('aSend');
+    btn.disabled = true;
+    msg(msgEl, '', '올리는 중…');
+
+    var entry = {
+      id: month + '-' + Date.now().toString(36),
+      month: month,
+      dispatch: ($('aDate').value || '').trim(),
+      title_en: ($('aTitleEn').value || '').trim() || ('Issue ' + month),
+      title_ko: ($('aTitleKo').value || '').trim() || ($('aTitleEn').value || '').trim() || ('Issue ' + month),
+      items_en: ($('aItemsEn').value || '').split('\n').map(function (s) { return s.trim(); }).filter(Boolean),
+      items_ko: ($('aItemsKo').value || '').split('\n').map(function (s) { return s.trim(); }).filter(Boolean),
+      note_en: ($('aNoteEn').value || '').trim(),
+      note_ko: ($('aNoteKo').value || '').trim(),
+      cover: '',
+      images: [],
+      created_at: new Date().toISOString()
+    };
+
+    var paths = [];
+    var chain = Promise.resolve();
+    aImages.forEach(function (file, idx) {
+      chain = chain.then(function () {
+        logLine(logEl, '사진 ' + (idx + 1) + '/' + aImages.length + ' 줄이는 중…');
+        return compress(file, 1600, 0.86).then(function (dataUrl) {
+          var name = month + '-' + ('0' + (idx + 1)).slice(-2) + '.jpg';
+          var path = BASE + '/assets/archive/' + name;
+          logLine(logEl, '→ ' + name + ' 올리는 중 (' + Math.round(dataUrl.length * 0.75 / 1024) + 'KB)');
+          return putFileAuto(path, dataUrlB64(dataUrl), 'archive: ' + month + ' photo ' + (idx + 1))
+            .then(function () {
+              var rel = 'assets/archive/' + name;
+              entry.images.push(rel);
+              if (!entry.cover) { entry.cover = rel; }
+              paths.push(path);
+              logLine(logEl, '   완료');
+            });
+        });
+      });
+    });
+
+    chain.then(function () {
+      logLine(logEl, '지난 호 목록에 추가하는 중…');
+      return getJson(BASE + '/data/archive.json', []).then(function (cur) {
+        var list = cur.list.filter(function (it) { return it && it.month !== month; });
+        list.unshift(entry);
+        return saveJson(BASE + '/data/archive.json', list, 'archive: add ' + month);
+      });
+    }).then(function () {
+      logLine(logEl, '끝났습니다.');
+      msg(msgEl, 'ok', '올렸습니다! 1분 안에 지난 호 페이지에 보입니다. → https://soreng2.github.io/test/mail-club/archive.html');
+      ['aMonth', 'aDate', 'aTitleEn', 'aTitleKo', 'aItemsEn', 'aItemsKo', 'aNoteEn', 'aNoteKo'].forEach(function (id) { $(id).value = ''; });
+      $('aFiles').value = '';
+      $('aThumbs').innerHTML = '';
+      aImages = [];
+      loadArchive();
+    }).catch(function (e) {
+      logLine(logEl, '오류: ' + e.message);
+      msg(msgEl, 'err', '실패했습니다: ' + e.message + (e.status === 401 || e.status === 403 ? ' — 토큰 권한(Contents: Read and write)을 확인해 주세요.' : ''));
+    }).then(function () { btn.disabled = false; });
+  });
+
+  $('aClear').addEventListener('click', function () {
+    ['aMonth', 'aDate', 'aTitleEn', 'aTitleKo', 'aItemsEn', 'aItemsKo', 'aNoteEn', 'aNoteKo'].forEach(function (id) { $(id).value = ''; });
+    $('aFiles').value = '';
+    $('aThumbs').innerHTML = '';
+    aImages = [];
+    clearLog($('aLog')); msg($('aMsg'), '', '');
+  });
+
+  function loadArchive() {
+    var box = $('aList');
+    if (!token) { box.innerHTML = '<p class="hint">토큰을 연결하면 목록이 보입니다.</p>'; return; }
+    box.innerHTML = '<p class="hint">불러오는 중…</p>';
+    getJson(BASE + '/data/archive.json', []).then(function (cur) {
+      if (!cur.list.length) { box.innerHTML = '<p class="hint">아직 올린 호가 없습니다.</p>'; return; }
+      box.innerHTML = '';
+      cur.list.forEach(function (it) {
+        var row = document.createElement('div');
+        row.className = 'item';
+        if (it.cover) {
+          var img = document.createElement('img');
+          img.src = '../' + it.cover; img.alt = '';
+          row.appendChild(img);
+        }
+        var b = document.createElement('div');
+        b.className = 'item__b';
+        var t = document.createElement('div');
+        t.className = 'item__t';
+        t.textContent = (it.month || '') + ' · ' + (it.title_ko || it.title_en || '');
+        var d = document.createElement('div');
+        d.className = 'item__d';
+        d.textContent = (it.images ? it.images.length : 0) + '장 · ' + (it.id || '');
+        b.appendChild(t); b.appendChild(d);
+        row.appendChild(b);
+
+        var del = document.createElement('button');
+        del.className = 'btn btn--del btn--sm';
+        del.type = 'button';
+        del.textContent = '삭제';
+        del.addEventListener('click', function () {
+          if (!window.confirm((it.month || '') + ' ' + (it.title_ko || '') + ' 를 지난 호에서 지울까요? (사진 파일은 남습니다)')) { return; }
+          del.disabled = true;
+          del.textContent = '지우는 중…';
+          getJson(BASE + '/data/archive.json', []).then(function (c2) {
+            var list = c2.list.filter(function (x) { return x && x.id !== it.id; });
+            return saveJson(BASE + '/data/archive.json', list, 'archive: remove ' + (it.month || it.id));
+          }).then(function () {
+            loadArchive();
+            msg($('aMsg'), 'ok', (it.month || '') + ' 를 지웠습니다.');
+          }).catch(function (e) {
+            del.disabled = false; del.textContent = '삭제';
+            msg($('aMsg'), 'err', '지우지 못했습니다: ' + e.message);
+          });
+        });
+        row.appendChild(del);
+        box.appendChild(row);
+      });
+    }).catch(function (e) {
+      box.innerHTML = '';
+      var p = document.createElement('p');
+      p.className = 'hint';
+      p.textContent = '목록을 불러오지 못했습니다: ' + e.message;
+      box.appendChild(p);
+    });
+  }
+  $('aReload').addEventListener('click', loadArchive);
+
+  /* ---------- reviews ---------- */
+  var rPhoto = null;
+  $('rPhoto').addEventListener('change', function (ev) {
+    rPhoto = (ev.target.files && ev.target.files[0]) || null;
+    var box = $('rThumbs');
+    box.innerHTML = '';
+    if (rPhoto) {
+      var url = URL.createObjectURL(rPhoto);
+      var img = document.createElement('img');
+      img.src = url; img.alt = '';
+      img.onload = function () { URL.revokeObjectURL(url); };
+      box.appendChild(img);
+    }
+  });
+
+  $('rSend').addEventListener('click', function () {
+    var msgEl = $('rMsg'), logEl = $('rLog');
+    clearLog(logEl); msg(msgEl, '', '');
+    if (!token) { msg(msgEl, 'err', '먼저 위에서 토큰을 연결해 주세요.'); return; }
+
+    var name = ($('rName').value || '').trim();
+    var body = ($('rBody').value || '').trim();
+    if (!name) { msg(msgEl, 'err', '이름을 적어주세요.'); return; }
+    if (!body) { msg(msgEl, 'err', '후기 내용을 적어주세요.'); return; }
+
+    var btn = $('rSend');
+    btn.disabled = true;
+    msg(msgEl, '', '올리는 중…');
+
+    var id = 'rv-' + Date.now().toString(36);
+    var entry = {
+      id: id,
+      name: name,
+      location: ($('rLoc').value || '').trim(),
+      rating: parseInt($('rStar').value, 10) || 5,
+      month: ($('rMonth').value || '').trim(),
+      comment: body,
+      photo: '',
+      created_at: new Date().toISOString()
+    };
+
+    var chain = Promise.resolve();
+    if (rPhoto) {
+      chain = chain.then(function () {
+        logLine(logEl, '사진 줄이는 중…');
+        return compress(rPhoto, 1200, 0.84).then(function (dataUrl) {
+          var path = BASE + '/assets/reviews/' + id + '.jpg';
+          logLine(logEl, '→ ' + id + '.jpg 올리는 중');
+          return putFileAuto(path, dataUrlB64(dataUrl), 'review photo: ' + name).then(function () {
+            entry.photo = 'assets/reviews/' + id + '.jpg';
+          });
+        });
+      });
+    }
+
+    chain.then(function () {
+      logLine(logEl, '후기 목록에 추가하는 중…');
+      return getJson(BASE + '/data/reviews.json', []).then(function (cur) {
+        var list = cur.list.slice();
+        list.unshift(entry);
+        return saveJson(BASE + '/data/reviews.json', list, 'reviews: add ' + name);
+      });
+    }).then(function () {
+      msg(msgEl, 'ok', '올렸습니다! 1분 안에 후기 페이지에 보입니다.');
+      ['rName', 'rLoc', 'rMonth', 'rBody'].forEach(function (i) { $(i).value = ''; });
+      $('rPhoto').value = '';
+      $('rThumbs').innerHTML = '';
+      rPhoto = null;
+      loadReviews();
+    }).catch(function (e) {
+      logLine(logEl, '오류: ' + e.message);
+      msg(msgEl, 'err', '실패했습니다: ' + e.message);
+    }).then(function () { btn.disabled = false; });
+  });
+
+  function loadReviews() {
+    var box = $('rList');
+    if (!token) { box.innerHTML = '<p class="hint">토큰을 연결하면 목록이 보입니다.</p>'; return; }
+    box.innerHTML = '<p class="hint">불러오는 중…</p>';
+    getJson(BASE + '/data/reviews.json', []).then(function (cur) {
+      if (!cur.list.length) { box.innerHTML = '<p class="hint">아직 올린 후기가 없습니다.</p>'; return; }
+      box.innerHTML = '';
+      cur.list.forEach(function (it) {
+        var row = document.createElement('div');
+        row.className = 'item';
+        if (it.photo) {
+          var img = document.createElement('img');
+          img.src = '../' + it.photo; img.alt = '';
+          row.appendChild(img);
+        }
+        var b = document.createElement('div');
+        b.className = 'item__b';
+        var t = document.createElement('div');
+        t.className = 'item__t';
+        t.textContent = (it.name || '') + ' · ' + (it.rating || '') + '/5' + (it.month ? ' · ' + it.month : '');
+        var d = document.createElement('div');
+        d.className = 'item__d';
+        d.textContent = it.comment || '';
+        b.appendChild(t); b.appendChild(d);
+        row.appendChild(b);
+
+        var del = document.createElement('button');
+        del.className = 'btn btn--del btn--sm';
+        del.type = 'button';
+        del.textContent = '삭제';
+        del.addEventListener('click', function () {
+          if (!window.confirm((it.name || '') + ' 님의 후기를 지울까요?')) { return; }
+          del.disabled = true; del.textContent = '지우는 중…';
+          getJson(BASE + '/data/reviews.json', []).then(function (c2) {
+            var list = c2.list.filter(function (x) { return x && x.id !== it.id; });
+            return saveJson(BASE + '/data/reviews.json', list, 'reviews: remove ' + (it.name || it.id));
+          }).then(function () {
+            loadReviews();
+            msg($('rMsg'), 'ok', '지웠습니다.');
+          }).catch(function (e) {
+            del.disabled = false; del.textContent = '삭제';
+            msg($('rMsg'), 'err', '지우지 못했습니다: ' + e.message);
+          });
+        });
+        row.appendChild(del);
+        box.appendChild(row);
+      });
+    }).catch(function (e) {
+      box.innerHTML = '';
+      var p = document.createElement('p');
+      p.className = 'hint';
+      p.textContent = '목록을 불러오지 못했습니다: ' + e.message;
+      box.appendChild(p);
+    });
+  }
+  $('rReload').addEventListener('click', loadReviews);
+
+  /* ---------- config ---------- */
+  function loadConfig() {
+    if (!token) { msg($('cMsg'), '', '토큰을 연결하면 설정을 읽고 저장할 수 있습니다.'); return; }
+    msg($('cMsg'), '', '');
+    getFile(BASE + '/data/config.json').then(function (f) {
+      var cfg = {};
+      if (f) { try { cfg = JSON.parse(f.text) || {}; } catch (e) { cfg = {}; } }
+      $('cPayhip').value = cfg.payhip_url || '';
+      $('cPaypal').value = cfg.paypal_url || '';
+      $('cHook').value = cfg.review_webhook_url || '';
+      msg($('cMsg'), 'ok', '불러왔습니다.');
+    }).catch(function (e) {
+      msg($('cMsg'), 'err', '설정을 읽지 못했습니다: ' + e.message);
+    });
+  }
+  $('cReload').addEventListener('click', loadConfig);
+
+  $('cSave').addEventListener('click', function () {
+    if (!token) { msg($('cMsg'), 'err', '먼저 위에서 토큰을 연결해 주세요.'); return; }
+    var msgEl = $('cMsg');
+    msg(msgEl, '', '저장 중…');
+    getFile(BASE + '/data/config.json').then(function (f) {
+      var cfg = {};
+      if (f) { try { cfg = JSON.parse(f.text) || {}; } catch (e) { cfg = {}; } }
+      cfg.payhip_url = ($('cPayhip').value || '').trim();
+      cfg.paypal_url = ($('cPaypal').value || '').trim();
+      cfg.review_webhook_url = ($('cHook').value || '').trim();
+      if (cfg.email === undefined) { cfg.email = 'mon.mut.friends@gmail.com'; }
+      if (cfg.instagram === undefined) { cfg.instagram = 'other.than.works'; }
+      if (cfg.price_monthly_usd === undefined) { cfg.price_monthly_usd = 15; }
+      if (cfg.price_archive_usd === undefined) { cfg.price_archive_usd = 20; }
+      return saveJson(BASE + '/data/config.json', cfg, 'config: update links');
+    }).then(function () {
+      msg(msgEl, 'ok', '저장했습니다. 가입하기 페이지에 1분 안에 반영됩니다.');
+    }).catch(function (e) {
+      msg(msgEl, 'err', '저장하지 못했습니다: ' + e.message);
+    });
+  });
+
+  /* ---------- gate ---------- */
+  function sha256hex(s) {
+    if (!(window.crypto && window.crypto.subtle)) {
+      return Promise.reject(new Error('보안 연결(https://)에서만 열 수 있습니다. 주소를 확인해 주세요.'));
+    }
+    return window.crypto.subtle.digest('SHA-256', new TextEncoder().encode(s)).then(function (buf) {
+      var b = new Uint8Array(buf), out = '', i;
+      for (i = 0; i < b.length; i++) { out += ('0' + b[i].toString(16)).slice(-2); }
+      return out;
+    });
+  }
+  function isUnlocked() {
+    try { return localStorage.getItem(UNLOCK) === '1'; } catch (e) { return false; }
+  }
+  function showApp(on) {
+    $('app').hidden = !on;
+    $('gate').hidden = on;
+    $('lockBtn').hidden = !on;
+    if (on) {
+      if (token) { verify(); }
+      loadArchive();
+      loadReviews();
+      loadConfig();
+    } else {
+      $('gPass').value = '';
+      $('gMsg').className = 'msg';
+      $('gMsg').textContent = '';
+    }
+  }
+  $('gateForm').addEventListener('submit', function (ev) {
+    ev.preventDefault();
+    var u = ($('gUser').value || '').trim();
+    var p = $('gPass').value || '';
+    if (!p) { msg($('gMsg'), 'err', '비밀번호를 넣어 주세요.'); return; }
+    if (u !== USER_NAME) { msg($('gMsg'), 'err', '아이디 또는 비밀번호가 맞지 않습니다.'); return; }
+    msg($('gMsg'), '', '확인 중…');
+    sha256hex(p).then(function (hex) {
+      if (hex !== PASS_SHA) {
+        msg($('gMsg'), 'err', '아이디 또는 비밀번호가 맞지 않습니다.');
+        return;
+      }
+      try { localStorage.setItem(UNLOCK, '1'); } catch (e) {}
+      $('gPass').value = '';
+      msg($('gMsg'), '', '');
+      showApp(true);
+    }).catch(function (e) {
+      msg($('gMsg'), 'err', e.message);
+    });
+  });
+  $('lockBtn').addEventListener('click', function () {
+    try { localStorage.removeItem(UNLOCK); } catch (e) {}
+    showApp(false);
+  });
+
+  /* first paint — open straight away only if this browser was unlocked before */
+  showApp(isUnlocked());
+})();
+</script>
+</body>
+</html>

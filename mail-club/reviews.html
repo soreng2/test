@@ -1,0 +1,362 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+<meta charset="utf-8">
+<meta name="viewport" content="width=device-width, initial-scale=1">
+<meta name="robots" content="index,follow">
+<link rel="icon" href="data:image/svg+xml,%3Csvg xmlns='http://www.w3.org/2000/svg' viewBox='0 0 64 64'%3E%3Crect width='64' height='64' fill='%23ffffff'/%3E%3Crect x='9' y='9' width='46' height='46' fill='none' stroke='%23111111' stroke-width='4'/%3E%3C/svg%3E">
+<title data-en="Reviews — Other than Works Mail Club" data-ko="후기 — 아더댄웍스 메일 클럽" id="docTitle">Reviews — Other than Works Mail Club</title>
+<meta name="description" id="docDesc"
+  data-en="What subscribers said about their letters from the Other than Works Mail Club."
+  data-ko="아더댄웍스 메일 클럽 구독자들이 남긴 후기."
+  content="What subscribers said about their letters from the Other than Works Mail Club.">
+<link rel="preconnect" href="https://fonts.googleapis.com"><link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
+<link href="https://fonts.googleapis.com/css2?family=Gowun+Batang:wght@400;700&family=Noto+Serif+KR:wght@400;600;700&display=swap" rel="stylesheet">
+<link rel="stylesheet" href="assets/style.css">
+</head>
+<body>
+
+<!-- language state: no script, no storage — just two radios -->
+<input class="lang-in" type="radio" name="lang" id="lang-en" checked>
+<input class="lang-in" type="radio" name="lang" id="lang-ko">
+
+<div class="page">
+
+<header class="hdr">
+  <div class="hdr__in">
+    <a class="brand" href="index.html">Other than Works Mail Club</a>
+    <nav class="nav" aria-label="Pages / 페이지">
+      <a class="nav__a" href="index.html"><span class="t-en">About</span><span class="t-ko">소개</span></a>
+      <a class="nav__a" href="archive.html"><span class="t-en">Archive</span><span class="t-ko">지난 호</span></a>
+      <a class="nav__a" href="subscribe.html"><span class="t-en">Subscribe</span><span class="t-ko">가입</span></a>
+      <a class="nav__a" href="reviews.html" aria-current="page"><span class="t-en">Reviews</span><span class="t-ko">후기</span></a>
+    </nav>
+    <div class="hdr__right">
+      <div class="lang" role="group" aria-label="Language / 언어">
+        <label class="lang__btn lang__en" for="lang-en">EN</label>
+        <label class="lang__btn lang__ko" for="lang-ko">KR</label>
+      </div>
+      <a class="btn btn--sm hdr__cta" href="subscribe.html"><span class="t-en">Subscribe</span><span class="t-ko">구독하기</span></a>
+    </div>
+  </div>
+</header>
+
+<main>
+
+  <section class="phead">
+    <div class="wrap">
+      <p class="label"><span class="t-en">Reviews</span><span class="t-ko">후기</span></p>
+      <h1 class="h1">
+        <span class="t-en">Letters back.</span><span class="t-ko">받은 편지들.</span>
+      </h1>
+      <p class="lead">
+        <span class="t-en">A sentence from the people who opened the envelope. What arrived, what stayed on the desk.</span><span class="t-ko">봉투를 뜯은 분들이 보내준 짧은 기록. 무엇이 도착했고, 무엇이 책상에 남았는지.</span>
+      </p>
+    </div>
+  </section>
+
+  <section class="sec sec--tight">
+    <div class="wrap">
+      <div class="arcbar">
+        <p class="micro" id="revCount"><span class="t-en">Loading…</span><span class="t-ko">불러오는 중…</span></p>
+        <p class="micro"><a class="link-u" href="#write"><span class="t-en">Write one below</span><span class="t-ko">아래에서 후기 남기기</span></a></p>
+      </div>
+
+      <div id="revList" class="revs" hidden></div>
+      <div id="revEmpty" hidden></div>
+
+      <noscript>
+        <div class="empty">
+          <div class="empty__mark"></div>
+          <p class="h3">아직 도착한 후기가 없습니다</p>
+          <p class="lead">후기 목록은 자바스크립트를 켜면 보입니다. 후기는 <a class="link-u" href="mailto:mon.mut.friends@gmail.com">메일</a>로도 보내실 수 있습니다.</p>
+        </div>
+      </noscript>
+    </div>
+  </section>
+
+  <!-- ---------- write a review ---------- -->
+  <section class="sec" id="write">
+    <div class="wrap">
+      <div class="sec__head">
+        <p class="label"><span class="t-en">Write a review</span><span class="t-ko">후기 남기기</span></p>
+        <h2 class="h2"><span class="t-en">One sentence is enough.</span><span class="t-ko">한 문장이면 충분합니다.</span></h2>
+        <p class="lead" style="font-size:14px">
+          <span class="t-en">Every note is read before it goes up. If you would rather send a photograph too, write to me by email.</span><span class="t-ko">남겨주신 글은 확인한 뒤에 올라갑니다. 사진도 함께 보내고 싶다면 메일로 보내주세요.</span>
+        </p>
+      </div>
+
+      <form class="form" id="revForm" novalidate>
+        <div class="field">
+          <label class="field__l" for="rName"><span class="t-en">Name</span><span class="t-ko">이름</span></label>
+          <input id="rName" name="name" type="text" autocomplete="name" required>
+        </div>
+        <div class="field">
+          <label class="field__l" for="rLoc"><span class="t-en">Where you are (optional)</span><span class="t-ko">계신 곳 (선택)</span></label>
+          <input id="rLoc" name="location" type="text" placeholder="Seoul / Berlin / …">
+        </div>
+        <div class="field">
+          <label class="field__l" for="rStar"><span class="t-en">Rating</span><span class="t-ko">별점</span></label>
+          <select id="rStar" name="rating">
+            <option value="5" selected>★★★★★ &nbsp;5</option>
+            <option value="4">★★★★☆ &nbsp;4</option>
+            <option value="3">★★★☆☆ &nbsp;3</option>
+            <option value="2">★★☆☆☆ &nbsp;2</option>
+            <option value="1">★☆☆☆☆ &nbsp;1</option>
+          </select>
+        </div>
+        <div class="field">
+          <label class="field__l" for="rMonth"><span class="t-en">Which issue (optional)</span><span class="t-ko">어느 호 (선택)</span></label>
+          <input id="rMonth" name="month" type="text" inputmode="numeric" placeholder="2026-12" autocomplete="off">
+        </div>
+        <div class="field field--full">
+          <label class="field__l" for="rBody"><span class="t-en">Your note</span><span class="t-ko">후기 내용</span></label>
+          <textarea id="rBody" name="comment" required></textarea>
+          <p class="field__h"><span class="t-en">Korean or English, either is fine.</span><span class="t-ko">한국어·영어 모두 괜찮습니다.</span></p>
+        </div>
+        <div class="form__foot">
+          <button class="btn" type="submit" id="revSend">
+            <span class="t-en">Send the review</span><span class="t-ko">후기 보내기</span>
+          </button>
+          <button class="btn btn--sm" type="button" id="revCopy" style="background:#fff;color:var(--ink)">
+            <span class="t-en">Copy the text instead</span><span class="t-ko">내용 복사하기</span>
+          </button>
+        </div>
+        <div class="field--full" id="revMsg" hidden></div>
+      </form>
+    </div>
+  </section>
+
+</main>
+
+<footer class="ftr">
+  <div class="wrap">
+    <div class="ftr__top">
+      <div>
+        <p class="brand brand--big">Other than Works Mail Club</p>
+        <p class="ftr__note"><span class="t-en">A monthly paper letter from Goyang, Korea.</span><span class="t-ko">경기 고양 아더댄웍스에서 보내는 매달의 종이 편지.</span></p>
+      </div>
+      <div class="ftr__links">
+        <a href="index.html"><span class="t-en">About</span><span class="t-ko">소개</span></a>
+        <a href="archive.html"><span class="t-en">Archive</span><span class="t-ko">지난 호</span></a>
+        <a href="subscribe.html"><span class="t-en">Subscribe</span><span class="t-ko">가입</span></a>
+        <a href="reviews.html"><span class="t-en">Reviews</span><span class="t-ko">후기</span></a>
+        <a href="mailto:mon.mut.friends@gmail.com">mon.mut.friends@gmail.com</a>
+        <a href="https://www.instagram.com/other.than.works" target="_blank" rel="noopener">@other.than.works</a>
+      </div>
+    </div>
+    <div class="ftr__bot">
+      <span class="micro">© 2026 Other than Works Mail Club</span>
+      <span class="micro"><span class="t-en">Drawings by Soreng · Goyang, Korea</span><span class="t-ko">그림 · 소랭 · 경기 고양</span></span>
+    </div>
+  </div>
+</footer>
+
+</div><!-- /.page -->
+
+<script>
+/* The EN | KR switch is pure CSS. This block reads data/reviews.json and
+   draws the list, and sends the form either to a Google Apps Script webhook
+   (data/config.json → review_webhook_url) or, until that exists, to the
+   user's own mail app with everything already written. */
+function langMeta(lang) {
+  try {
+    document.documentElement.setAttribute('lang', lang === 'ko' ? 'ko' : 'en');
+    var t = document.getElementById('docTitle');
+    if (t) { var tv = t.getAttribute('data-' + lang); if (tv) { document.title = tv; } }
+    var d = document.getElementById('docDesc');
+    if (d) { var dv = d.getAttribute('data-' + lang); if (dv) { d.setAttribute('content', dv); } }
+  } catch (e) {}
+}
+(function () {
+  var list = document.getElementById('revList');
+  var emptyBox = document.getElementById('revEmpty');
+  var countEl = document.getElementById('revCount');
+  var form = document.getElementById('revForm');
+  var msg = document.getElementById('revMsg');
+  var webhook = '';
+  var MAIL = 'mon.mut.friends@gmail.com';
+
+  try {
+    var rbEn = document.getElementById('lang-en'), rbKo = document.getElementById('lang-ko');
+    if (rbEn) { rbEn.onchange = function () { langMeta('en'); }; }
+    if (rbKo) { rbKo.onchange = function () { langMeta('ko'); }; }
+  } catch (e) {}
+
+  function el(tag, cls, text) {
+    var n = document.createElement(tag);
+    if (cls) { n.className = cls; }
+    if (text != null) { n.textContent = text; }
+    return n;
+  }
+  function both(tag, cls, en, ko) {
+    var n = el(tag, cls);
+    n.appendChild(el('span', 't-en', en || ''));
+    n.appendChild(el('span', 't-ko', ko || en || ''));
+    return n;
+  }
+  function showNotice(kind, en, ko) {
+    msg.hidden = false;
+    msg.innerHTML = '';
+    var n = el('div', 'notice ' + (kind === 'ok' ? 'notice--ok' : kind === 'err' ? 'notice--err' : ''));
+    n.appendChild(both('span', '', en, ko));
+    msg.appendChild(n);
+  }
+
+  function stars(rating) {
+    var r = Math.max(0, Math.min(5, parseInt(rating, 10) || 0));
+    var p = el('p', 'rev__star');
+    p.appendChild(document.createTextNode('★★★★★'.slice(0, r)));
+    if (r < 5) {
+      var rest = el('span');
+      rest.textContent = '★★★★★'.slice(r);
+      p.appendChild(rest);
+    }
+    p.setAttribute('aria-label', r + ' / 5');
+    return p;
+  }
+
+  function row(it) {
+    var a = el('article', 'rev');
+    var meta = el('div', 'rev__meta');
+    meta.appendChild(el('p', 'rev__who', it.name || 'A subscriber'));
+    var where = [];
+    if (it.location) { where.push(it.location); }
+    if (it.month) { where.push(String(it.month).replace('-', '.')); }
+    if (where.length) { meta.appendChild(el('p', 'rev__loc', where.join(' · '))); }
+    meta.appendChild(stars(it.rating));
+    var body = el('p', 'rev__body', it.comment || '');
+    a.appendChild(meta);
+    a.appendChild(body);
+    if (it.photo) {
+      var ph = el('img', 'rev__ph');
+      ph.src = it.photo; ph.alt = ''; ph.loading = 'lazy';
+      a.appendChild(ph);
+    }
+    return a;
+  }
+
+  function render(items) {
+    list.innerHTML = '';
+    if (!items.length) {
+      list.hidden = true;
+      emptyBox.hidden = false;
+      emptyBox.innerHTML = '';
+      var d = el('div', 'empty');
+      d.appendChild(el('div', 'empty__mark'));
+      d.appendChild(both('p', 'h3', 'No reviews yet', '아직 도착한 후기가 없습니다'));
+      d.appendChild(both('p', 'lead',
+        'The first letters are on their way. When a subscriber writes back, their note appears here.',
+        '첫 우편이 가고 있습니다. 구독자분의 답장이 도착하면 이 자리에 하나씩 쌓입니다.'));
+      emptyBox.appendChild(d);
+      countEl.innerHTML = '';
+      countEl.appendChild(both('span', '', 'No reviews yet', '아직 후기가 없습니다'));
+      return;
+    }
+    list.hidden = false;
+    emptyBox.hidden = true;
+    items.forEach(function (it) { list.appendChild(row(it)); });
+    countEl.innerHTML = '';
+    countEl.appendChild(both('span', '', items.length + (items.length === 1 ? ' review' : ' reviews'),
+                                     '후기 ' + items.length + '개'));
+  }
+
+  try {
+    fetch('data/reviews.json', { cache: 'no-store' }).then(function (r) {
+      if (!r.ok) { throw new Error('HTTP ' + r.status); }
+      return r.json();
+    }).then(function (items) {
+      items = Array.isArray(items) ? items.slice().sort(function (a, b) {
+        return String(b.created_at || '').localeCompare(String(a.created_at || ''));
+      }) : [];
+      render(items);
+    }).catch(function () { render([]); });
+  } catch (e) { render([]); }
+
+  try {
+    fetch('data/config.json', { cache: 'no-store' }).then(function (r) {
+      return r.ok ? r.json() : {};
+    }).then(function (cfg) {
+      if (cfg && cfg.review_webhook_url) { webhook = cfg.review_webhook_url; }
+    }).catch(function () {});
+  } catch (e) {}
+
+  function collect() {
+    return {
+      name: (document.getElementById('rName').value || '').trim(),
+      location: (document.getElementById('rLoc').value || '').trim(),
+      rating: parseInt(document.getElementById('rStar').value, 10) || 5,
+      month: (document.getElementById('rMonth').value || '').trim(),
+      comment: (document.getElementById('rBody').value || '').trim()
+    };
+  }
+  function asText(d) {
+    var lines = ['Name: ' + d.name];
+    if (d.location) { lines.push('Where: ' + d.location); }
+    lines.push('Rating: ' + d.rating + ' / 5');
+    if (d.month) { lines.push('Issue: ' + d.month); }
+    lines.push('', d.comment);
+    return lines.join('\n');
+  }
+  function mailLink(d) {
+    return 'mailto:' + MAIL +
+      '?subject=' + encodeURIComponent('Other than Works Mail Club — review from ' + (d.name || 'a subscriber')) +
+      '&body=' + encodeURIComponent(asText(d));
+  }
+
+  if (form) {
+    form.addEventListener('submit', function (ev) {
+      ev.preventDefault();
+      var d = collect();
+      if (!d.name) { showNotice('err', 'Please add your name.', '이름을 적어주세요.'); return; }
+      if (!d.comment) { showNotice('err', 'Please write a sentence.', '후기 내용을 적어주세요.'); return; }
+      d.created_at = new Date().toISOString();
+      if (webhook) {
+        showNotice('', 'Sending…', '보내는 중…');
+        fetch(webhook, {
+          method: 'POST',
+          mode: 'no-cors',
+          headers: { 'Content-Type': 'text/plain;charset=utf-8' },
+          body: JSON.stringify(d)
+        }).then(function () {
+          form.reset();
+          showNotice('ok', 'Thank you — it is on its way. It appears here once I have read it.',
+                           '감사합니다. 잘 보냈습니다. 확인한 뒤 이 자리에 올라갑니다.');
+        }).catch(function () {
+          showNotice('err', 'The webhook did not answer. Sending by email instead.',
+                            '전송에 실패했습니다. 대신 메일로 보내드릴게요.');
+          window.location.href = mailLink(d);
+        });
+      } else {
+        window.location.href = mailLink(d);
+        showNotice('ok', 'Your mail app should open with the review already written — just press send. If nothing opens, use “Copy the text instead”.',
+                         '메일 앱이 열리면 내용이 미리 적혀 있습니다. 그대로 보내기만 누르시면 됩니다. 아무것도 열리지 않으면 ‘내용 복사하기’를 눌러 주세요.');
+      }
+    });
+  }
+
+  var copyBtn = document.getElementById('revCopy');
+  if (copyBtn) {
+    copyBtn.addEventListener('click', function () {
+      var d = collect();
+      if (!d.comment) { showNotice('err', 'Write the review first.', '후기 내용을 먼저 적어주세요.'); return; }
+      var text = asText(d);
+      var done = function () {
+        showNotice('ok', 'Copied. Paste it into a message to ' + MAIL + '.',
+                         '복사했습니다. ' + MAIL + ' 로 보내는 메일에 붙여넣어 주세요.');
+      };
+      try {
+        if (navigator.clipboard && navigator.clipboard.writeText) {
+          navigator.clipboard.writeText(text).then(done).catch(done);
+        } else {
+          var ta = document.createElement('textarea');
+          ta.value = text; document.body.appendChild(ta); ta.select();
+          document.execCommand('copy'); document.body.removeChild(ta); done();
+        }
+      } catch (e) { done(); }
+    });
+  }
+})();
+</script>
+</body>
+</html>
