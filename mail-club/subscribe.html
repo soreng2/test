@@ -137,6 +137,10 @@
         <h2 class="h2"><span class="t-en">Start with this month's letter.</span><span class="t-ko">이번 달 편지부터 시작하세요.</span></h2>
       </div>
 
+      <div class="feat-wrap" id="joinFeat" hidden style="margin-bottom:26px">
+        <div class="feat-stack" id="joinFeatCards"></div>
+      </div>
+
       <div class="cta-row" id="payRow" hidden></div>
 
       <div id="payFallback">
@@ -224,11 +228,14 @@
 
 </div><!-- /.page -->
 
+<script src="assets/issues.js"></script>
 <script>
 /* The EN | KR switch is pure CSS. This block only: (1) follows the language
    in <title>/<meta>, (2) turns payment URLs from data/config.json into real
    buttons — payhip_url and paypal_url. While both are empty the email
-   fallback stays on screen. Nothing here is needed to read the page. */
+   fallback stays on screen, (3) shows the letter that has not gone out yet,
+   so "start with this month's letter" has something to point at.
+   Nothing here is needed to read the page. */
 function langMeta(lang) {
   try {
     document.documentElement.setAttribute('lang', lang === 'ko' ? 'ko' : 'en');
@@ -275,6 +282,63 @@ function langMeta(lang) {
       }
       if (made) { row.hidden = false; if (fb) { fb.hidden = true; } }
     }).catch(function () {});
+  } catch (e) {}
+  /* 이번 호 — 발송일이 오늘 이후인 편지가 있을 때만. 인스타그램·메일에서
+     링크를 받고 처음 온 사람이 "지금 받으면 뭐가 오는지"를 바로 보게. */
+  try {
+    var box = document.getElementById('joinFeatCards');
+    var wrap = document.getElementById('joinFeat');
+    if (box && wrap) {
+      fetch('data/archive.json', { cache: 'no-store' }).then(function (r) {
+        return r.ok ? r.json() : null;
+      }).then(function (list) {
+        if (!Array.isArray(list) || !list.length) { return; }
+        var H = window.OTWMC;
+        var cur = H ? H.split(list, H.todaySeoul()).current : [];
+        if (!cur.length) { return; }
+        var it = cur[0];
+        var photos = H ? H.photosOf(it) : (it.images || []);
+        var b = H ? H.badge(it) : { en: 'This issue', ko: '이번 호' };
+        var a = document.createElement('a');
+        a.className = 'feat feat--row';
+        a.href = H ? H.issueHref(it) : ('issue.html?id=' + encodeURIComponent(it.id || ''));
+        var ibox = document.createElement('span');
+        ibox.className = 'feat__img';
+        if (photos.length) {
+          var im = document.createElement('img'); im.src = photos[0]; im.alt = ''; ibox.appendChild(im);
+        } else {
+          ibox.className = 'feat__img feat__img--empty';
+          var inn = document.createElement('span'); inn.className = 'slot__in'; inn.textContent = it.month || '';
+          ibox.appendChild(inn);
+        }
+        var body = document.createElement('span'); body.className = 'feat__body';
+        var badge = document.createElement('span'); badge.className = 'badge badge--now';
+        var be = document.createElement('span'); be.className = 't-en'; be.textContent = b.en;
+        var bk = document.createElement('span'); bk.className = 't-ko'; bk.textContent = b.ko;
+        badge.appendChild(be); badge.appendChild(bk);
+        var ti = document.createElement('span'); ti.className = 'feat__t';
+        var te = document.createElement('span'); te.className = 't-en'; te.textContent = H ? H.title(it, 'en') : (it.title_en || '');
+        var tk = document.createElement('span'); tk.className = 't-ko'; tk.textContent = H ? H.title(it, 'ko') : (it.title_ko || '');
+        ti.appendChild(te); ti.appendChild(tk);
+        body.appendChild(badge); body.appendChild(ti);
+        var dEn = H ? H.summary(it, 'en') : (it.note_en || '');
+        var dKo = H ? H.summary(it, 'ko') : (it.note_ko || '');
+        if (dEn || dKo) {
+          var dd = document.createElement('span'); dd.className = 'feat__d';
+          var de = document.createElement('span'); de.className = 't-en'; de.textContent = dEn;
+          var dk = document.createElement('span'); dk.className = 't-ko'; dk.textContent = dKo || dEn;
+          dd.appendChild(de); dd.appendChild(dk); body.appendChild(dd);
+        }
+        var cta = document.createElement('span'); cta.className = 'feat__cta';
+        var cb = document.createElement('span'); cb.className = 'btn btn--line btn--sm';
+        var ce = document.createElement('span'); ce.className = 't-en'; ce.textContent = 'See what is inside';
+        var ck = document.createElement('span'); ck.className = 't-ko'; ck.textContent = '구성 보기';
+        cb.appendChild(ce); cb.appendChild(ck); cta.appendChild(cb); body.appendChild(cta);
+        a.appendChild(ibox); a.appendChild(body);
+        box.appendChild(a);
+        wrap.hidden = false;
+      }).catch(function () {});
+    }
   } catch (e) {}
 })();
 </script>

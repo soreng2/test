@@ -58,6 +58,19 @@
   <section class="sec sec--tight">
     <div class="wrap">
 
+      <!-- 이번 호 (발송일이 오늘 이후인 편지) — 지난 호와 섞이지 않게 위에 따로 -->
+      <div class="feat-wrap" id="arcFeature" hidden>
+        <div class="feat-head">
+          <p class="label">
+            <span class="t-en">This month's letter</span><span class="t-ko">이번 달 우편</span>
+          </p>
+          <p class="micro">
+            <span class="t-en">Sent on the 26th</span><span class="t-ko">매달 26일 발송</span>
+          </p>
+        </div>
+        <div class="feat-stack" id="arcFeatureCards"></div>
+      </div>
+
       <div class="arcbar">
         <p class="micro" id="arcCount"><span class="t-en">Loading…</span><span class="t-ko">불러오는 중…</span></p>
         <p class="micro"><a class="link-u" href="mailto:mon.mut.friends@gmail.com?subject=Other%20than%20Works%20Mail%20Club%20%E2%80%94%20past%20issue"><span class="t-en">Order a past issue — $20</span><span class="t-ko">지난 호 주문 — $20</span></a></p>
@@ -105,32 +118,14 @@
   </div>
 </footer>
 
-<!-- issue detail -->
-<div class="modal" id="arcModal" role="dialog" aria-modal="true" aria-labelledby="arcTitle">
-  <div class="modal__bg" data-close="1"></div>
-  <div class="modal__box modal__box--wide">
-    <button class="modal__x" type="button" data-close="1" aria-label="Close">×</button>
-    <img class="arcview__img" id="arcImg" src="" alt="">
-    <div class="arcview__body">
-      <p class="label" id="arcMonth" style="margin-bottom:10px"></p>
-      <h2 class="h2" id="arcTitle"></h2>
-      <p class="arcview__note" id="arcNote"></p>
-      <div id="arcItems" style="margin-top:18px"></div>
-      <div class="arcview__thumbs" id="arcThumbs"></div>
-      <p class="micro" style="margin-top:22px">
-        <span class="t-en">Back issue — $20, postage included</span><span class="t-ko">지난 호 — $20, 배송비 포함</span>
-        <a class="link-u" style="margin-left:8px" href="mailto:mon.mut.friends@gmail.com?subject=Other%20than%20Works%20Mail%20Club%20%E2%80%94%20past%20issue"><span class="t-en">Write to me</span><span class="t-ko">메일 보내기</span></a>
-      </p>
-    </div>
-  </div>
-</div>
-
 </div><!-- /.page -->
 
+<script src="assets/issues.js"></script>
 <script>
 /* The EN | KR switch is pure CSS (two radios + labels) — nothing here is
-   needed for it. This block only reads data/archive.json and draws the board,
-   wraps the newest two covers into <title>/<meta>, and opens the detail view.
+   needed for it. This block reads data/archive.json, puts the letter that
+   has not gone out yet at the top as "이번 달 우편", lists the rest as
+   지난 호, and links every one of them to issue.html?id=…
    Every step is guarded so a blocked/absent script leaves a readable page. */
 function langMeta(lang) {
   try {
@@ -142,18 +137,13 @@ function langMeta(lang) {
   } catch (e) {}
 }
 (function () {
+  var H = window.OTWMC;
   var grid = document.getElementById('arcGrid');
   var emptyBox = document.getElementById('arcEmpty');
   var countEl = document.getElementById('arcCount');
-  var modal = document.getElementById('arcModal');
-  var mImg = document.getElementById('arcImg');
-  var mMonth = document.getElementById('arcMonth');
-  var mTitle = document.getElementById('arcTitle');
-  var mNote = document.getElementById('arcNote');
-  var mItems = document.getElementById('arcItems');
-  var mThumbs = document.getElementById('arcThumbs');
-  var issues = [];
-  var lastFocus = null;
+  var featWrap = document.getElementById('arcFeature');
+  var featCards = document.getElementById('arcFeatureCards');
+  var past = [];
 
   try {
     var rbEn = document.getElementById('lang-en'), rbKo = document.getElementById('lang-ko');
@@ -173,9 +163,8 @@ function langMeta(lang) {
     n.appendChild(el('span', 't-ko', ko || en || ''));
     return n;
   }
-  function pick(it, key) {
-    var v = it[key];
-    return Array.isArray(v) ? v : (v == null ? [] : String(v).split('\n'));
+  function hrefFor(it) {
+    return H ? H.issueHref(it) : ('issue.html?id=' + encodeURIComponent(it.id || ''));
   }
 
   function cols() {
@@ -188,9 +177,9 @@ function langMeta(lang) {
   function pad() {
     var fills = grid.querySelectorAll('.arc-cell--fill');
     for (var i = 0; i < fills.length; i++) { fills[i].parentNode.removeChild(fills[i]); }
-    if (!issues.length) { return; }
+    if (!past.length) { return; }
     var c = cols();
-    var rest = issues.length % c;
+    var rest = past.length % c;
     if (!rest) { return; }
     for (var k = 0; k < c - rest; k++) {
       var f = el('div', 'arc-cell arc-cell--fill');
@@ -199,13 +188,51 @@ function langMeta(lang) {
     }
   }
 
-  function cell(it, idx) {
-    var b = el('button', 'arc-cell');
-    b.type = 'button';
-    b.setAttribute('data-i', idx);
+  /* 이번 호 — 큰 카드 하나 (여러 개면 위에서부터 가까운 발송일 순) */
+  function featureCard(it) {
+    var a = el('a', 'feat');
+    a.href = hrefFor(it);
+    var ibox = el('span', 'feat__img');
+    var photos = H ? H.photosOf(it) : (it.images || []);
+    if (photos.length) {
+      var im = el('img'); im.src = photos[0]; im.alt = ''; im.loading = 'lazy';
+      ibox.appendChild(im);
+    } else {
+      ibox.className = 'feat__img feat__img--empty';
+      var ph = el('span', 'slot__in');
+      ph.appendChild(el('span', 'slot__m', it.month || ''));
+      ibox.appendChild(ph);
+    }
+    var body = el('span', 'feat__body');
+    var b = H ? H.badge(it) : { en: 'This issue', ko: '이번 호' };
+    var badge = el('span', 'badge badge--now');
+    badge.appendChild(el('span', 't-en', b.en));
+    badge.appendChild(el('span', 't-ko', b.ko));
+    body.appendChild(badge);
+    var t = el('span', 'feat__t');
+    t.appendChild(el('span', 't-en', H ? H.title(it, 'en') : (it.title_en || '')));
+    t.appendChild(el('span', 't-ko', H ? H.title(it, 'ko') : (it.title_ko || '')));
+    body.appendChild(t);
+    var d = H ? H.summary(it, 'en') : (it.note_en || '');
+    var dk = H ? H.summary(it, 'ko') : (it.note_ko || '');
+    if (d || dk) { body.appendChild(both('span', 'feat__d', d, dk)); }
+    body.appendChild(both('span', 'feat__meta',
+      (it.month || '') + ' · ' + (photos.length ? photos.length + ' photos' : 'text only'),
+      (it.month || '') + ' · ' + (photos.length ? '사진 ' + photos.length + '장' : '사진 없음')));
+    var cta = el('span', 'feat__cta');
+    cta.appendChild(both('span', 'btn btn--line btn--sm', 'See this letter', '이번 편지 보기'));
+    body.appendChild(cta);
+    a.appendChild(ibox); a.appendChild(body);
+    return a;
+  }
+
+  function cell(it) {
+    var a = el('a', 'arc-cell');
+    a.href = hrefFor(it);
     var box = el('span', 'arc-cell__img');
-    if (it.cover) {
-      var im = el('img'); im.src = it.cover; im.alt = ''; im.loading = 'lazy';
+    var photos = H ? H.photosOf(it) : (it.images || []);
+    if (photos.length) {
+      var im = el('img'); im.src = photos[0]; im.alt = ''; im.loading = 'lazy';
       box.appendChild(im);
     } else {
       var ph = el('span', 'slot__in');
@@ -214,112 +241,62 @@ function langMeta(lang) {
     }
     var body = el('span', 'arc-cell__body');
     body.appendChild(el('span', 'arc-cell__m', it.month || ''));
-    body.appendChild(both('span', 'arc-cell__t', it.title_en || 'Issue', it.title_ko || it.title_en || ''));
-    var note = it.note_en || (pick(it, 'items_en').filter(Boolean).join(' · ')) || '';
-    var noteKo = it.note_ko || (pick(it, 'items_ko').filter(Boolean).join(' · ')) || note;
-    body.appendChild(both('span', 'arc-cell__d', note, noteKo));
-    var n = (it.images && it.images.length) ? it.images.length : (it.cover ? 1 : 0);
-    body.appendChild(both('span', 'arc-cell__n', n ? n + ' photos' : 'text only', n ? '사진 ' + n + '장' : '사진 없음'));
-    b.appendChild(box); b.appendChild(body);
-    return b;
+    body.appendChild(both('span', 'arc-cell__t',
+      H ? H.title(it, 'en') : (it.title_en || 'Issue'),
+      H ? H.title(it, 'ko') : (it.title_ko || '')));
+    body.appendChild(both('span', 'arc-cell__d',
+      H ? H.summary(it, 'en') : (it.note_en || ''),
+      H ? H.summary(it, 'ko') : (it.note_ko || '')));
+    var n = photos.length;
+    var d = H ? H.publishDate(it) : (it.publish_date || it.dispatch || '');
+    var when = d ? H.dateShort(d, 'en') : '';
+    var whenKo = d ? H.dateShort(d, 'ko') + ' 발송' : '';
+    body.appendChild(both('span', 'arc-cell__n',
+      (when ? when + ' · ' : '') + (n ? n + ' photos' : 'text only'),
+      (whenKo ? whenKo + ' · ' : '') + (n ? '사진 ' + n + '장' : '사진 없음')));
+    a.appendChild(box); a.appendChild(body);
+    return a;
   }
 
-  function render() {
-    grid.innerHTML = '';
-    if (!issues.length) {
-      grid.hidden = true;
-      grid.style.display = 'none';
-      emptyBox.hidden = false;
-      emptyBox.innerHTML = '';
-      var d = el('div', 'empty');
-      d.appendChild(el('div', 'empty__mark'));
+  function renderEmpty(hasFeature) {
+    grid.hidden = true;
+    grid.style.display = 'none';
+    emptyBox.hidden = false;
+    emptyBox.innerHTML = '';
+    var d = el('div', 'empty');
+    d.appendChild(el('div', 'empty__mark'));
+    if (hasFeature) {
+      d.appendChild(both('p', 'h3', 'No past issues yet', '아직 지난 호가 없습니다'));
+      d.appendChild(both('p', 'lead',
+        'The letter above has not gone out yet. Once it does, it moves down here and stays.',
+        '위의 편지는 아직 발송 전입니다. 발송되면 이 자리로 내려와 쌓입니다.'));
+    } else {
       d.appendChild(both('p', 'h3', 'First issue dispatches soon', '첫 번째 우편이 곧 공개됩니다'));
       d.appendChild(both('p', 'lead',
         'The first letter is being drawn now. Subscribers receive it on the 26th — its photographs will appear here right after.',
         '지금 첫 번째 편지를 그리고 있습니다. 구독하시면 26일에 발송되고, 그 사진이 이 자리에 바로 올라옵니다.'));
       d.appendChild(both('p', 'micro', 'Cut-off — the 25th · Dispatch — the 26th', '신청 마감 — 25일 · 발송 — 26일'));
-      emptyBox.appendChild(d);
-      countEl.innerHTML = '';
-      countEl.appendChild(both('span', '', 'No issues yet', '아직 공개된 호가 없습니다'));
-      return;
     }
-    grid.hidden = false;
-    grid.style.display = '';
-    emptyBox.hidden = true;
-    for (var i = 0; i < issues.length; i++) { grid.appendChild(cell(issues[i], i)); }
-    pad();
+    emptyBox.appendChild(d);
+  }
+
+  function render() {
+    grid.innerHTML = '';
+    if (!past.length) {
+      renderEmpty(!!(featWrap && !featWrap.hidden));
+    } else {
+      grid.hidden = false;
+      grid.style.display = '';
+      emptyBox.hidden = true;
+      for (var i = 0; i < past.length; i++) { grid.appendChild(cell(past[i])); }
+      pad();
+    }
     countEl.innerHTML = '';
-    countEl.appendChild(both('span', '', issues.length + (issues.length === 1 ? ' issue' : ' issues'),
-                                     issues.length + '개의 우편'));
+    countEl.appendChild(both('span', '',
+      past.length + (past.length === 1 ? ' past issue' : ' past issues'),
+      '지난 호 ' + past.length + '개'));
   }
 
-  function openModal(it) {
-    lastFocus = document.activeElement;
-    var imgs = [];
-    if (it.cover) { imgs.push(it.cover); }
-    (it.images || []).forEach(function (src) { if (src && imgs.indexOf(src) < 0) { imgs.push(src); } });
-    mImg.src = imgs[0] || '';
-    mImg.alt = '';
-    mMonth.textContent = it.month || '';
-    mTitle.innerHTML = '';
-    mTitle.appendChild(both('span', '', it.title_en || 'Issue', it.title_ko || it.title_en || ''));
-    mNote.innerHTML = '';
-    mNote.appendChild(both('span', '', it.note_en || '', it.note_ko || it.note_en || ''));
-    if (!it.note_en && !it.note_ko) { mNote.style.display = 'none'; } else { mNote.style.display = ''; }
-
-    mItems.innerHTML = '';
-    var iEn = pick(it, 'items_en').filter(Boolean), iKo = pick(it, 'items_ko').filter(Boolean);
-    if (iEn.length || iKo.length) {
-      mItems.appendChild(both('p', 'label', 'Inside this issue', '이 번호의 구성'));
-      var ul = el('ul', 'arcview__items');
-      var max = Math.max(iEn.length, iKo.length);
-      for (var k = 0; k < max; k++) {
-        var li = el('li');
-        li.appendChild(both('span', '', iEn[k] || iKo[k] || '', iKo[k] || iEn[k] || ''));
-        ul.appendChild(li);
-      }
-      mItems.appendChild(ul);
-    }
-
-    mThumbs.innerHTML = '';
-    if (imgs.length > 1) {
-      imgs.forEach(function (src, idx) {
-        var t = el('button'); t.type = 'button';
-        t.setAttribute('aria-current', idx === 0 ? 'true' : 'false');
-        var ti = el('img'); ti.src = src; ti.alt = '';
-        t.appendChild(ti);
-        t.onclick = function () {
-          mImg.src = src;
-          var all = mThumbs.querySelectorAll('button');
-          for (var j = 0; j < all.length; j++) { all[j].setAttribute('aria-current', j === idx ? 'true' : 'false'); }
-        };
-        mThumbs.appendChild(t);
-      });
-    }
-    modal.className = 'modal is-open';
-    document.body.style.overflow = 'hidden';
-    var x = modal.querySelector('.modal__x');
-    if (x) { try { x.focus(); } catch (e) {} }
-  }
-  function closeModal() {
-    modal.className = 'modal';
-    document.body.style.overflow = '';
-    if (lastFocus && lastFocus.focus) { try { lastFocus.focus(); } catch (e) {} }
-  }
-
-  grid.addEventListener('click', function (ev) {
-    var t = ev.target;
-    while (t && t !== grid && !t.getAttribute('data-i')) { t = t.parentNode; }
-    if (!t || t === grid) { return; }
-    var i = parseInt(t.getAttribute('data-i'), 10);
-    if (!isNaN(i) && issues[i]) { openModal(issues[i]); }
-  });
-  modal.addEventListener('click', function (ev) {
-    if (ev.target.getAttribute && ev.target.getAttribute('data-close')) { closeModal(); }
-  });
-  document.addEventListener('keydown', function (ev) {
-    if (ev.key === 'Escape' || ev.keyCode === 27) { closeModal(); }
-  });
   var rt;
   window.addEventListener('resize', function () {
     clearTimeout(rt);
@@ -331,23 +308,23 @@ function langMeta(lang) {
       if (!r.ok) { throw new Error('HTTP ' + r.status); }
       return r.json();
     }).then(function (list) {
-      issues = Array.isArray(list) ? list.slice().sort(function (a, b) {
-        return String(b.month || '').localeCompare(String(a.month || ''));
-      }) : [];
-      render();
-      if (issues.length) {
-        var t = document.getElementById('docTitle');
-        if (t) {
-          var en = issues[0].title_en || '';
-          t.setAttribute('data-en', 'Archive — ' + issues.length + ' issues — Other than Works Mail Club');
-        }
+      list = Array.isArray(list) ? list : [];
+      var parts = H ? H.split(list, H.todaySeoul()) : { current: [], past: list };
+      past = parts.past;
+      if (featCards && parts.current.length) {
+        featCards.innerHTML = '';
+        parts.current.forEach(function (it) { featCards.appendChild(featureCard(it)); });
+        featWrap.hidden = false;
+      } else if (featWrap) {
+        featWrap.hidden = true;
       }
+      render();
     }).catch(function () {
-      issues = [];
+      past = [];
       render();
       var n = el('div', 'notice notice--err');
       n.appendChild(both('span', '', 'The archive could not be loaded. Please open this page again in a moment.',
-                               '지난 호 목록을 불러오지 못했습니다. 잠시 후 다시 열어 주세요.'));
+        '지난 호 목록을 불러오지 못했습니다. 잠시 후 다시 열어 주세요.'));
       emptyBox.appendChild(n);
     });
   } catch (e) {}

@@ -89,6 +89,22 @@
     </div>
   </section>
 
+  <!-- ============ 1.5 THIS MONTH'S LETTER (shown only while one is on its way) ============ -->
+  <section class="sec" id="thisMonth" hidden>
+    <div class="wrap">
+      <div class="sec__head">
+        <p class="label"><span class="t-en">This month</span><span class="t-ko">이번 호</span></p>
+        <h2 class="h2">
+          <span class="t-en">The letter on its way.</span><span class="t-ko">지금 오고 있는 편지.</span>
+        </h2>
+      </div>
+      <div class="feat-stack" id="thisMonthCards"></div>
+      <p class="micro" style="margin-top:18px">
+        <span class="t-en">Photographed at the desk before it goes to the post office.</span><span class="t-ko">우체국에 맡기기 전, 책상 위에서 찍은 그대로.</span>
+      </p>
+    </div>
+  </section>
+
   <!-- ============ 2. WHAT'S INSIDE ============ -->
   <section class="sec" id="inside">
     <div class="wrap">
@@ -271,6 +287,7 @@
 
 </div><!-- /.page -->
 
+<script src="assets/issues.js"></script>
 <script>
 /* The EN | KR switch is pure HTML + CSS — this file is not needed for it.
    What is left here is only:
@@ -293,35 +310,89 @@ try {
   if (rbKo) { rbKo.onchange = function () { langMeta('ko'); }; }
 } catch (e) {}
 
-/* two newest issues on the About page (empty until the first issue is posted) */
+/* 이번 호 (발송일이 오늘 이후) one card, and the two newest 지난 호.
+   Nothing is redrawn when there is no data — the placeholders stay. */
 try {
+  var tmCards = document.getElementById('thisMonthCards');
+  var tmSec = document.getElementById('thisMonth');
   var teaser = document.getElementById('arcTeaser');
-  if (teaser) {
+  if (tmCards || teaser) {
     fetch('data/archive.json', { cache: 'no-store' }).then(function (r) {
       return r.ok ? r.json() : null;
     }).then(function (list) {
       if (!Array.isArray(list) || !list.length) { return; }
-      teaser.innerHTML = '';
-      list.slice(0, 2).forEach(function (it) {
+      var H = window.OTWMC;
+      var parts = H ? H.split(list, H.todaySeoul()) : { current: [], past: list };
+
+      if (tmCards && tmSec && parts.current.length) {
+        var cur = parts.current[0];
+        var photos = H ? H.photosOf(cur) : (cur.images || []);
+        var b = H ? H.badge(cur) : { en: 'This issue', ko: '이번 호' };
         var a = document.createElement('a');
-        a.className = 'archive__item'; a.href = 'archive.html'; a.style.margin = '0';
-        var box = document.createElement('div'); box.className = 'slot slot--arc';
-        if (it.cover) {
-          var img = document.createElement('img');
-          img.className = 'slot__img'; img.src = it.cover; img.alt = '';
-          box.appendChild(img);
+        a.className = 'feat';
+        a.href = H ? H.issueHref(cur) : ('issue.html?id=' + encodeURIComponent(cur.id || ''));
+        var ibox = document.createElement('span');
+        ibox.className = 'feat__img';
+        if (photos.length) {
+          var im = document.createElement('img'); im.src = photos[0]; im.alt = ''; ibox.appendChild(im);
         } else {
-          var inn = document.createElement('div'); inn.className = 'slot__in';
-          inn.textContent = it.month || '';
-          box.appendChild(inn);
+          ibox.className = 'feat__img feat__img--empty';
+          var inn = document.createElement('span'); inn.className = 'slot__in'; inn.textContent = cur.month || '';
+          ibox.appendChild(inn);
         }
-        var cap = document.createElement('div'); cap.className = 'archive__cap';
-        var mk = document.createElement('span'); mk.className = 'micro'; mk.textContent = it.month || '';
-        var pk = document.createElement('span'); pk.className = 'micro'; pk.textContent = '$20';
-        cap.appendChild(mk); cap.appendChild(pk);
-        a.appendChild(box); a.appendChild(cap);
-        teaser.appendChild(a);
-      });
+        var body = document.createElement('span'); body.className = 'feat__body';
+        var badge = document.createElement('span'); badge.className = 'badge badge--now';
+        var be = document.createElement('span'); be.className = 't-en'; be.textContent = b.en;
+        var bk = document.createElement('span'); bk.className = 't-ko'; bk.textContent = b.ko;
+        badge.appendChild(be); badge.appendChild(bk);
+        var ti = document.createElement('span'); ti.className = 'feat__t';
+        var te = document.createElement('span'); te.className = 't-en'; te.textContent = H ? H.title(cur, 'en') : (cur.title_en || '');
+        var tk = document.createElement('span'); tk.className = 't-ko'; tk.textContent = H ? H.title(cur, 'ko') : (cur.title_ko || '');
+        ti.appendChild(te); ti.appendChild(tk);
+        body.appendChild(badge); body.appendChild(ti);
+        var dEn = H ? H.summary(cur, 'en') : (cur.note_en || '');
+        var dKo = H ? H.summary(cur, 'ko') : (cur.note_ko || '');
+        if (dEn || dKo) {
+          var dd = document.createElement('span'); dd.className = 'feat__d';
+          var de = document.createElement('span'); de.className = 't-en'; de.textContent = dEn;
+          var dk = document.createElement('span'); dk.className = 't-ko'; dk.textContent = dKo || dEn;
+          dd.appendChild(de); dd.appendChild(dk); body.appendChild(dd);
+        }
+        var cta = document.createElement('span'); cta.className = 'feat__cta';
+        var cb = document.createElement('span'); cb.className = 'btn btn--line btn--sm';
+        var ce = document.createElement('span'); ce.className = 't-en'; ce.textContent = 'See this letter';
+        var ck = document.createElement('span'); ck.className = 't-ko'; ck.textContent = '이번 편지 보기';
+        cb.appendChild(ce); cb.appendChild(ck); cta.appendChild(cb); body.appendChild(cta);
+        a.appendChild(ibox); a.appendChild(body);
+        tmCards.innerHTML = ''; tmCards.appendChild(a);
+        tmSec.hidden = false;
+      }
+
+      if (teaser && parts.past.length) {
+        teaser.innerHTML = '';
+        parts.past.slice(0, 2).forEach(function (it) {
+          var photos2 = H ? H.photosOf(it) : (it.images || []);
+          var a2 = document.createElement('a');
+          a2.className = 'archive__item'; a2.style.margin = '0';
+          a2.href = H ? H.issueHref(it) : ('issue.html?id=' + encodeURIComponent(it.id || ''));
+          var box = document.createElement('div'); box.className = 'slot slot--arc';
+          if (photos2.length) {
+            var img = document.createElement('img');
+            img.className = 'slot__img'; img.src = photos2[0]; img.alt = '';
+            box.appendChild(img);
+          } else {
+            var inn2 = document.createElement('div'); inn2.className = 'slot__in';
+            inn2.textContent = it.month || '';
+            box.appendChild(inn2);
+          }
+          var cap = document.createElement('div'); cap.className = 'archive__cap';
+          var mk = document.createElement('span'); mk.className = 'micro'; mk.textContent = it.month || '';
+          var pk = document.createElement('span'); pk.className = 'micro'; pk.textContent = '$20';
+          cap.appendChild(mk); cap.appendChild(pk);
+          a2.appendChild(box); a2.appendChild(cap);
+          teaser.appendChild(a2);
+        });
+      }
     }).catch(function () {});
   }
 } catch (e) {}

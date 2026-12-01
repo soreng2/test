@@ -1,0 +1,409 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+<meta charset="utf-8">
+<meta name="viewport" content="width=device-width, initial-scale=1">
+<meta name="robots" content="index,follow">
+<link rel="icon" href="data:image/svg+xml,%3Csvg xmlns='http://www.w3.org/2000/svg' viewBox='0 0 64 64'%3E%3Crect width='64' height='64' fill='%23ffffff'/%3E%3Crect x='9' y='9' width='46' height='46' fill='none' stroke='%23111111' stroke-width='4'/%3E%3C/svg%3E">
+<title data-en="Issue — Other than Works Mail Club" data-ko="한 통의 편지 — 아더댄웍스 메일 클럽" id="docTitle">Issue — Other than Works Mail Club</title>
+<meta name="description" id="docDesc"
+  data-en="One issue of the Other than Works Mail Club — one drawing, printed small, posted from Korea."
+  data-ko="아더댄웍스 메일 클럽의 한 통. 매달 한 장의 그림을 작게 인쇄해 한국에서 보냅니다."
+  content="One issue of the Other than Works Mail Club — one drawing, printed small, posted from Korea.">
+<link rel="preconnect" href="https://fonts.googleapis.com"><link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
+<link href="https://fonts.googleapis.com/css2?family=Gowun+Batang:wght@400;700&family=Noto+Serif+KR:wght@400;600;700&display=swap" rel="stylesheet">
+<link rel="stylesheet" href="assets/style.css">
+</head>
+<body>
+
+<!-- language state: no script, no storage — just two radios -->
+<input class="lang-in" type="radio" name="lang" id="lang-en" checked>
+<input class="lang-in" type="radio" name="lang" id="lang-ko">
+
+<div class="page">
+
+<header class="hdr">
+  <div class="hdr__in">
+    <a class="brand" href="index.html">Other than Works Mail Club</a>
+    <nav class="nav" aria-label="Pages / 페이지">
+      <a class="nav__a" href="index.html"><span class="t-en">About</span><span class="t-ko">소개</span></a>
+      <a class="nav__a" href="archive.html"><span class="t-en">Archive</span><span class="t-ko">지난 호</span></a>
+      <a class="nav__a" href="subscribe.html"><span class="t-en">Subscribe</span><span class="t-ko">가입</span></a>
+      <a class="nav__a" href="reviews.html"><span class="t-en">Reviews</span><span class="t-ko">후기</span></a>
+    </nav>
+    <div class="hdr__right">
+      <div class="lang" role="group" aria-label="Language / 언어">
+        <label class="lang__btn lang__en" for="lang-en">EN</label>
+        <label class="lang__btn lang__ko" for="lang-ko">KR</label>
+      </div>
+      <a class="btn btn--sm hdr__cta" href="subscribe.html"><span class="t-en">Subscribe</span><span class="t-ko">구독하기</span></a>
+    </div>
+  </div>
+</header>
+
+<main>
+  <article class="iss" id="issRoot">
+    <div class="wrap wrap--narrow">
+      <nav class="iss__crumb" aria-label="Breadcrumb / 위치">
+        <a href="archive.html"><span class="t-en">All letters</span><span class="t-ko">편지 전체</span></a>
+        <span aria-hidden="true">/</span>
+        <span id="issCrumbMonth">—</span>
+      </nav>
+
+      <div class="iss__head" id="issHead" hidden>
+        <p class="badge" id="issBadge"></p>
+        <h1 class="h1" id="issTitle"></h1>
+        <p class="iss__meta" id="issMeta"></p>
+      </div>
+
+      <figure class="iss__hero" id="issHero" hidden style="margin-left:0;margin-right:0">
+        <img id="issHeroImg" src="" alt="">
+        <figcaption id="issHeroCap" hidden></figcaption>
+      </figure>
+
+      <div class="iss__lead" id="issLead" hidden></div>
+
+      <div class="blks" id="issBlocks"></div>
+
+      <section class="iss__sec" id="issItemsBox" hidden>
+        <p class="label"><span class="t-en">Inside the envelope</span><span class="t-ko">봉투 안에는</span></p>
+        <ul class="iss__items" id="issItems"></ul>
+      </section>
+
+      <div class="iss__cta" id="issCta" hidden>
+        <a class="btn" href="subscribe.html">
+          <span class="t-en">Subscribe — $15 / month</span><span class="t-ko">구독하기 — 월 $15</span>
+        </a>
+        <a class="btn btn--line" href="archive.html">
+          <span class="t-en">All issues</span><span class="t-ko">지난 호 전체</span>
+        </a>
+        <button class="btn btn--line" type="button" id="issCopy">
+          <span class="t-en">Copy link</span><span class="t-ko">링크 복사</span>
+        </button>
+      </div>
+      <p class="iss__note" id="issCopyNote" hidden>
+        <span class="t-en">Link copied — paste it anywhere.</span><span class="t-ko">링크를 복사했습니다. 어디에든 붙여 넣으세요.</span>
+      </p>
+
+      <noscript>
+        <div class="notice" style="margin-top:26px">
+          이 페이지는 자바스크립트로 그려집니다. 지난 호 전체는 <a class="link-u" href="archive.html">지난 호 페이지</a>에서,
+          구독 안내는 <a class="link-u" href="subscribe.html">가입하기</a>에서 보실 수 있습니다.
+        </div>
+      </noscript>
+    </div>
+  </article>
+</main>
+
+<footer class="ftr">
+  <div class="wrap">
+    <div class="ftr__top">
+      <div>
+        <p class="brand brand--big">Other than Works Mail Club</p>
+        <p class="ftr__note"><span class="t-en">A monthly paper letter from Goyang, Korea.</span><span class="t-ko">경기 고양 아더댄웍스에서 보내는 매달의 종이 편지.</span></p>
+      </div>
+      <div class="ftr__links">
+        <a href="index.html"><span class="t-en">About</span><span class="t-ko">소개</span></a>
+        <a href="archive.html"><span class="t-en">Archive</span><span class="t-ko">지난 호</span></a>
+        <a href="subscribe.html"><span class="t-en">Subscribe</span><span class="t-ko">가입</span></a>
+        <a href="reviews.html"><span class="t-en">Reviews</span><span class="t-ko">후기</span></a>
+        <a href="mailto:mon.mut.friends@gmail.com">mon.mut.friends@gmail.com</a>
+        <a href="https://www.instagram.com/other.than.works" target="_blank" rel="noopener">@other.than.works</a>
+      </div>
+    </div>
+    <div class="ftr__bot">
+      <span class="micro">© 2026 Other than Works Mail Club</span>
+      <span class="micro"><span class="t-en">Drawings by Soreng · Goyang, Korea</span><span class="t-ko">그림 · 소랭 · 경기 고양</span></span>
+    </div>
+  </div>
+</footer>
+
+</div><!-- /.page -->
+
+<script src="assets/issues.js"></script>
+<script>
+/* One issue, drawn from data/archive.json — the page id comes from ?id=…
+   Everything is guarded: no id, no data or no script leaves a readable
+   page with a way back to the archive. */
+function langMeta(lang) {
+  try {
+    document.documentElement.setAttribute('lang', lang === 'ko' ? 'ko' : 'en');
+    var t = document.getElementById('docTitle');
+    if (t) { var tv = t.getAttribute('data-' + lang); if (tv) { document.title = tv; } }
+    var d = document.getElementById('docDesc');
+    if (d) { var dv = d.getAttribute('data-' + lang); if (dv) { d.setAttribute('content', dv); } }
+  } catch (e) {}
+}
+(function () {
+  var H = window.OTWMC;
+  function $(id) { return document.getElementById(id); }
+  function el(tag, cls, text) {
+    var n = document.createElement(tag);
+    if (cls) { n.className = cls; }
+    if (text != null) { n.textContent = text; }
+    return n;
+  }
+  function both(tag, cls, en, ko) {
+    var n = el(tag, cls);
+    n.appendChild(el('span', 't-en', en || ''));
+    n.appendChild(el('span', 't-ko', ko || en || ''));
+    return n;
+  }
+
+  try {
+    var rbEn = $('lang-en'), rbKo = $('lang-ko');
+    if (rbEn) { rbEn.onchange = function () { langMeta('en'); }; }
+    if (rbKo) { rbKo.onchange = function () { langMeta('ko'); }; }
+  } catch (e) {}
+
+  function monthLine(m) {
+    var t = /^(\d{4})-(\d{2})$/.exec(m || '');
+    if (!t) { return { en: m || '', ko: m || '' }; }
+    var names = ['January', 'February', 'March', 'April', 'May', 'June',
+      'July', 'August', 'September', 'October', 'November', 'December'];
+    return { en: names[+t[2] - 1] + ' ' + t[1], ko: t[1] + '년 ' + (+t[2]) + '월' };
+  }
+
+  function fail(textKo) {
+    var root = $('issRoot');
+    if (!root) { return; }
+    root.innerHTML = '';
+    var wrap = el('div', 'wrap wrap--narrow');
+    var box = el('div', 'notice');
+    box.appendChild(el('p', 'h3', '이 편지를 찾지 못했습니다'));
+    box.appendChild(el('p', 'lead', textKo));
+    var a = el('a', 'btn btn--line', '지난 호 전체 보기 →');
+    a.href = 'archive.html';
+    a.style.marginTop = '18px';
+    box.appendChild(a);
+    wrap.appendChild(box);
+    root.appendChild(wrap);
+  }
+
+  function render(it) {
+    var today = H ? H.todaySeoul() : '';
+    var status = H ? H.statusOf(it, today) : 'past';
+    var b = H ? H.badge(it, today) : { en: 'Past issue', ko: '지난 호' };
+    var mon = monthLine(it.month || (H ? H.publishDate(it).slice(0, 7) : ''));
+    var photos = H ? H.photosOf(it) : (it.images || []);
+    var blocks = H ? H.blocksOf(it) : [];
+
+    /* <title> + description */
+    try {
+      var tt = $('docTitle');
+      if (tt) {
+        tt.setAttribute('data-en', (it.title_en || it.title_ko || 'Issue') + ' — Other than Works Mail Club');
+        tt.setAttribute('data-ko', (it.title_ko || it.title_en || '한 통의 편지') + ' — 아더댄웍스 메일 클럽');
+        var koOn = $('lang-ko') && $('lang-ko').checked;
+        document.title = tt.getAttribute(koOn ? 'data-ko' : 'data-en');
+      }
+      var dd = $('docDesc');
+      if (dd) {
+        var sum = H ? H.summary(it, 'en') : (it.note_en || '');
+        if (sum) { dd.setAttribute('content', sum.slice(0, 180)); dd.setAttribute('data-en', sum.slice(0, 180)); }
+      }
+    } catch (e) {}
+
+    var crumb = $('issCrumbMonth');
+    if (crumb) {
+      crumb.innerHTML = '';
+      crumb.appendChild(both('span', '', mon.en, mon.ko));
+    }
+
+    var head = $('issHead');
+    if (head) { head.hidden = false; }
+    var badge = $('issBadge');
+    if (badge) {
+      badge.className = 'badge' + (status === 'current' ? ' badge--now' : '');
+      badge.innerHTML = '';
+      badge.appendChild(el('span', 't-en', b.en));
+      badge.appendChild(el('span', 't-ko', b.ko));
+    }
+    var title = $('issTitle');
+    if (title) {
+      title.innerHTML = '';
+      title.appendChild(el('span', 't-en', H ? H.title(it, 'en') : (it.title_en || '')));
+      title.appendChild(el('span', 't-ko', H ? H.title(it, 'ko') : (it.title_ko || '')));
+    }
+    var meta = $('issMeta');
+    if (meta) {
+      meta.innerHTML = '';
+      var md = H ? H.publishDate(it) : (it.publish_date || it.dispatch || '');
+      if (md) {
+        meta.appendChild(both('span', '', H.dateLong(md, 'en'), H.dateLong(md, 'ko')));
+        meta.appendChild(el('span', 'dot-sep'));
+      }
+      meta.appendChild(both('span', '',
+        photos.length + (photos.length === 1 ? ' photo' : ' photos'),
+        photos.length ? '사진 ' + photos.length + '장' : '사진 없음'));
+    }
+
+    /* hero — the first photo. The block that holds it is not drawn again
+       below; its caption moves up under the hero instead of being lost. */
+    var heroSrc = photos[0] || '';
+    var heroCapKo = '', heroCapEn = '', seenImage = false;
+    blocks.forEach(function (bk) {
+      if (bk.type !== 'image') { return; }
+      if (seenImage) { return; }
+      seenImage = true;
+      if (bk.src === heroSrc) {
+        heroCapKo = String(bk.caption_ko || '').trim();
+        heroCapEn = String(bk.caption_en || '').trim();
+      }
+    });
+    var hero = $('issHero');
+    if (hero) {
+      if (photos.length) {
+        var hi = $('issHeroImg');
+        hi.src = photos[0];
+        hi.alt = (it.title_en || it.title_ko || '');
+        var hc = $('issHeroCap');
+        if (hc) {
+          if (heroCapKo || heroCapEn) {
+            hc.innerHTML = '';
+            hc.appendChild(el('span', 't-en', heroCapEn || heroCapKo));
+            hc.appendChild(el('span', 't-ko', heroCapKo || heroCapEn));
+            hc.hidden = false;
+          } else {
+            hc.hidden = true;
+          }
+        }
+        hero.hidden = false;
+      } else {
+        hero.hidden = true;
+      }
+    }
+
+    /* lead — only when she wrote real blocks, so the note is not said twice */
+    var lead = $('issLead');
+    var hasBlocks = it.blocks && it.blocks.length;
+    var noteEn = String(it.note_en || '').trim(), noteKo = String(it.note_ko || '').trim();
+    if (lead) {
+      if (hasBlocks && (noteEn || noteKo)) {
+        lead.innerHTML = '';
+        lead.appendChild(el('span', 't-en', noteEn || noteKo));
+        lead.appendChild(el('span', 't-ko', noteKo || noteEn));
+        lead.hidden = false;
+      } else {
+        lead.hidden = true;
+      }
+    }
+
+    /* blocks, in the order she arranged them */
+    var box = $('issBlocks');
+    if (box) {
+      box.innerHTML = '';
+      var firstImageSeen = false;
+      blocks.forEach(function (bk) {
+        if (bk.type === 'heading') {
+          var h = el('h2', 'blk blk--h');
+          h.appendChild(el('span', 't-en', String(bk.text_en || bk.text_ko || '')));
+          h.appendChild(el('span', 't-ko', String(bk.text_ko || bk.text_en || '')));
+          box.appendChild(h);
+        } else if (bk.type === 'text') {
+          var p = el('p', 'blk blk--p');
+          p.appendChild(el('span', 't-en', String(bk.text_en || bk.text_ko || '')));
+          p.appendChild(el('span', 't-ko', String(bk.text_ko || bk.text_en || '')));
+          box.appendChild(p);
+        } else if (bk.type === 'image' && bk.src) {
+          if (!firstImageSeen) {
+            firstImageSeen = true;
+            if (bk.src === heroSrc) { return; }   /* already shown as the hero */
+          }
+          var fig = el('figure', 'blk blk--img');
+          var im = el('img');
+          im.src = bk.src; im.alt = ''; im.loading = 'lazy';
+          fig.appendChild(im);
+          var capEn = String(bk.caption_en || bk.caption_ko || '').trim();
+          var capKo = String(bk.caption_ko || bk.caption_en || '').trim();
+          if (capEn || capKo) {
+            var fc = el('figcaption');
+            fc.appendChild(el('span', 't-en', capEn));
+            fc.appendChild(el('span', 't-ko', capKo));
+            fig.appendChild(fc);
+          }
+          box.appendChild(fig);
+        }
+      });
+      if (!blocks.length) {
+        box.appendChild(el('p', 'blk blk--p', ''));
+      }
+    }
+
+    /* what is inside */
+    var items = H ? H.itemsPaired(it) : [];
+    var itemsBox = $('issItemsBox'), itemsList = $('issItems');
+    if (itemsBox && itemsList) {
+      if (items.length) {
+        itemsList.innerHTML = '';
+        items.forEach(function (x) {
+          var li = el('li');
+          li.appendChild(el('span', 't-en', x.en));
+          li.appendChild(el('span', 't-ko', x.ko));
+          itemsList.appendChild(li);
+        });
+        itemsBox.hidden = false;
+      } else {
+        itemsBox.hidden = true;
+      }
+    }
+
+    var cta = $('issCta');
+    if (cta) { cta.hidden = false; }
+  }
+
+  try {
+    var m = /[?&]id=([^&]*)/.exec(window.location.search || '');
+    var id = m ? decodeURIComponent(m[1]) : '';
+    if (!id) {
+      fail('주소에 편지 번호(issue.html?id=…)가 없습니다.');
+      return;
+    }
+    fetch('data/archive.json', { cache: 'no-store' }).then(function (r) {
+      if (!r.ok) { throw new Error('HTTP ' + r.status); }
+      return r.json();
+    }).then(function (list) {
+      var it = null;
+      if (H) { it = H.find(list, id); }
+      else { (list || []).forEach(function (x) { if (x && x.id === id) { it = x; } }); }
+      if (!it) {
+        fail('이 번호의 편지가 아직 공개되지 않았거나 주소가 바뀌었습니다.');
+        return;
+      }
+      render(it);
+    }).catch(function () {
+      fail('지난 호 목록을 불러오지 못했습니다. 잠시 후 다시 열어 주세요.');
+    });
+  } catch (e) {
+    fail('페이지를 그리지 못했습니다. 지난 호 페이지에서 다시 열어 주세요.');
+  }
+
+  /* share */
+  try {
+    var copyBtn = $('issCopy');
+    if (copyBtn) {
+      copyBtn.addEventListener('click', function () {
+        var url = window.location.href;
+        var note = $('issCopyNote');
+        function done() { if (note) { note.hidden = false; } }
+        function legacy() {
+          try {
+            var ta = document.createElement('textarea');
+            ta.value = url; ta.setAttribute('readonly', '');
+            ta.style.position = 'absolute'; ta.style.left = '-9999px';
+            document.body.appendChild(ta); ta.select();
+            document.execCommand('copy'); document.body.removeChild(ta); done();
+          } catch (e) { window.prompt('링크', url); }
+        }
+        if (navigator.clipboard && navigator.clipboard.writeText) {
+          navigator.clipboard.writeText(url).then(done, legacy);
+        } else {
+          legacy();
+        }
+      });
+    }
+  } catch (e) {}
+})();
+</script>
+</body>
+</html>

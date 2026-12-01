@@ -1,0 +1,224 @@
+/* ------------------------------------------------------------------
+   Other than Works Mail Club — one shared set of rules for issues.
+
+   Every public page (archive / about / subscribe) and /admin use these
+   functions, so "이번 호 / 지난 호" is decided in exactly one place:
+
+     · a letter is 이번 호 (current) when its publish date is today or
+       later — "today" is the date in Seoul (Asia/Seoul), not the
+       visitor's own time zone;
+     · a letter is 지난 호 (past) when that date has already gone by;
+     · Soreng can override either way from /admin (status_override).
+
+   Data written before this file existed has `dispatch` instead of
+   `publish_date`, and a month without any date at all — both are read
+   here without touching the stored data.
+
+   Plain ES5 on purpose: it runs in an iPhone in-app viewer as well.
+-------------------------------------------------------------------*/
+(function (w) {
+  'use strict';
+
+  function pad(n) { return (n < 10 ? '0' : '') + n; }
+
+  /* YYYY-MM-DD in Seoul, whatever the device says its time zone is. */
+  function todaySeoul() {
+    try {
+      var f = new Intl.DateTimeFormat('en-CA', {
+        timeZone: 'Asia/Seoul', year: 'numeric', month: '2-digit', day: '2-digit'
+      });
+      var s = f.format(new Date());
+      if (/^\d{4}-\d{2}-\d{2}$/.test(s)) { return s; }
+    } catch (e) { /* older browser — fall through */ }
+    var d = new Date(Date.now() + 9 * 60 * 60 * 1000);
+    return d.getUTCFullYear() + '-' + pad(d.getUTCMonth() + 1) + '-' + pad(d.getUTCDate());
+  }
+
+  /* 2026-12-26 · 2026.12.26 · 2026/12/26 → 2026-12-26 (anything else → '') */
+  function isoDay(v) {
+    var m = String(v || '').trim().match(/^(\d{4})[-\/.](\d{1,2})[-\/.](\d{1,2})/);
+    if (!m) { return ''; }
+    var y = +m[1], mo = +m[2], da = +m[3];
+    if (mo < 1 || mo > 12 || da < 1 || da > 31) { return ''; }
+    return y + '-' + pad(mo) + '-' + pad(da);
+  }
+
+  function monthOf(it) {
+    var m = String((it && it.month) || '').trim().match(/^(\d{4})[-\/.](\d{1,2})$/);
+    return m ? m[1] + '-' + pad(+m[2]) : '';
+  }
+
+  /* The date a letter goes to the post office. Missing date → the club's
+     own rule, the 26th of its month; missing everything → ''. */
+  function publishDate(it) {
+    if (!it) { return ''; }
+    return isoDay(it.publish_date) || isoDay(it.dispatch) ||
+      (monthOf(it) ? monthOf(it) + '-26' : '');
+  }
+
+  /* 'current' | 'past' */
+  function statusOf(it, today) {
+    if (!it) { return 'past'; }
+    if (it.status_override === 'current') { return 'current'; }
+    if (it.status_override === 'past') { return 'past'; }
+    var d = publishDate(it);
+    if (!d) { return 'past'; }
+    return d >= (today || todaySeoul()) ? 'current' : 'past';
+  }
+
+  var EN_MON = ['January', 'February', 'March', 'April', 'May', 'June',
+    'July', 'August', 'September', 'October', 'November', 'December'];
+  var EN_MON3 = ['Jan', 'Feb', 'Mar', 'Apr', 'May', 'Jun',
+    'Jul', 'Aug', 'Sep', 'Oct', 'Nov', 'Dec'];
+
+  /* "12월 26일" | "26 December 2026" */
+  function dateLong(d, lang) {
+    var m = /^(\d{4})-(\d{2})-(\d{2})$/.exec(d || '');
+    if (!m) { return ''; }
+    var y = +m[1], mo = +m[2], da = +m[3];
+    if (lang === 'ko') { return y + '년 ' + mo + '월 ' + da + '일'; }
+    return da + ' ' + EN_MON[mo - 1] + ' ' + y;
+  }
+
+  /* "12월 26일" | "26 Dec" — for badges and cards */
+  function dateShort(d, lang) {
+    var m = /^(\d{4})-(\d{2})-(\d{2})$/.exec(d || '');
+    if (!m) { return ''; }
+    var mo = +m[2], da = +m[3];
+    if (lang === 'ko') { return mo + '월 ' + da + '일'; }
+    return da + ' ' + EN_MON3[mo - 1];
+  }
+
+  /* Status badge, both languages — one string each. */
+  function badge(it, today) {
+    var d = publishDate(it);
+    var cur = statusOf(it, today) === 'current';
+    if (!d) {
+      return cur ? { en: 'This issue', ko: '이번 호' } : { en: 'Past issue', ko: '지난 호' };
+    }
+    if (cur) {
+      return {
+        en: 'This issue · posts ' + dateShort(d, 'en'),
+        ko: '이번 호 · ' + dateShort(d, 'ko') + ' 발송 예정'
+      };
+    }
+    return {
+      en: 'Past issue · posted ' + dateLong(d, 'en'),
+      ko: '지난 호 · ' + dateLong(d, 'ko') + ' 발송'
+    };
+  }
+
+  /* Blocks in reading order. An issue written before the block editor
+     existed has only note + photos — turned into the same blocks here so
+     the detail page needs one renderer, and the stored data stays as is. */
+  function blocksOf(it) {
+    var out = [];
+    if (!it) { return out; }
+    var b = it.blocks;
+    if (Object.prototype.toString.call(b) === '[object Array]' && b.length) {
+      b.forEach(function (x) {
+        if (!x || !x.type) { return; }
+        if (x.type === 'image') {
+          if (x.src) { out.push(x); }
+        } else if (x.type === 'heading' || x.type === 'text') {
+          out.push(x);
+        }
+      });
+      return out;
+    }
+    var ko = String(it.note_ko || '').trim(), en = String(it.note_en || '').trim();
+    if (ko || en) { out.push({ type: 'text', text_ko: ko, text_en: en }); }
+    var imgs = [];
+    if (it.cover) { imgs.push(it.cover); }
+    (it.images || []).forEach(function (s) { if (s && imgs.indexOf(s) < 0) { imgs.push(s); } });
+    imgs.forEach(function (s) { out.push({ type: 'image', src: s }); });
+    return out;
+  }
+
+  /* Every photo of an issue, cover first, no repeats. */
+  function photosOf(it) {
+    var out = [];
+    if (!it) { return out; }
+    if (it.cover) { out.push(it.cover); }
+    (it.images || []).forEach(function (s) { if (s && out.indexOf(s) < 0) { out.push(s); } });
+    blocksOf(it).forEach(function (b) {
+      if (b.type === 'image' && b.src && out.indexOf(b.src) < 0) { out.push(b.src); }
+    });
+    return out;
+  }
+
+  function byDateDesc(a, b) {
+    var da = publishDate(a), db = publishDate(b);
+    if (da !== db) { return da < db ? 1 : -1; }
+    return String(b.month || '').localeCompare(String(a.month || ''));
+  }
+  function byDateAsc(a, b) { return -byDateDesc(a, b); }
+
+  /* { current: [soonest first], past: [newest first] } */
+  function split(list, today) {
+    var t = today || todaySeoul();
+    var cur = [], past = [];
+    (list || []).forEach(function (it) {
+      if (!it) { return; }
+      if (statusOf(it, t) === 'current') { cur.push(it); } else { past.push(it); }
+    });
+    cur.sort(byDateAsc);
+    past.sort(byDateDesc);
+    return { current: cur, past: past };
+  }
+
+  /* One line of summary for cards: the note, or the item list. */
+  function summary(it, lang) {
+    if (!it) { return ''; }
+    var ko = String(it.note_ko || '').trim(), en = String(it.note_en || '').trim();
+    if (lang === 'ko') {
+      return ko || en || (it.items_ko || []).join(' · ') || (it.items_en || []).join(' · ') || '';
+    }
+    return en || ko || (it.items_en || []).join(' · ') || (it.items_ko || []).join(' · ') || '';
+  }
+
+  function title(it, lang) {
+    if (!it) { return ''; }
+    var ko = String(it.title_ko || '').trim(), en = String(it.title_en || '').trim();
+    if (lang === 'ko') { return ko || en || (it.month || 'Issue'); }
+    return en || ko || (it.month || 'Issue');
+  }
+
+  /* Items, one list, both languages side by side by position. */
+  function itemsPaired(it) {
+    var en = (it && it.items_en) || [], ko = (it && it.items_ko) || [];
+    var n = Math.max(en.length, ko.length), out = [];
+    for (var i = 0; i < n; i++) { out.push({ en: en[i] || ko[i] || '', ko: ko[i] || en[i] || '' }); }
+    return out.filter(function (x) { return x.en || x.ko; });
+  }
+
+  function find(list, id) {
+    var hit = null;
+    (list || []).forEach(function (it) { if (it && it.id === id) { hit = it; } });
+    return hit;
+  }
+
+  /* URL for the detail page — id is enough, the page reads the JSON. */
+  function issueHref(it) {
+    return 'issue.html?id=' + encodeURIComponent((it && it.id) || '');
+  }
+
+  w.OTWMC = {
+    todaySeoul: todaySeoul,
+    isoDay: isoDay,
+    monthOf: monthOf,
+    publishDate: publishDate,
+    statusOf: statusOf,
+    dateLong: dateLong,
+    dateShort: dateShort,
+    badge: badge,
+    blocksOf: blocksOf,
+    photosOf: photosOf,
+    split: split,
+    summary: summary,
+    title: title,
+    itemsPaired: itemsPaired,
+    find: find,
+    issueHref: issueHref
+  };
+})(window);

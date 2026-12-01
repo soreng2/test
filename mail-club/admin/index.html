@@ -20,6 +20,7 @@
   --serif:"Instrument Serif",Georgia,serif;
 }
 *,*::before,*::after{box-sizing:border-box}
+[hidden]{display:none!important}
 html{-webkit-text-size-adjust:100%}
 body{
   margin:0;background:#fff;color:var(--ink);font-family:var(--sans);
@@ -48,6 +49,7 @@ input,textarea,select{
   border:1px solid var(--line);border-radius:0;padding:12px;width:100%;
   -webkit-appearance:none;appearance:none;
 }
+input[type=date]{min-height:47px}
 textarea{min-height:90px;resize:vertical}
 input:focus,textarea:focus,select:focus{outline:none;border-color:var(--ink)}
 .hint{font-size:11.5px;color:var(--ink-3);line-height:1.5}
@@ -56,7 +58,7 @@ input:focus,textarea:focus,select:focus{outline:none;border-color:var(--ink)}
   font-family:var(--sans);font-size:14px;font-weight:600;
   border:1px solid var(--ink);background:var(--ink);color:#fff;
   padding:13px 20px;border-radius:0;cursor:pointer;-webkit-appearance:none;appearance:none;
-  min-height:46px;
+  min-height:46px;text-decoration:none;
 }
 .btn:disabled{opacity:.45}
 .btn--ghost{background:#fff;color:var(--ink)}
@@ -87,27 +89,68 @@ ol.guide code{font-family:var(--mono);font-size:11.5px;background:var(--fill);pa
 .log{margin-top:14px;font-size:12px;line-height:1.7;color:var(--ink-2);white-space:pre-wrap;font-family:var(--mono);
   background:var(--fill);border:1px solid var(--line);padding:10px 12px;max-height:220px;overflow:auto}
 .log:empty{display:none}
-.msg{margin-top:12px;font-size:13px;line-height:1.65;padding:12px 14px;border:1px solid var(--line);background:var(--fill)}
+.msg{margin-top:12px;font-size:13px;line-height:1.65;padding:12px 14px;border:1px solid var(--line);background:var(--fill);white-space:pre-line}
 .msg--ok{border-color:#D5E2D3;background:#F7FAF6;color:var(--ok)}
 .msg--err{border-color:#EBC9C0;background:#FDF6F4;color:var(--err)}
 .msg:empty{display:none}
 .list{border-top:1px solid var(--line);margin-top:8px}
-.item{display:flex;gap:12px;align-items:center;padding:12px 0;border-bottom:1px solid var(--line)}
+.item{display:flex;gap:12px;align-items:center;padding:12px 0;border-bottom:1px solid var(--line);flex-wrap:wrap}
 .item img{width:56px;height:56px;object-fit:cover;border:1px solid var(--line);background:var(--fill);flex:0 0 auto}
 .item__b{flex:1 1 auto;min-width:0}
 .item__t{font-size:13.5px;font-weight:600;line-height:1.4;word-break:break-word}
 .item__d{font-size:11.5px;color:var(--ink-3);margin-top:2px;word-break:break-word}
-.item .btn{flex:0 0 auto}
+.item__acts{display:flex;gap:6px;flex:0 0 auto}
 .foot{margin-top:30px;padding-top:16px;border-top:1px solid var(--line);font-size:11.5px;color:var(--ink-3);line-height:1.7}
 .top__lock{font-family:var(--sans);font-size:12px;color:var(--ink-2);background:none;border:1px solid var(--line);padding:6px 10px;cursor:pointer}
 .gate{max-width:400px;margin:min(10vh,80px) auto 0;padding:0 20px 60px}
 .gate__box{border:1px solid var(--line);padding:22px}
 .gate h1{margin-top:12px;font-size:30px}
+
+/* ---------- 편집 중 표시 / 상태 태그 ---------- */
+.edbar{display:flex;align-items:center;justify-content:space-between;gap:12px;flex-wrap:wrap;
+  border:1px solid var(--ink);padding:12px 14px;margin-bottom:18px;background:#fff}
+.edbar__t{font-size:13px;font-weight:600;line-height:1.45}
+.edbar__d{font-size:11.5px;color:var(--ink-3);margin-top:2px;line-height:1.5}
+.tag{display:inline-block;font-family:var(--mono);font-size:9.5px;letter-spacing:.1em;text-transform:uppercase;
+  border:1px solid var(--line);padding:3px 7px;color:var(--ink-2);margin-right:6px;vertical-align:1px}
+.tag--now{border-color:var(--accent);color:var(--accent)}
+#aStatusNow{font-size:11.5px;color:var(--ink-2)}
+#aStatusNow strong{color:var(--ink)}
+
+/* ---------- 블록 편집기 ---------- */
+.blks{display:flex;flex-direction:column;gap:12px;margin:14px 0 0}
+.bl{border:1px solid var(--line);background:#fff}
+.bl__h{display:flex;align-items:center;justify-content:space-between;gap:10px;
+  padding:8px 10px 8px 12px;border-bottom:1px solid var(--line-soft);background:var(--fill)}
+.bl__t{font-family:var(--mono);font-size:10px;letter-spacing:.1em;color:var(--ink-3)}
+.bl__b{display:flex;gap:4px}
+.bl__b button{
+  width:34px;height:30px;border:1px solid var(--line);background:#fff;
+  font-size:14px;line-height:1;cursor:pointer;color:var(--ink-2);
+}
+.bl__b button:hover{border-color:var(--ink);color:var(--ink)}
+.bl__b button:disabled{opacity:.28;cursor:default}
+.bl__b button.bl__x{color:var(--err);border-color:#E8C7BE}
+.bl__body{padding:12px}
+.bl__f{display:flex;flex-direction:column;gap:5px;margin-bottom:10px}
+.bl__f:last-child{margin-bottom:0}
+.bl__l{font-family:var(--mono);font-size:9.5px;letter-spacing:.08em;color:var(--ink-3);line-height:1.4}
+.bl__body textarea{min-height:76px}
+.bl__body textarea.bl__h1{min-height:56px;font-weight:600}
+.bl__prev{display:flex;gap:12px;align-items:flex-start;flex-wrap:wrap}
+.bl__prev img{width:112px;height:84px;object-fit:cover;border:1px solid var(--line);background:var(--fill);flex:0 0 auto}
+.bl__prev .bl__prevbox{flex:1 1 200px;min-width:0}
+.bl__file{padding:9px;font-size:12.5px;background:var(--fill)}
+.blk-add{display:flex;gap:8px;flex-wrap:wrap;margin-top:14px;padding-top:14px;border-top:1px solid var(--line-soft)}
+.empty-blocks{border:1px dashed var(--line);padding:20px;text-align:center;font-size:12.5px;color:var(--ink-3);line-height:1.6}
+
 @media(max-width:560px){
   h1{font-size:28px}
   .row2{grid-template-columns:1fr}
   .card{padding:14px}
   .tabs button{font-size:12px;padding:12px 6px}
+  .item__acts{width:100%;justify-content:flex-end}
+  .bl__b button{width:38px;height:34px}
 }
 </style>
 </head>
@@ -144,7 +187,7 @@ ol.guide code{font-family:var(--mono);font-size:11.5px;background:var(--fill);pa
 
 <div class="wrap" id="app" hidden>
   <h1>관리자</h1>
-  <p class="sub">사진을 올리고, 후기를 관리하고, 결제 링크를 넣는 곳입니다. 토큰은 이 브라우저에만 저장되고 사이트 파일에는 저장되지 않습니다.</p>
+  <p class="sub">호를 쓰고 사진을 올리고, 후기를 관리하고, 결제 링크를 넣는 곳입니다. 토큰은 이 브라우저에만 저장되고 사이트 파일에는 저장되지 않습니다.</p>
 
   <!-- ============ 1. 연결 ============ -->
   <div class="card card--fill" id="connCard">
@@ -177,60 +220,96 @@ ol.guide code{font-family:var(--mono);font-size:11.5px;background:var(--fill);pa
 
   <!-- ============ 2. 탭 ============ -->
   <div class="tabs" role="tablist">
-    <button type="button" role="tab" id="tabArc" aria-selected="true" aria-controls="pArc">지난 호 사진</button>
+    <button type="button" role="tab" id="tabArc" aria-selected="true" aria-controls="pArc">호 쓰기 · 관리</button>
     <button type="button" role="tab" id="tabRev" aria-selected="false" aria-controls="pRev">후기 관리</button>
     <button type="button" role="tab" id="tabCfg" aria-selected="false" aria-controls="pCfg">설정</button>
   </div>
 
-  <!-- ---------- 지난 호 ---------- -->
+  <!-- ---------- 호 ---------- -->
   <section class="panel" id="pArc" role="tabpanel" aria-labelledby="tabArc">
+
+    <div class="edbar" id="edBar" hidden>
+      <div>
+        <p class="edbar__t" id="edBarText">—</p>
+        <p class="edbar__d">고치는 중에는 위 칸을 고치고 다시 <b>수정 저장</b>을 누르면 됩니다. 새 호는 아래 버튼으로.</p>
+      </div>
+      <button class="btn btn--ghost btn--sm" type="button" id="edNew">＋ 새 호 쓰기</button>
+    </div>
+
     <div class="card">
-      <p class="card__t">새 호 올리기</p>
-      <p class="card__d" style="margin-bottom:16px">폰 사진을 고르면 자동으로 줄여서(최대 1600px) 올립니다. 첫 번째 사진이 대표 사진이 됩니다.</p>
+      <p class="card__t">1. 발송일과 제목</p>
+      <p class="card__d" style="margin-bottom:16px">발송일을 넣으면 <b>이번 호 / 지난 호</b>가 저절로 정해집니다. 오늘은 <b id="todayLine">—</b>(한국 시간)입니다.</p>
 
       <div class="row2">
         <div class="field">
-          <label for="aMonth">호 (YYYY-MM)</label>
-          <input id="aMonth" type="text" inputmode="numeric" placeholder="2026-12" autocomplete="off">
+          <label for="aDate">발송일 (필수)</label>
+          <input id="aDate" type="date">
+          <p class="hint">이 날짜가 오늘보다 뒤면 <b>이번 호</b>(발송 예정), 지났으면 <b>지난 호</b>로 사이트에 나옵니다.</p>
         </div>
         <div class="field">
-          <label for="aDate">발송일 (선택)</label>
-          <input id="aDate" type="text" placeholder="2026-12-26" autocomplete="off">
-        </div>
-        <div class="field">
-          <label for="aTitleEn">제목 (영어)</label>
-          <input id="aTitleEn" type="text" placeholder="December — Cozy Winter">
+          <label for="aStatus">표시 방법</label>
+          <select id="aStatus">
+            <option value="auto">자동 — 날짜로 정하기</option>
+            <option value="current">이번 호로 표시</option>
+            <option value="past">지난 호로 표시</option>
+          </select>
+          <p class="hint" id="aStatusNow">—</p>
         </div>
         <div class="field">
           <label for="aTitleKo">제목 (한국어)</label>
           <input id="aTitleKo" type="text" placeholder="12월 — 포근한 겨울">
         </div>
         <div class="field">
-          <label for="aItemsEn">구성 (영어, 한 줄에 하나)</label>
-          <textarea id="aItemsEn" placeholder="Art print A5&#10;Sticker sheet&#10;Folded mini zine&#10;Hand-addressed envelope"></textarea>
+          <label for="aTitleEn">제목 (영어 · 비우면 한국어 그대로)</label>
+          <input id="aTitleEn" type="text" placeholder="December — Cozy Winter">
+        </div>
+        <div class="field">
+          <label for="aNoteKo">한 줄 소개 (한국어 · 목록 카드에 나옵니다)</label>
+          <input id="aNoteKo" type="text" placeholder="겨울 창문을 그린 그림 한 장을 작게 인쇄했습니다.">
+        </div>
+        <div class="field">
+          <label for="aNoteEn">한 줄 소개 (영어 · 비우면 한국어 그대로)</label>
+          <input id="aNoteEn" type="text" placeholder="One drawing of the winter window, printed small.">
         </div>
         <div class="field">
           <label for="aItemsKo">구성 (한국어, 한 줄에 하나)</label>
           <textarea id="aItemsKo" placeholder="아트 프린트 A5&#10;스티커 시트&#10;접힌 미니 진&#10;손으로 쓴 봉투"></textarea>
         </div>
-        <div class="field field--full">
-          <label for="aNoteEn">짧은 설명 (영어, 선택)</label>
-          <input id="aNoteEn" type="text" placeholder="One drawing of the winter window, printed small.">
-        </div>
-        <div class="field field--full">
-          <label for="aNoteKo">짧은 설명 (한국어, 선택)</label>
-          <input id="aNoteKo" type="text" placeholder="겨울 창문을 그린 그림 한 장을 작게 인쇄했습니다.">
-        </div>
-        <div class="field field--full">
-          <label for="aFiles">사진 (여러 장 고를 수 있습니다)</label>
-          <input id="aFiles" type="file" accept="image/*" multiple>
-          <div class="thumbs" id="aThumbs"></div>
+        <div class="field">
+          <label for="aItemsEn">구성 (영어, 한 줄에 하나 · 비우면 한국어 그대로)</label>
+          <textarea id="aItemsEn" placeholder="Art print A5&#10;Sticker sheet&#10;Folded mini zine&#10;Hand-addressed envelope"></textarea>
         </div>
       </div>
 
-      <div class="btn-row" style="margin-top:4px">
-        <button class="btn" type="button" id="aSend">사이트에 바로 올리기</button>
+      <div class="btn-row">
+        <button class="btn btn--ghost btn--sm" type="button" id="aSwap">영어 ↔ 한국어 바꾸기</button>
+        <span class="hint">제목·소개·구성의 두 칸을 서로 바꿉니다. (영어 칸에 한글을 썼을 때)</span>
+      </div>
+    </div>
+
+    <div class="card">
+      <div class="btn-row" style="justify-content:space-between;align-items:flex-start">
+        <div>
+          <p class="card__t">2. 편지 내용 — 블로그처럼</p>
+          <p class="card__d">소제목 · 글 · 사진을 원하는 순서로 넣으세요. <b>첫 번째 사진이 대표 사진</b>이 됩니다.</p>
+        </div>
+        <span class="hint" id="blkCount"></span>
+      </div>
+
+      <div class="blks" id="blkList"></div>
+
+      <div class="blk-add">
+        <button class="btn btn--ghost btn--sm" type="button" id="blkAddH">＋ 소제목</button>
+        <button class="btn btn--ghost btn--sm" type="button" id="blkAddT">＋ 글</button>
+        <button class="btn" type="button" id="blkAddI" style="min-height:36px;padding:8px 12px;font-size:12.5px">＋ 사진</button>
+      </div>
+    </div>
+
+    <div class="card card--fill">
+      <div class="btn-row">
+        <button class="btn" type="button" id="aSend">사이트에 저장</button>
         <button class="btn btn--ghost btn--sm" type="button" id="aClear">입력 지우기</button>
+        <a class="btn btn--ghost btn--sm" id="aPreview" href="#" target="_blank" rel="noopener" hidden>사이트에서 보기 ⇒</a>
       </div>
       <div class="msg" id="aMsg"></div>
       <div class="log" id="aLog"></div>
@@ -238,7 +317,7 @@ ol.guide code{font-family:var(--mono);font-size:11.5px;background:var(--fill);pa
 
     <div class="card">
       <div class="btn-row" style="justify-content:space-between;margin-bottom:6px">
-        <p class="card__t" style="margin:0">올라간 지난 호</p>
+        <p class="card__t" style="margin:0">올린 호</p>
         <button class="btn btn--ghost btn--sm" type="button" id="aReload">새로고침</button>
       </div>
       <div class="list" id="aList"><p class="hint">불러오는 중…</p></div>
@@ -335,11 +414,16 @@ ol.guide code{font-family:var(--mono);font-size:11.5px;background:var(--fill);pa
   </p>
 </div>
 
+<script src="../assets/issues.js"></script>
 <script>
 /* ------------------------------------------------------------------
    /admin — everything talks to the GitHub Contents API directly from
    the browser. The token is typed by the user, kept in localStorage,
    and never written into a file in this repository.
+
+   A letter (호) has: a publish date (발송일) which decides 이번 호 /
+   지난 호, both language titles, an item list, and a list of blocks
+   (소제목 · 글 · 사진) in the order Soreng arranged them.
 -------------------------------------------------------------------*/
 (function () {
   var OWNER = 'soreng2', REPO = 'test', BRANCH = 'main', BASE = 'mail-club';
@@ -352,6 +436,8 @@ ol.guide code{font-family:var(--mono);font-size:11.5px;background:var(--fill);pa
   var USER_NAME = 'soreng2';
   var PASS_SHA = 'be0da091344c9118c037ffb81a3a3614b41272187ba0d4eae780b1ffecf20d68';
   var token = '';
+  var H = window.OTWMC || null;
+  var ARCHIVE = BASE + '/data/archive.json';
 
   function $(id) { return document.getElementById(id); }
   function msg(el, kind, text) {
@@ -363,6 +449,9 @@ ol.guide code{font-family:var(--mono);font-size:11.5px;background:var(--fill);pa
     el.scrollTop = el.scrollHeight;
   }
   function clearLog(el) { el.textContent = ''; }
+  function lines(v) {
+    return String(v || '').split('\n').map(function (s) { return s.trim(); }).filter(Boolean);
+  }
 
   /* ---------- base64 (UTF-8 safe) ---------- */
   function b64utf8(str) {
@@ -410,7 +499,6 @@ ol.guide code{font-family:var(--mono);font-size:11.5px;background:var(--fill);pa
     txt.textContent = '확인 중…';
     dot.className = 'dot';
     return api('/repos/' + OWNER + '/' + REPO).then(function (repo) {
-      var perms = repo.permissions || {};
       return api('/user').then(function (u) {
         txt.textContent = '연결됨 · @' + u.login + ' · ' + repo.full_name;
         dot.className = 'dot dot--on';
@@ -545,161 +633,508 @@ ol.guide code{font-family:var(--mono);font-size:11.5px;background:var(--fill);pa
     });
   });
 
-  /* ---------- archive ---------- */
-  var aImages = [];
-  $('aFiles').addEventListener('change', function (ev) {
-    aImages = Array.prototype.slice.call(ev.target.files || []);
-    var box = $('aThumbs');
-    box.innerHTML = '';
-    aImages.slice(0, 8).forEach(function (f) {
-      var url = URL.createObjectURL(f);
-      var img = document.createElement('img');
-      img.src = url; img.alt = '';
-      img.onload = function () { URL.revokeObjectURL(url); };
-      box.appendChild(img);
-    });
-  });
+  /* ==================================================================
+     호 (issue) editor
+     ================================================================== */
+  var blocks = [];        /* what the block editor holds, in order */
+  var editingId = '';     /* '' → a new letter */
+  var issuesCache = [];
 
-  function slugMonth(v) {
-    var m = String(v || '').trim();
-    var t = m.match(/^(\d{4})[.\-\/ ]?(\d{1,2})$/);
-    if (t) { return t[1] + '-' + ('0' + t[2]).slice(-2); }
-    return '';
+  function todayStr() { return H ? H.todaySeoul() : ''; }
+  function dayOf(s) { return H ? H.isoDay(s) : String(s || '').trim(); }
+  function monthFromDate(d) {
+    var m = /^(\d{4})-(\d{2})-\d{2}$/.exec(d || '');
+    return m ? m[1] + '-' + m[2] : '';
+  }
+  function koDate(d) { return H ? H.dateLong(d, 'ko') : (d || ''); }
+  function publishOf(it) { return H ? H.publishDate(it) : (it.publish_date || it.dispatch || ''); }
+  function statusOf(it) { return H ? H.statusOf(it) : 'past'; }
+
+  /* the 26th, next one that is still ahead — a good guess for a new letter */
+  function nextDispatch() {
+    var t = todayStr();
+    if (!t) { return ''; }
+    var y = +t.slice(0, 4), m = +t.slice(5, 7), d = +t.slice(8, 10);
+    if (d > 25) { m += 1; if (m > 12) { m = 1; y += 1; } }
+    return y + '-' + ('0' + m).slice(-2) + '-26';
   }
 
-  $('aSend').addEventListener('click', function () {
+  function updateStatusLine() {
+    var d = dayOf($('aDate').value);
+    var sel = $('aStatus').value || 'auto';
+    var el = $('aStatusNow');
+    if (!d) { el.textContent = '발송일을 넣으면 자동으로 정해집니다.'; return; }
+    var st = 'auto' === sel ? (d >= todayStr() ? 'current' : 'past')
+      : (sel === 'current' ? 'current' : 'past');
+    var tag = st === 'current' ? '이번 호' : '지난 호';
+    var when = st === 'current' ? (koDate(d) + ' 발송 예정') : (koDate(d) + ' 발송');
+    el.innerHTML = '지금은 <strong>' + tag + '</strong> · ' + when;
+    if (sel !== 'auto' && st !== (d >= todayStr() ? 'current' : 'past')) {
+      el.innerHTML += '<br>날짜로는 ' + (d >= todayStr() ? '이번 호' : '지난 호') +
+        '인데, 직접 고르신 대로 표시합니다.';
+    }
+  }
+  $('aDate').addEventListener('input', updateStatusLine);
+  $('aDate').addEventListener('change', updateStatusLine);
+  $('aStatus').addEventListener('change', updateStatusLine);
+
+  /* ---------- blocks ---------- */
+  function blockName(t) { return t === 'heading' ? '소제목' : (t === 'text' ? '글' : '사진'); }
+
+  function newBlock(type) {
+    if (type === 'image') { return { type: 'image', src: '', file: null, caption_ko: '', caption_en: '', _url: '' }; }
+    return { type: type, text_ko: '', text_en: '' };
+  }
+
+  function field(labelText, node) {
+    var f = document.createElement('div');
+    f.className = 'bl__f';
+    var l = document.createElement('span');
+    l.className = 'bl__l';
+    l.textContent = labelText;
+    f.appendChild(l); f.appendChild(node);
+    return f;
+  }
+
+  function drawBlock(b, i) {
+    var box = document.createElement('div');
+    box.className = 'bl';
+    box.setAttribute('data-k', String(i));
+
+    var head = document.createElement('div');
+    head.className = 'bl__h';
+    var t = document.createElement('span');
+    t.className = 'bl__t';
+    t.textContent = (i + 1) + ' · ' + blockName(b.type);
+    var btns = document.createElement('span');
+    btns.className = 'bl__b';
+    [['up', '↑', i === 0, '위로'], ['down', '↓', i === blocks.length - 1, '아래로'], ['del', '×', false, '삭제']]
+      .forEach(function (spec) {
+        var btn = document.createElement('button');
+        btn.type = 'button';
+        btn.textContent = spec[1];
+        btn.title = spec[3];
+        btn.setAttribute('aria-label', blockName(b.type) + ' ' + spec[3]);
+        if (spec[0] === 'del') { btn.className = 'bl__x'; }
+        if (spec[2]) { btn.disabled = true; }
+        btn.addEventListener('click', function () {
+          if (spec[0] === 'up' && i > 0) { var x = blocks.splice(i, 1)[0]; blocks.splice(i - 1, 0, x); drawBlocks(); }
+          if (spec[0] === 'down' && i < blocks.length - 1) { var y = blocks.splice(i, 1)[0]; blocks.splice(i + 1, 0, y); drawBlocks(); }
+          if (spec[0] === 'del') { blocks.splice(i, 1); drawBlocks(); }
+        });
+        btns.appendChild(btn);
+      });
+    head.appendChild(t); head.appendChild(btns);
+    box.appendChild(head);
+
+    var body = document.createElement('div');
+    body.className = 'bl__body';
+
+    if (b.type === 'image') {
+      var prev = document.createElement('div');
+      prev.className = 'bl__prev';
+      var pic = document.createElement('img');
+      var src = b._url || (b.src ? '../' + b.src : '');
+      if (src) { pic.src = src; pic.alt = ''; } else { pic.style.display = 'none'; }
+      var pbox = document.createElement('div');
+      pbox.className = 'bl__prevbox';
+
+      var fi = document.createElement('input');
+      fi.type = 'file';
+      fi.accept = 'image/*';
+      fi.className = 'bl__file';
+      fi.addEventListener('change', function (ev) {
+        var f = (ev.target.files || [])[0];
+        if (!f) { return; }
+        if (b._url) { try { URL.revokeObjectURL(b._url); } catch (e) {} }
+        b.file = f;
+        b._url = URL.createObjectURL(f);
+        drawBlocks();
+      });
+      var note = document.createElement('p');
+      note.className = 'hint';
+      note.style.marginTop = '6px';
+      note.textContent = b.file ? ('고른 사진: ' + b.file.name + ' — 저장할 때 1600px JPEG로 줄여 올립니다.')
+        : (b.src ? '이미 사이트에 있는 사진입니다. 바꾸려면 위에서 새로 고르세요.' : '사진을 고르면 저장할 때 자동으로 줄여서 올립니다.');
+
+      pbox.appendChild(field('사진', fi));
+      pbox.appendChild(note);
+      prev.appendChild(pic); prev.appendChild(pbox);
+      body.appendChild(prev);
+
+      var capKo = document.createElement('input');
+      capKo.type = 'text'; capKo.placeholder = '사진 아래에 남길 설명 (선택)';
+      capKo.value = b.caption_ko || '';
+      capKo.addEventListener('input', function () { b.caption_ko = capKo.value; });
+      var capEn = document.createElement('input');
+      capEn.type = 'text'; capEn.placeholder = 'English caption (비우면 한국어 그대로)';
+      capEn.value = b.caption_en || '';
+      capEn.addEventListener('input', function () { b.caption_en = capEn.value; });
+      body.appendChild(field('설명 (한국어)', capKo));
+      body.appendChild(field('설명 (영어)', capEn));
+    } else {
+      var ko = document.createElement('textarea');
+      ko.className = b.type === 'heading' ? 'bl__h1' : '';
+      ko.placeholder = b.type === 'heading' ? '소제목을 쓰세요' : '이야기를 쓰세요. 줄을 바꾸면 그대로 줄이 바뀝니다.';
+      ko.value = b.text_ko || '';
+      ko.addEventListener('input', function () { b.text_ko = ko.value; });
+      var en = document.createElement('textarea');
+      en.placeholder = 'English (비우면 한국어가 영어 화면에도 나옵니다)';
+      en.value = b.text_en || '';
+      en.addEventListener('input', function () { b.text_en = en.value; });
+      body.appendChild(field(b.type === 'heading' ? '소제목 (한국어)' : '글 (한국어)', ko));
+      body.appendChild(field('영어 (선택)', en));
+    }
+
+    box.appendChild(body);
+    return box;
+  }
+
+  function drawBlocks() {
+    var box = $('blkList');
+    box.innerHTML = '';
+    $('blkCount').textContent = blocks.length ? blocks.length + '개 블록' : '';
+    if (!blocks.length) {
+      var p = document.createElement('p');
+      p.className = 'empty-blocks';
+      p.textContent = '아직 내용이 없습니다. 아래에서 ＋ 소제목 / ＋ 글 / ＋ 사진 을 눌러 순서대로 넣어 보세요.';
+      box.appendChild(p);
+      return;
+    }
+    blocks.forEach(function (b, i) { box.appendChild(drawBlock(b, i)); });
+  }
+
+  $('blkAddH').addEventListener('click', function () { blocks.push(newBlock('heading')); drawBlocks(); });
+  $('blkAddT').addEventListener('click', function () { blocks.push(newBlock('text')); drawBlocks(); });
+  $('blkAddI').addEventListener('click', function () { blocks.push(newBlock('image')); drawBlocks(); });
+
+  /* ---------- editor state ---------- */
+  function setBar() {
+    var bar = $('edBar');
+    if (!editingId) {
+      bar.hidden = true;
+      $('aSend').textContent = '사이트에 저장';
+      $('aPreview').hidden = true;
+      return;
+    }
+    var it = null;
+    issuesCache.forEach(function (x) { if (x && x.id === editingId) { it = x; } });
+    bar.hidden = false;
+    $('edBarText').textContent = '✎ ' + (it ? (it.month + ' · ' + (it.title_ko || it.title_en || '')) : editingId) + ' 를 고치는 중';
+    $('aSend').textContent = '수정 저장';
+    if (it) {
+      $('aPreview').href = '../issue.html?id=' + encodeURIComponent(it.id);
+      $('aPreview').hidden = false;
+    }
+  }
+
+  function resetEditor() {
+    editingId = '';
+    blocks = [];
+    ['aDate', 'aTitleKo', 'aTitleEn', 'aNoteKo', 'aNoteEn', 'aItemsKo', 'aItemsEn'].forEach(function (id) { $(id).value = ''; });
+    $('aDate').value = nextDispatch();
+    $('aStatus').value = 'auto';
+    drawBlocks();
+    updateStatusLine();
+    setBar();
+    clearLog($('aLog'));
+    msg($('aMsg'), '', '');
+  }
+  $('aClear').addEventListener('click', resetEditor);
+  $('edNew').addEventListener('click', function () {
+    resetEditor();
+    try { $('aDate').scrollIntoView({ behavior: 'smooth', block: 'center' }); } catch (e) {}
+  });
+
+  /* old letters had only a note + photos: turn the photos into image blocks
+     so they can be moved, captioned or removed like any other block */
+  function blocksFromIssue(it) {
+    var out = [];
+    if (it.blocks && it.blocks.length) {
+      it.blocks.forEach(function (b) {
+        if (!b || !b.type) { return; }
+        if (b.type === 'image') {
+          if (!b.src) { return; }
+          out.push({ type: 'image', src: b.src, file: null, caption_ko: b.caption_ko || '', caption_en: b.caption_en || '', _url: '' });
+        } else {
+          out.push({ type: b.type, text_ko: b.text_ko || '', text_en: b.text_en || '' });
+        }
+      });
+      return out;
+    }
+    var imgs = [];
+    if (it.cover) { imgs.push(it.cover); }
+    (it.images || []).forEach(function (s) { if (s && imgs.indexOf(s) < 0) { imgs.push(s); } });
+    imgs.forEach(function (s) {
+      out.push({ type: 'image', src: s, file: null, caption_ko: '', caption_en: '', _url: '' });
+    });
+    return out;
+  }
+
+  function editIssue(id) {
+    var it = null;
+    issuesCache.forEach(function (x) { if (x && x.id === id) { it = x; } });
+    if (!it) { msg($('aMsg'), 'err', '그 호를 찾지 못했습니다. 새로고침해 주세요.'); return; }
+    editingId = it.id;
+    $('aDate').value = publishOf(it);
+    $('aStatus').value = it.status_override === 'current' ? 'current'
+      : (it.status_override === 'past' ? 'past' : 'auto');
+    $('aTitleKo').value = it.title_ko || '';
+    $('aTitleEn').value = it.title_en || '';
+    $('aNoteKo').value = it.note_ko || '';
+    $('aNoteEn').value = it.note_en || '';
+    $('aItemsKo').value = (it.items_ko || []).join('\n');
+    $('aItemsEn').value = (it.items_en || []).join('\n');
+    blocks = blocksFromIssue(it);
+    drawBlocks();
+    updateStatusLine();
+    setBar();
+    clearLog($('aLog'));
+    msg($('aMsg'), '', '');
+    try { $('aDate').scrollIntoView({ behavior: 'smooth', block: 'start' }); } catch (e) {}
+  }
+
+  /* English ↔ Korean swap — for the times a Korean title went into the
+     English box (or the other way round) */
+  $('aSwap').addEventListener('click', function () {
+    if (!window.confirm('제목·소개·구성의 영어 칸과 한국어 칸을 서로 바꿀까요?')) { return; }
+    [['aTitleKo', 'aTitleEn'], ['aNoteKo', 'aNoteEn'], ['aItemsKo', 'aItemsEn']].forEach(function (p) {
+      var a = $(p[0]).value; $(p[0]).value = $(p[1]).value; $(p[1]).value = a;
+    });
+    msg($('aMsg'), 'ok', '영어 ↔ 한국어를 바꿨습니다. 저장을 눌러야 사이트에 반영됩니다.');
+  });
+
+  async function saveIssue() {
     var msgEl = $('aMsg'), logEl = $('aLog');
     clearLog(logEl); msg(msgEl, '', '');
     if (!token) { msg(msgEl, 'err', '먼저 위에서 토큰을 연결해 주세요.'); return; }
 
-    var month = slugMonth($('aMonth').value);
-    if (!month) { msg(msgEl, 'err', '호를 2026-12 처럼 적어주세요.'); return; }
-    if (!aImages.length) { msg(msgEl, 'err', '사진을 한 장 이상 골라주세요.'); return; }
+    var date = dayOf($('aDate').value);
+    if (!date) { msg(msgEl, 'err', '발송일을 골라 주세요. (이 날짜로 이번 호 / 지난 호가 정해집니다)'); return; }
+    var month = monthFromDate(date);
+    var titleKo = ($('aTitleKo').value || '').trim();
+    var titleEn = ($('aTitleEn').value || '').trim();
+    if (!titleKo && !titleEn) { msg(msgEl, 'err', '제목을 넣어 주세요 (한국어 또는 영어).'); return; }
+
+    var keep = blocks.filter(function (b) {
+      if (b.type === 'image') { return !!(b.file || b.src); }
+      return !!(String(b.text_ko || '').trim() || String(b.text_en || '').trim());
+    });
+    var toUpload = keep.filter(function (b) { return b.type === 'image' && b.file; });
 
     var btn = $('aSend');
     btn.disabled = true;
-    msg(msgEl, '', '올리는 중…');
+    msg(msgEl, '', '저장하는 중…');
 
-    var entry = {
-      id: month + '-' + Date.now().toString(36),
-      month: month,
-      dispatch: ($('aDate').value || '').trim(),
-      title_en: ($('aTitleEn').value || '').trim() || ('Issue ' + month),
-      title_ko: ($('aTitleKo').value || '').trim() || ($('aTitleEn').value || '').trim() || ('Issue ' + month),
-      items_en: ($('aItemsEn').value || '').split('\n').map(function (s) { return s.trim(); }).filter(Boolean),
-      items_ko: ($('aItemsKo').value || '').split('\n').map(function (s) { return s.trim(); }).filter(Boolean),
-      note_en: ($('aNoteEn').value || '').trim(),
-      note_ko: ($('aNoteKo').value || '').trim(),
-      cover: '',
-      images: [],
-      created_at: new Date().toISOString()
-    };
+    try {
+      var cur = await getJson(ARCHIVE, []);
+      var list = cur.list.slice();
+      var id = editingId || (month + '-' + Date.now().toString(36));
+      var clash = list.filter(function (x) { return x && x.month === month && x.id !== id; });
+      if (clash.length) {
+        var ok = window.confirm(
+          month + ' 호가 이미 있습니다.\n\n' +
+          '확인을 누르면 한 달에 두 개의 호가 생깁니다. 기존 호를 고치려면 목록에서 [편집]을 눌러 주세요.');
+        if (!ok) {
+          msg(msgEl, '', '저장을 그만두었습니다. 목록에서 그 호의 [편집]을 누르면 고칠 수 있습니다.');
+          btn.disabled = false;
+          return;
+        }
+      }
 
-    var paths = [];
-    var chain = Promise.resolve();
-    aImages.forEach(function (file, idx) {
-      chain = chain.then(function () {
-        logLine(logEl, '사진 ' + (idx + 1) + '/' + aImages.length + ' 줄이는 중…');
-        return compress(file, 1600, 0.86).then(function (dataUrl) {
-          var name = month + '-' + ('0' + (idx + 1)).slice(-2) + '.jpg';
-          var path = BASE + '/assets/archive/' + name;
-          logLine(logEl, '→ ' + name + ' 올리는 중 (' + Math.round(dataUrl.length * 0.75 / 1024) + 'KB)');
-          return putFileAuto(path, dataUrlB64(dataUrl), 'archive: ' + month + ' photo ' + (idx + 1))
-            .then(function () {
-              var rel = 'assets/archive/' + name;
-              entry.images.push(rel);
-              if (!entry.cover) { entry.cover = rel; }
-              paths.push(path);
-              logLine(logEl, '   완료');
-            });
-        });
+      var stamp = Date.now().toString(36);
+      var done = 0;
+      for (var i = 0; i < keep.length; i++) {
+        var b = keep[i];
+        if (b.type !== 'image' || !b.file) { continue; }
+        done++;
+        logLine(logEl, '사진 ' + done + '/' + toUpload.length + ' 줄이는 중…');
+        var dataUrl = await compress(b.file, 1600, 0.86);
+        var name = month + '-' + stamp + '-' + done + '.jpg';
+        logLine(logEl, '→ ' + name + ' 올리는 중 (' + Math.round(dataUrl.length * 0.75 / 1024) + 'KB)');
+        await putFileAuto(BASE + '/assets/archive/' + name, dataUrlB64(dataUrl), 'archive: ' + month + ' photo ' + done);
+        b.src = 'assets/archive/' + name;
+        b.file = null;
+        if (b._url) { try { URL.revokeObjectURL(b._url); } catch (e) {} b._url = ''; }
+        logLine(logEl, '   완료');
+      }
+
+      var blocksOut = keep.map(function (b) {
+        if (b.type === 'image') {
+          return {
+            type: 'image', src: b.src,
+            caption_ko: String(b.caption_ko || '').trim(),
+            caption_en: String(b.caption_en || '').trim()
+          };
+        }
+        return {
+          type: b.type,
+          text_ko: String(b.text_ko || '').trim(),
+          text_en: String(b.text_en || '').trim()
+        };
+      });
+      var photos = blocksOut.filter(function (b) { return b.type === 'image'; }).map(function (b) { return b.src; });
+
+      var prev = null;
+      list.forEach(function (x) { if (x && x.id === id) { prev = x; } });
+
+      var entry = {
+        id: id,
+        month: month,
+        publish_date: date,
+        dispatch: date,                 /* kept so older pages still read it */
+        status_override: $('aStatus').value || 'auto',
+        title_ko: titleKo,
+        title_en: titleEn,
+        items_ko: lines($('aItemsKo').value),
+        items_en: lines($('aItemsEn').value),
+        note_ko: ($('aNoteKo').value || '').trim(),
+        note_en: ($('aNoteEn').value || '').trim(),
+        cover: photos[0] || '',
+        images: photos,
+        blocks: blocksOut,
+        created_at: (prev && prev.created_at) ? prev.created_at : new Date().toISOString(),
+        updated_at: new Date().toISOString()
+      };
+
+      var idx = -1;
+      list.forEach(function (x, j) { if (x && x.id === id) { idx = j; } });
+      if (idx >= 0) { list[idx] = entry; } else { list.unshift(entry); }
+      list.sort(function (a, c) {
+        var da = publishOf(a), dc = publishOf(c);
+        if (da !== dc) { return da < dc ? 1 : -1; }
+        return String(c.month || '').localeCompare(String(a.month || ''));
+      });
+
+      logLine(logEl, '목록(data/archive.json)에 저장하는 중…');
+      await saveJson(ARCHIVE, list, (prev ? 'archive: update ' : 'archive: add ') + month);
+
+      editingId = id;
+      blocks = keep;
+      drawBlocks();
+      setBar();
+      logLine(logEl, '끝났습니다.');
+      msg(msgEl, 'ok',
+        (prev ? '고쳤습니다' : '올렸습니다') + '! 1분 안에 사이트에 보입니다.\n' +
+        '· 이 편지: https://soreng2.github.io/test/mail-club/issue.html?id=' + encodeURIComponent(id) + '\n' +
+        '· 지난 호: https://soreng2.github.io/test/mail-club/archive.html');
+      await loadArchive();
+    } catch (e) {
+      logLine(logEl, '오류: ' + e.message);
+      msg(msgEl, 'err', '실패했습니다: ' + e.message +
+        (e.status === 401 || e.status === 403 ? ' — 토큰 권한(Contents: Read and write)을 확인해 주세요.' : '') +
+        ' (사진이 일부 올라갔을 수 있습니다. 다시 저장하면 새 사진만 올라갑니다.)');
+    } finally {
+      btn.disabled = false;
+    }
+  }
+  $('aSend').addEventListener('click', saveIssue);
+
+  /* ---------- list ---------- */
+  function tagFor(it) {
+    var st = statusOf(it);
+    var s = document.createElement('span');
+    s.className = 'tag' + (st === 'current' ? ' tag--now' : '');
+    s.textContent = st === 'current' ? '이번 호' : '지난 호';
+    return s;
+  }
+
+  function rowEl(it) {
+    var row = document.createElement('div');
+    row.className = 'item';
+
+    var cover = (it.cover || (it.images && it.images[0]) || '');
+    if (cover) {
+      var img = document.createElement('img');
+      img.src = '../' + cover; img.alt = '';
+      row.appendChild(img);
+    }
+
+    var b = document.createElement('div');
+    b.className = 'item__b';
+    var t = document.createElement('div');
+    t.className = 'item__t';
+    t.appendChild(tagFor(it));
+    t.appendChild(document.createTextNode((it.month || '') + ' · ' + (it.title_ko || it.title_en || '')));
+    var d = document.createElement('div');
+    d.className = 'item__d';
+    var dt = publishOf(it);
+    var n = (it.blocks ? it.blocks.filter(function (x) { return x.type === 'image'; }).length : (it.images || []).length);
+    d.textContent = (dt ? koDate(dt) + ' 발송' : '발송일 없음') + ' · 사진 ' + n + '장 · ' + (it.id || '');
+    b.appendChild(t); b.appendChild(d);
+    row.appendChild(b);
+
+    var acts = document.createElement('div');
+    acts.className = 'item__acts';
+
+    var prev = document.createElement('a');
+    prev.className = 'btn btn--ghost btn--sm';
+    prev.textContent = '보기';
+    prev.href = '../issue.html?id=' + encodeURIComponent(it.id || '');
+    prev.target = '_blank'; prev.rel = 'noopener';
+    acts.appendChild(prev);
+
+    var ed = document.createElement('button');
+    ed.className = 'btn btn--ghost btn--sm';
+    ed.type = 'button';
+    ed.textContent = '편집';
+    ed.addEventListener('click', function () { editIssue(it.id); });
+    acts.appendChild(ed);
+
+    var del = document.createElement('button');
+    del.className = 'btn btn--del btn--sm';
+    del.type = 'button';
+    del.textContent = '삭제';
+    del.addEventListener('click', function () {
+      if (!window.confirm((it.month || '') + ' ' + (it.title_ko || it.title_en || '') +
+        ' 를 지울까요? (사진 파일은 남습니다)')) { return; }
+      del.disabled = true;
+      del.textContent = '지우는 중…';
+      getJson(ARCHIVE, []).then(function (c2) {
+        var list = c2.list.filter(function (x) { return x && x.id !== it.id; });
+        return saveJson(ARCHIVE, list, 'archive: remove ' + (it.month || it.id));
+      }).then(function () {
+        if (editingId === it.id) { resetEditor(); }
+        loadArchive();
+        msg($('aMsg'), 'ok', (it.month || '') + ' 를 지웠습니다.');
+      }).catch(function (e) {
+        del.disabled = false; del.textContent = '삭제';
+        msg($('aMsg'), 'err', '지우지 못했습니다: ' + e.message);
       });
     });
+    acts.appendChild(del);
 
-    chain.then(function () {
-      logLine(logEl, '지난 호 목록에 추가하는 중…');
-      return getJson(BASE + '/data/archive.json', []).then(function (cur) {
-        var list = cur.list.filter(function (it) { return it && it.month !== month; });
-        list.unshift(entry);
-        return saveJson(BASE + '/data/archive.json', list, 'archive: add ' + month);
-      });
-    }).then(function () {
-      logLine(logEl, '끝났습니다.');
-      msg(msgEl, 'ok', '올렸습니다! 1분 안에 지난 호 페이지에 보입니다. → https://soreng2.github.io/test/mail-club/archive.html');
-      ['aMonth', 'aDate', 'aTitleEn', 'aTitleKo', 'aItemsEn', 'aItemsKo', 'aNoteEn', 'aNoteKo'].forEach(function (id) { $(id).value = ''; });
-      $('aFiles').value = '';
-      $('aThumbs').innerHTML = '';
-      aImages = [];
-      loadArchive();
-    }).catch(function (e) {
-      logLine(logEl, '오류: ' + e.message);
-      msg(msgEl, 'err', '실패했습니다: ' + e.message + (e.status === 401 || e.status === 403 ? ' — 토큰 권한(Contents: Read and write)을 확인해 주세요.' : ''));
-    }).then(function () { btn.disabled = false; });
-  });
+    row.appendChild(acts);
+    return row;
+  }
 
-  $('aClear').addEventListener('click', function () {
-    ['aMonth', 'aDate', 'aTitleEn', 'aTitleKo', 'aItemsEn', 'aItemsKo', 'aNoteEn', 'aNoteKo'].forEach(function (id) { $(id).value = ''; });
-    $('aFiles').value = '';
-    $('aThumbs').innerHTML = '';
-    aImages = [];
-    clearLog($('aLog')); msg($('aMsg'), '', '');
-  });
-
-  function loadArchive() {
+  async function loadArchive() {
     var box = $('aList');
     if (!token) { box.innerHTML = '<p class="hint">토큰을 연결하면 목록이 보입니다.</p>'; return; }
     box.innerHTML = '<p class="hint">불러오는 중…</p>';
-    getJson(BASE + '/data/archive.json', []).then(function (cur) {
-      if (!cur.list.length) { box.innerHTML = '<p class="hint">아직 올린 호가 없습니다.</p>'; return; }
-      box.innerHTML = '';
-      cur.list.forEach(function (it) {
-        var row = document.createElement('div');
-        row.className = 'item';
-        if (it.cover) {
-          var img = document.createElement('img');
-          img.src = '../' + it.cover; img.alt = '';
-          row.appendChild(img);
-        }
-        var b = document.createElement('div');
-        b.className = 'item__b';
-        var t = document.createElement('div');
-        t.className = 'item__t';
-        t.textContent = (it.month || '') + ' · ' + (it.title_ko || it.title_en || '');
-        var d = document.createElement('div');
-        d.className = 'item__d';
-        d.textContent = (it.images ? it.images.length : 0) + '장 · ' + (it.id || '');
-        b.appendChild(t); b.appendChild(d);
-        row.appendChild(b);
-
-        var del = document.createElement('button');
-        del.className = 'btn btn--del btn--sm';
-        del.type = 'button';
-        del.textContent = '삭제';
-        del.addEventListener('click', function () {
-          if (!window.confirm((it.month || '') + ' ' + (it.title_ko || '') + ' 를 지난 호에서 지울까요? (사진 파일은 남습니다)')) { return; }
-          del.disabled = true;
-          del.textContent = '지우는 중…';
-          getJson(BASE + '/data/archive.json', []).then(function (c2) {
-            var list = c2.list.filter(function (x) { return x && x.id !== it.id; });
-            return saveJson(BASE + '/data/archive.json', list, 'archive: remove ' + (it.month || it.id));
-          }).then(function () {
-            loadArchive();
-            msg($('aMsg'), 'ok', (it.month || '') + ' 를 지웠습니다.');
-          }).catch(function (e) {
-            del.disabled = false; del.textContent = '삭제';
-            msg($('aMsg'), 'err', '지우지 못했습니다: ' + e.message);
-          });
-        });
-        row.appendChild(del);
-        box.appendChild(row);
+    try {
+      var cur = await getJson(ARCHIVE, []);
+      issuesCache = (cur.list || []).slice();
+      issuesCache.sort(function (a, c) {
+        var da = publishOf(a), dc = publishOf(c);
+        if (da !== dc) { return da < dc ? 1 : -1; }
+        return String(c.month || '').localeCompare(String(a.month || ''));
       });
-    }).catch(function (e) {
+      if (!issuesCache.length) {
+        box.innerHTML = '<p class="hint">아직 올린 호가 없습니다. 위에서 첫 호를 써 보세요.</p>';
+        setBar();
+        return;
+      }
+      box.innerHTML = '';
+      issuesCache.forEach(function (it) { box.appendChild(rowEl(it)); });
+      setBar();
+    } catch (e) {
       box.innerHTML = '';
       var p = document.createElement('p');
       p.className = 'hint';
       p.textContent = '목록을 불러오지 못했습니다: ' + e.message;
       box.appendChild(p);
-    });
+    }
   }
   $('aReload').addEventListener('click', loadArchive);
 
@@ -928,7 +1363,9 @@ ol.guide code{font-family:var(--mono);font-size:11.5px;background:var(--fill);pa
     showApp(false);
   });
 
-  /* first paint — open straight away only if this browser was unlocked before */
+  /* first paint */
+  $('todayLine').textContent = koDate(todayStr());
+  resetEditor();
   showApp(isUnlocked());
 })();
 </script>
