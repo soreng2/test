@@ -220,10 +220,36 @@
     } catch (e) { /* no fetch — the link simply stays as written */ }
   }
 
+  /* 결제 링크가 아직 비어 있으면(data/config.json 의 paypal_url·payhip_url 이
+     둘 다 없음) 상단·히어로의 'Subscribe' 버튼이 오픈 알림(waitlist) 문구로
+     바뀐다. 페이지에 적힌 기본 문구는 'Subscribe' 그대로이고, 결제 링크가
+     채워지면 스크립트가 아무것도 하지 않으므로 그대로 돌아온다. */
+  function applyWaitlistCta() {
+    var nodes = document.querySelectorAll('[data-waitlist-cta]');
+    if (!nodes.length) { return; }
+    try {
+      fetch('data/config.json', { cache: 'no-store' }).then(function (r) {
+        return r.ok ? r.json() : {};
+      }).then(function (cfg) {
+        cfg = cfg || {};
+        if (cfg.paypal_url || cfg.payhip_url) { return; }
+        for (var i = 0; i < nodes.length; i++) {
+          var n = nodes[i];
+          var en = n.querySelector('.t-en'), ko = n.querySelector('.t-ko');
+          if (en) { en.textContent = n.getAttribute('data-waitlist-en') || 'Join waitlist'; }
+          if (ko) { ko.textContent = n.getAttribute('data-waitlist-ko') || '오픈 알림 받기'; }
+          var h = n.getAttribute('href') || '';
+          if (h.charAt(0) !== '#') { n.setAttribute('href', 'subscribe.html#join'); }
+        }
+      }).catch(function () {});
+    } catch (e) { /* no fetch — the button keeps the wording in the page */ }
+  }
+
   if (document.readyState === 'loading') {
-    document.addEventListener('DOMContentLoaded', revealReviews);
+    document.addEventListener('DOMContentLoaded', function () { revealReviews(); applyWaitlistCta(); });
   } else {
     revealReviews();
+    applyWaitlistCta();
   }
 
   w.OTWMC = {

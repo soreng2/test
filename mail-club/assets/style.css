@@ -775,6 +775,8 @@ details p{padding:0 24px 20px 0;font-size:13.5px;line-height:1.7;color:var(--ink
 .buy__founding strong{color:var(--ink-2);font-weight:500}
 .buy__founding .link-u{color:var(--ink-2)}
 #lang-ko:checked~.page .buy__founding{font-size:12.4px;line-height:1.85;letter-spacing:-.01em}
+/* 문장 한 줄을 모노 라벨이 아니라 읽히는 문장으로 — 대기 명단 안내 */
+.micro--sentence{text-transform:none;letter-spacing:.01em;font-size:11px;line-height:1.75}
 .notice--soft{background:#fff}
 
 /* ---------- responsive (v7) ---------- */
