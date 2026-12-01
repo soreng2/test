@@ -203,6 +203,29 @@
     return 'issue.html?id=' + encodeURIComponent((it && it.id) || '');
   }
 
+  /* 후기 메뉴 — reviews.json 에 후기가 하나라도 있으면 상단 메뉴의
+     '후기' 링크를 보여 주고, 비어 있으면 감춘 채로 둔다. 링크는 페이지에
+     hidden 으로 적혀 있고(스크립트가 없어도 빈 후기 화면을 권하지 않음),
+     푸터 링크와 주소는 그대로 남겨 두어 reviews.html 로는 언제든 갈 수 있다. */
+  function revealReviews() {
+    var nodes = document.querySelectorAll('[data-nav="reviews"]');
+    if (!nodes.length) { return; }
+    try {
+      fetch('data/reviews.json', { cache: 'no-store' }).then(function (r) {
+        return r.ok ? r.json() : null;
+      }).then(function (list) {
+        if (Object.prototype.toString.call(list) !== '[object Array]' || !list.length) { return; }
+        for (var i = 0; i < nodes.length; i++) { nodes[i].removeAttribute('hidden'); }
+      }).catch(function () {});
+    } catch (e) { /* no fetch — the link simply stays as written */ }
+  }
+
+  if (document.readyState === 'loading') {
+    document.addEventListener('DOMContentLoaded', revealReviews);
+  } else {
+    revealReviews();
+  }
+
   w.OTWMC = {
     todaySeoul: todaySeoul,
     isoDay: isoDay,
@@ -219,6 +242,7 @@
     title: title,
     itemsPaired: itemsPaired,
     find: find,
-    issueHref: issueHref
+    issueHref: issueHref,
+    revealReviews: revealReviews
   };
 })(window);

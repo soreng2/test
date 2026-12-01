@@ -94,25 +94,25 @@ button{font:inherit;color:inherit;background:none;border:0;padding:0;cursor:poin
   letter-spacing:-.005em;
 }
 #lang-ko:checked~.page .h1{
-  font-family:var(--kr-display);font-weight:700;
-  font-size:clamp(31px,4.2vw,54px);line-height:1.26;letter-spacing:-.035em;
+  font-family:var(--kr-display);font-weight:400;
+  font-size:clamp(31px,4.1vw,53px);line-height:1.32;letter-spacing:-.035em;
 }
 #lang-ko:checked~.page .h2{
-  font-family:var(--kr-display);font-weight:700;
-  font-size:clamp(23px,2.7vw,33px);line-height:1.34;letter-spacing:-.03em;
+  font-family:var(--kr-display);font-weight:400;
+  font-size:clamp(23px,2.7vw,33px);line-height:1.42;letter-spacing:-.035em;
 }
 #lang-ko:checked~.page .h3{
-  font-family:var(--kr-display);font-weight:700;
-  font-size:17.5px;line-height:1.45;letter-spacing:-.025em;
+  font-family:var(--kr-display);font-weight:400;
+  font-size:17.5px;line-height:1.5;letter-spacing:-.03em;
 }
 #lang-ko:checked~.page .lead{font-size:clamp(15px,1.3vw,17.5px);line-height:1.85;letter-spacing:-.02em}
 #lang-ko:checked~.page .letter p{font-size:15px;line-height:2.02;letter-spacing:-.015em;color:#2A2A2A}
 #lang-ko:checked~.page .card__d{font-size:12.8px;line-height:1.78;letter-spacing:-.01em}
-#lang-ko:checked~.page .step__t{font-family:var(--kr-display);font-weight:700;font-size:13.5px;letter-spacing:-.02em}
+#lang-ko:checked~.page .step__t{font-family:var(--kr-display);font-weight:400;font-size:13.5px;letter-spacing:-.03em}
 #lang-ko:checked~.page .step__d{font-size:12.8px;line-height:1.8}
-#lang-ko:checked~.page .step__n{font-family:var(--kr-display);font-weight:700}
+#lang-ko:checked~.page .step__n{font-family:var(--kr-display);font-weight:400}
 #lang-ko:checked~.page .step__n em{font-family:var(--kr-text);font-weight:400;letter-spacing:0;margin-left:1px}
-#lang-ko:checked~.page summary{font-family:var(--kr-display);font-weight:700;font-size:14.5px;letter-spacing:-.025em;line-height:1.55}
+#lang-ko:checked~.page summary{font-family:var(--kr-display);font-weight:400;font-size:14.5px;letter-spacing:-.035em;line-height:1.6}
 #lang-ko:checked~.page details p{font-size:13.2px;line-height:1.85;letter-spacing:-.01em}
 #lang-ko:checked~.page .sign{font-family:var(--kr-text);font-style:normal;font-size:15px;font-weight:400;letter-spacing:-.02em}
 #lang-ko:checked~.page .modal__box .h2{line-height:1.4}
@@ -193,7 +193,7 @@ button{font:inherit;color:inherit;background:none;border:0;padding:0;cursor:poin
 .hero-card__k{font-family:var(--mono);font-size:9.5px;letter-spacing:.2em;text-transform:uppercase;color:var(--ink-3)}
 .hero-card__t{font-family:var(--serif);font-size:clamp(21px,2.05vw,30px);line-height:1.26;letter-spacing:-.012em;color:var(--ink)}
 .hero-card__d{font-family:var(--mono);font-size:9px;letter-spacing:.1em;text-transform:uppercase;color:var(--ink-3);line-height:1.8;max-width:30ch}
-#lang-ko:checked~.page .hero-card__t{font-family:var(--kr-display);font-weight:700;font-size:clamp(19px,1.9vw,26px);line-height:1.5;letter-spacing:-.03em}
+#lang-ko:checked~.page .hero-card__t{font-family:var(--kr-display);font-weight:400;font-size:clamp(19px,1.9vw,26px);line-height:1.55;letter-spacing:-.035em}
 #lang-ko:checked~.page .hero-card__d{font-family:var(--kr-text);text-transform:none;letter-spacing:0;font-size:11.5px}
 .slot--card::before{padding-top:125%}
 .slot--arc::before{padding-top:66.6%}
@@ -369,7 +369,7 @@ details p{padding:0 24px 20px 0;font-size:13.5px;line-height:1.7;color:var(--ink
 .arc-cell__body{padding:15px 17px 18px;display:flex;flex-direction:column;gap:7px;flex:1 1 auto}
 .arc-cell__m{font-family:var(--mono);font-size:10px;letter-spacing:.16em;color:var(--accent)}
 .arc-cell__t{font-family:var(--serif);font-size:19px;line-height:1.25;letter-spacing:-.01em}
-#lang-ko:checked~.page .arc-cell__t{font-family:var(--kr-display);font-weight:700;font-size:16.5px;line-height:1.4;letter-spacing:-.025em}
+#lang-ko:checked~.page .arc-cell__t{font-family:var(--kr-display);font-weight:400;font-size:16.5px;line-height:1.45;letter-spacing:-.035em}
 .arc-cell__d{font-size:12.5px;line-height:1.6;color:var(--ink-2);display:-webkit-box;-webkit-line-clamp:3;-webkit-box-orient:vertical;overflow:hidden}
 .arc-cell__n{
   margin-top:auto;padding-top:10px;font-family:var(--mono);font-size:9.5px;letter-spacing:.12em;
@@ -416,7 +416,7 @@ details p{padding:0 24px 20px 0;font-size:13.5px;line-height:1.7;color:var(--ink
 .plan__li{display:flex;gap:11px;font-size:13.5px;line-height:1.55;color:var(--ink-2)}
 .plan__li::before{content:"—";color:var(--ink-3);flex:0 0 auto}
 
-.perks{display:grid;grid-template-columns:1fr 1fr;border-top:1px solid var(--line);border-bottom:1px solid var(--line)}
+.perks{display:grid;grid-template-columns:repeat(3,1fr);border-top:1px solid var(--line);border-bottom:1px solid var(--line)}
 .perk{padding:clamp(20px,2.8vw,32px);border-left:1px solid var(--line)}
 .perk:first-child{border-left:0}
 .perk__no{font-family:var(--mono);font-size:10.5px;letter-spacing:.14em;color:var(--accent);margin-bottom:10px}
@@ -570,8 +570,8 @@ details p{padding:0 24px 20px 0;font-size:13.5px;line-height:1.7;color:var(--ink
   line-height:1.14;letter-spacing:-.015em;
 }
 #lang-ko:checked~.page .feat__t{
-  font-family:var(--kr-display);font-weight:700;font-size:clamp(19px,2.4vw,25px);
-  line-height:1.42;letter-spacing:-.03em;
+  font-family:var(--kr-display);font-weight:400;font-size:clamp(19px,2.4vw,25px);
+  line-height:1.48;letter-spacing:-.035em;
 }
 .feat__t a:hover{border-bottom:1px solid var(--ink)}
 .feat__d{font-size:13.5px;line-height:1.7;color:var(--ink-2);max-width:44ch}
@@ -638,8 +638,8 @@ details p{padding:0 24px 20px 0;font-size:13.5px;line-height:1.7;color:var(--ink
 }
 .blks>.blk--h:first-child{margin-top:0;padding-top:0;border-top:0}
 #lang-ko:checked~.page .blk--h{
-  font-family:var(--kr-display);font-weight:700;font-size:clamp(17.5px,2vw,21px);
-  line-height:1.5;letter-spacing:-.03em;
+  font-family:var(--kr-display);font-weight:400;font-size:clamp(17.5px,2vw,21px);
+  line-height:1.55;letter-spacing:-.035em;
 }
 .blk--p{
   font-size:16px;line-height:1.82;color:#2A2A2A;max-width:62ch;white-space:pre-wrap;
@@ -685,3 +685,127 @@ details p{padding:0 24px 20px 0;font-size:13.5px;line-height:1.7;color:var(--ink
 }
 
 .feat-stack{display:flex;flex-direction:column;gap:16px}
+
+/* ==================================================================
+   v7 — 크로스체크(ChatGPT + Claude) 반영
+   · .hero__note  히어로 한 줄 카피 (Instrument Serif 이탤릭)
+   · .inside      고정 다섯 칸 대신 '매달 기본 / 달마다 달라지는 구성' 두 칸
+   · .buy         가입 페이지 첫 화면 — 이번 호 + 값 + 버튼
+   · 작은 화면에서 히어로는 그림이 먼저, 글이 뒤
+   ================================================================== */
+
+/* ---------- hero one-liner ---------- */
+.hero__note{
+  font-family:var(--serif);font-style:italic;
+  font-size:clamp(18px,1.95vw,25px);line-height:1.32;letter-spacing:-.012em;
+  color:var(--ink);margin:0 0 clamp(14px,1.8vw,20px);max-width:38ch;
+}
+#lang-ko:checked~.page .hero__note{
+  font-family:var(--kr-display);font-style:normal;font-weight:400;
+  font-size:clamp(16px,1.7vw,21px);line-height:1.62;letter-spacing:-.035em;max-width:40ch;
+}
+
+/* ---------- what's inside (flexible) ---------- */
+.inside{
+  display:grid;grid-template-columns:1.08fr .92fr;
+  border-top:1px solid var(--line);border-bottom:1px solid var(--line);
+}
+.inside__col{padding:clamp(20px,2.8vw,34px);border-left:1px solid var(--line);min-width:0}
+.inside__col:first-child{border-left:0}
+.inside__k{
+  font-family:var(--mono);font-size:10px;letter-spacing:.16em;text-transform:uppercase;
+  color:var(--accent);margin-bottom:clamp(16px,2vw,22px);line-height:1.5;
+}
+#lang-ko:checked~.page .inside__k{
+  font-family:var(--kr-sans);text-transform:none;letter-spacing:.02em;
+  font-size:11.5px;font-weight:500;
+}
+.inside__list{list-style:none;margin:0;padding:0;display:flex;flex-direction:column;gap:clamp(16px,2vw,22px)}
+.inside__list li{padding-top:clamp(14px,1.8vw,18px);border-top:1px solid var(--line-soft)}
+.inside__list li:first-child{padding-top:0;border-top:0}
+.inside__t{font-family:var(--serif);font-size:19px;line-height:1.3;letter-spacing:-.01em;margin-bottom:6px}
+#lang-ko:checked~.page .inside__t{
+  font-family:var(--kr-display);font-weight:400;font-size:16px;
+  line-height:1.5;letter-spacing:-.035em;
+}
+.inside__d{font-size:13px;line-height:1.7;color:var(--ink-2);max-width:46ch}
+#lang-ko:checked~.page .inside__d{font-size:12.8px;line-height:1.85;letter-spacing:-.01em}
+.inside__now{margin-top:clamp(18px,2.2vw,24px);padding-top:clamp(14px,1.8vw,18px);border-top:1px solid var(--line-soft)}
+.inside__now .micro{display:block;margin-bottom:10px;color:var(--accent)}
+.inside__chips{list-style:none;margin:0;padding:0;display:flex;flex-wrap:wrap;gap:7px}
+.inside__chips li{
+  display:inline-flex;border:1px solid var(--line);padding:6px 10px;
+  font-size:12px;line-height:1.4;color:var(--ink-2);background:#fff;
+}
+#lang-ko:checked~.page .inside__chips li{font-family:var(--kr-text);font-size:12.2px;letter-spacing:-.01em}
+.inside__more{margin-top:clamp(18px,2.2vw,24px)}
+
+/* ---------- subscribe: first screen ---------- */
+.buy{display:grid;grid-template-columns:1.06fr .94fr;gap:clamp(20px,3.2vw,46px);align-items:start}
+.buy__issue{min-width:0}
+.buy__issue .label{margin-bottom:12px}
+.buy__issue .feat-wrap{margin-bottom:0}
+.buy__ph{border:1px solid var(--line);padding:clamp(20px,3vw,30px);background:var(--fill)}
+.buy__ph-t{
+  font-family:var(--serif);font-size:clamp(20px,2.3vw,27px);line-height:1.22;
+  letter-spacing:-.012em;margin-bottom:8px;
+}
+#lang-ko:checked~.page .buy__ph-t{
+  font-family:var(--kr-display);font-weight:400;font-size:clamp(18px,2vw,23px);
+  line-height:1.5;letter-spacing:-.035em;
+}
+.buy__pay{
+  border-top:1px solid var(--line);padding-top:clamp(18px,2.4vw,26px);
+  display:flex;flex-direction:column;gap:clamp(12px,1.6vw,16px);
+}
+.buy__pay .plan__num{font-size:clamp(46px,5.4vw,66px)}
+.buy__postage{
+  font-family:var(--mono);font-size:11px;letter-spacing:.1em;text-transform:uppercase;
+  color:var(--ink-2);line-height:1.6;
+}
+#lang-ko:checked~.page .buy__postage{
+  font-family:var(--kr-sans);text-transform:none;letter-spacing:.02em;font-size:12px;
+}
+.buy__pay .cta-row{margin-top:0}
+.buy__pay .join-first{margin:0}
+.buy__founding{
+  font-size:12.5px;line-height:1.72;color:var(--ink-3);
+  border-top:1px solid var(--line-soft);padding-top:14px;
+}
+.buy__founding strong{color:var(--ink-2);font-weight:500}
+.buy__founding .link-u{color:var(--ink-2)}
+#lang-ko:checked~.page .buy__founding{font-size:12.4px;line-height:1.85;letter-spacing:-.01em}
+.notice--soft{background:#fff}
+
+/* ---------- responsive (v7) ---------- */
+@media (max-width:900px){
+  .buy{grid-template-columns:1fr;gap:clamp(16px,3vw,24px)}
+  .buy__pay{padding-top:16px}
+}
+@media (max-width:860px){
+  .inside{grid-template-columns:1fr}
+  .inside__col{border-left:0;padding-left:0;padding-right:0}
+  .inside__col+.inside__col{border-top:1px solid var(--line)}
+  .inside__d{max-width:60ch}
+}
+/* 작은 화면 — 그림이 먼저 보이고, 편지 글은 그 아래로 */
+@media (max-width:760px){
+  .hero{padding-top:clamp(16px,4vw,28px)}
+  .hero__grid{grid-template-columns:1fr;gap:clamp(20px,4vw,28px)}
+  .slot--hero{order:1;max-width:100%;width:100%}
+  .slot--hero::before{padding-top:72%}
+  .hero__copy{order:2}
+  .hero__copy .label{margin-bottom:clamp(10px,2vw,14px)}
+  .hero__copy .h1,.hero__note,.hero__copy .lead{margin-bottom:clamp(12px,2.4vw,16px)}
+  .hero-card{gap:10px;padding:20px}
+  .buy__pay .plan__num{font-size:clamp(42px,12vw,56px)}
+}
+
+/* ---------- footer credit — always the English line, in either language ---------- */
+.ftr__credit{
+  font-family:var(--mono);font-size:10.5px;letter-spacing:.1em;
+  text-transform:uppercase;color:var(--ink-3);line-height:1.6;
+}
+#lang-ko:checked~.page .ftr__credit{
+  font-family:var(--mono);text-transform:uppercase;letter-spacing:.1em;font-size:10.5px;
+}
