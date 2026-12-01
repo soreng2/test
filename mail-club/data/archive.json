@@ -1,1 +1,28 @@
-[]
+[
+  {
+    "id": "2026-12-mx4nsdv3",
+    "month": "2026-12",
+    "dispatch": "2026-12-26",
+    "title_en": "겨울 크리스마스",
+    "title_ko": "A warm winter in December.",
+    "items_en": [
+      "ArArt Printa 5",
+      "NumberArt print A5",
+      "1 sheet of stickers",
+      "Folded mini jeans",
+      "Letter",
+      "Tom's Sticker",
+      "Card",
+      "봉투"
+    ],
+    "items_ko": [],
+    "note_en": "I painted a pretty and warm winter image",
+    "note_ko": "이쁜 겨울그리",
+    "cover": "assets/archive/2026-12-01.jpg",
+    "images": [
+      "assets/archive/2026-12-01.jpg",
+      "assets/archive/2026-12-02.jpg"
+    ],
+    "created_at": "2026-12-01T12:14:07.407Z"
+  }
+]
