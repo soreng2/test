@@ -63,6 +63,7 @@
     <nav class="nav" aria-label="Pages / 페이지">
       <a class="nav__a" href="index.html"><span class="t-en">About</span><span class="t-ko">소개</span></a>
       <a class="nav__a" href="archive.html"><span class="t-en">Archive</span><span class="t-ko">지난 호</span></a>
+      <a class="nav__a" href="studio.html"><span class="t-en">Studio</span><span class="t-ko">작업실</span></a>
       <a class="nav__a" href="subscribe.html" aria-current="page"><span class="t-en">Subscribe</span><span class="t-ko">가입</span></a>
       <a class="nav__a" href="reviews.html" data-nav="reviews" hidden><span class="t-en">Reviews</span><span class="t-ko">후기</span></a>
     </nav>
@@ -106,8 +107,8 @@
           </figure>
           <div class="feat-wrap" id="joinFeat" hidden><div class="feat-stack" id="joinFeatCards"></div></div>
           <div class="buy__ph" id="joinFeatEmpty">
-            <p class="buy__ph-t"><span class="t-en">A warm winter, in December.</span><span class="t-ko">12월, 포근한 겨울.</span></p>
-            <p class="card__d"><span class="t-en">Posted on the 26th. Photographs and the exact contents go up here a few days before the envelope leaves the studio.</span><span class="t-ko">26일에 보내요. 사진과 정확한 구성은 봉투가 작업실을 떠나기 며칠 전에 이 자리에 올라와요.</span></p>
+            <p class="buy__ph-t" id="nextUpTitle"><span class="t-en">The next letter.</span><span class="t-ko">다음에 오는 편지.</span></p>
+            <p class="card__d" id="nextUpDate"><span class="t-en">Posted on the 26th. Order by the 25th — photographs and the exact contents go up here a few days before the envelope leaves the studio.</span><span class="t-ko">26일에 보내요. 25일까지 신청하시면 돼요. 사진과 정확한 구성은 봉투가 작업실을 떠나기 며칠 전에 이 자리에 올라와요.</span></p>
           </div>
         </div>
 
@@ -118,11 +119,29 @@
           <div class="cta-row" id="payRow" hidden></div>
 
           <div id="payFallback">
-            <a class="btn btn--block" href="mailto:mon.mut.friends@gmail.com?subject=Other%20than%20Works%20Mail%20Club%20%E2%80%94%20notify%20me%20when%20subscriptions%20open&amp;body=Hello%20%E2%80%94%20please%20tell%20me%20when%20the%20Mail%20Club%20opens.%0A">
-              <span class="t-en">Notify me when subscriptions open</span><span class="t-ko">오픈 알림 받기</span>
-            </a>
-            <p class="notice notice--soft">
-              <span class="t-en">Subscriptions open shortly. The button opens a short email — sending it is the whole sign-up for now, and your address comes with it. No home address or birthday is needed until subscriptions are live.</span><span class="t-ko">곧 구독을 열어요. 버튼을 누르면 짧은 메일이 열리는데, 보내 주시면 그 주소로 오픈 소식을 먼저 알려드려요. 집 주소나 생일은 구독이 열린 뒤에 여쭤볼게요.</span>
+            <!-- 오픈 알림 — 한 줄 이메일 + 버튼. Google 설문지(Other than Works Mail Club — Waitlist)로
+                 바로 전송되고, 화면을 떠나지 않고 감사 문구로 바뀌어요. JavaScript 가 없으면
+                 같은 폼이 설문지 응답 페이지로 그대로 넘어갑니다(그래도 명단에는 들어가요). -->
+            <form class="wl" id="wlForm" method="post" target="_blank"
+                  action="https://docs.google.com/forms/d/e/1FAIpQLSf0TLhsPQaejjRJpANw-qyjJeDBWy1jYuim9KaY2h8n26FAXg/formResponse">
+              <label class="wl__l" for="wlEmail"><span class="t-en">Email address</span><span class="t-ko">이메일 주소</span></label>
+              <div class="wl__row">
+                <input class="wl__i" id="wlEmail" name="entry.673760116" type="email" required
+                       inputmode="email" autocomplete="email" spellcheck="false"
+                       placeholder="you@example.com" aria-describedby="wlNote">
+                <button class="btn wl__b" type="submit" id="wlBtn">
+                  <span class="t-en">Notify me</span><span class="t-ko">오픈 알림 받기</span>
+                </button>
+              </div>
+              <p class="wl__err" id="wlErr" hidden>
+                <span class="t-en">Please check your email address — it looks incomplete.</span><span class="t-ko">이메일 주소를 다시 확인해 주세요.</span>
+              </p>
+              <p class="notice notice--soft" id="wlNote">
+                <span class="t-en">Subscriptions open shortly. Leave your email and you will hear first — nothing else is needed until subscriptions are live.</span><span class="t-ko">곧 구독을 열어요. 이메일을 남겨 주시면 오픈 소식을 가장 먼저 알려드려요. 구독이 열리기 전에는 다른 건 여쭤보지 않아요.</span>
+              </p>
+            </form>
+            <p class="wl__ok" id="wlOk" role="status" aria-live="polite" tabindex="-1" hidden>
+              <span class="t-en">Thank you — you're on the list! We'll email you first when Founding Member spots (No. 001–050) open.</span><span class="t-ko">오픈 알림이 등록됐어요! 창립 멤버(No. 001–050) 오픈 소식을 가장 먼저 보내드릴게요.</span>
             </p>
             <p class="micro micro--sentence">
               <span class="t-en">Waitlist subscribers get early notice when Founding Member spots (No. 001–050) open.</span><span class="t-ko">오픈 알림을 신청하시면 창립 멤버(No. 001–050) 소식을 가장 먼저 보내드려요.</span>
@@ -155,7 +174,7 @@
           <p class="row__v"><span class="t-en">One letter a month: an illustrated A5 art print, the month's drawing prompt on a folded note, a blank A5 sheet of drawing paper and a custom paper envelope — plus one or two paper things that change with the month.</span><span class="t-ko">한 달에 한 통 — 일러스트 아트 프린트 A5, 접힌 노트에 적은 드로잉 제안, 빈 드로잉 종이 A5 한 장, 전용 봉투. 여기에 스티커·작은 진·엽서처럼 달마다 달라지는 걸 한두 가지 더 넣어요.</span></p>
         </div>
         <div class="row">
-          <p class="row__k"><span class="t-en">First card</span><span class="t-ko">첫 결제</span></p>
+          <p class="row__k"><span class="t-en">First card</span><span class="t-ko">첫 봉투에 함께</span></p>
           <p class="row__v"><span class="t-en">Your first envelope includes the membership ID card. The letter you receive depends on the day you join — join after the 25th and the next month's letter is your first.</span><span class="t-ko">첫 봉투에는 멤버십 ID 카드가 함께 가요. 가입한 날짜에 따라 첫 편지가 달라지고, 25일이 지나 가입하면 다음 달 편지가 첫 번째가 돼요.</span></p>
         </div>
         <div class="row">
@@ -298,6 +317,7 @@
       <div class="ftr__links">
         <a href="index.html"><span class="t-en">About</span><span class="t-ko">소개</span></a>
         <a href="archive.html"><span class="t-en">Archive</span><span class="t-ko">지난 호</span></a>
+        <a href="studio.html"><span class="t-en">Studio</span><span class="t-ko">작업실</span></a>
         <a href="subscribe.html"><span class="t-en">Subscribe</span><span class="t-ko">가입</span></a>
         <a href="reviews.html" data-nav="reviews" hidden><span class="t-en">Reviews</span><span class="t-ko">후기</span></a>
         <a href="mailto:mon.mut.friends@gmail.com">mon.mut.friends@gmail.com</a>
@@ -384,6 +404,24 @@ function langMeta(lang) {
       iso: y + '-' + (mo < 10 ? '0' : '') + mo + '-26'
     };
   }
+  /* 이번 호 미리보기(사진이 아직 없을 때 보이는 자리)도 같은 25일 기준을 씁니다 —
+     서울 날짜로 25일 전이면 이번 달 26일 발송분, 지나면 다음 달 26일 발송분이 첫 편지예요. */
+  function fillTopPreview(nx) {
+    var H = window.OTWMC;
+    if (!nx || !H) { return; }
+    var t = document.getElementById('nextUpTitle'), d = document.getElementById('nextUpDate');
+    var dEn = H.dateShort(nx.iso, 'en'), dKo = H.dateShort(nx.iso, 'ko');
+    if (t) {
+      var te = t.querySelector('.t-en'), tk = t.querySelector('.t-ko');
+      if (te) { te.textContent = 'The ' + ENM[nx.mo - 1] + ' letter.'; }
+      if (tk) { tk.textContent = nx.mo + '월 편지.'; }
+    }
+    if (d) {
+      var de = d.querySelector('.t-en'), dk = d.querySelector('.t-ko');
+      if (de) { de.textContent = 'Posted on ' + dEn + '. Order by the 25th — photographs and the exact contents go up here a few days before the envelope leaves the studio.'; }
+      if (dk) { dk.textContent = dKo + '에 보내요. 25일까지 신청하시면 돼요. 사진과 정확한 구성은 봉투가 작업실을 떠나기 며칠 전에 이 자리에 올라와요.'; }
+    }
+  }
   function fillFirstIssue(list) {
     var el = document.getElementById('firstIssue');
     var H = window.OTWMC;
@@ -417,6 +455,7 @@ function langMeta(lang) {
         return r.ok ? r.json() : null;
       }).then(function (list) {
         fillFirstIssue(Array.isArray(list) ? list : []);
+        fillTopPreview(nextDispatch());
         if (!Array.isArray(list) || !list.length) { return; }
         var H = window.OTWMC;
         var cur = H ? H.split(list, H.todaySeoul()).current : [];
@@ -465,6 +504,54 @@ function langMeta(lang) {
         var ph = document.getElementById('joinFeatEmpty');
         if (ph) { ph.hidden = true; }
       }).catch(function () {});
+    }
+  } catch (e) {}
+
+  /* 오픈 알림 — 이메일 한 줄을 Google 설문지 응답으로 바로 보냅니다.
+     주소 형식을 확인하고, 보내는 동안 화면을 떠나지 않고 감사 문구로 바꿔요.
+     (no-cors 라서 응답은 읽지 못합니다. 실패해도 명단 등록을 약속하지 않도록
+      감사 문구는 '신청을 받았다'는 뜻으로만 씁니다.) */
+  try {
+    var wl = document.getElementById('wlForm');
+    if (wl) {
+      wl.addEventListener('submit', function (ev) {
+        ev.preventDefault();
+        var inp = document.getElementById('wlEmail');
+        var err = document.getElementById('wlErr');
+        var ok = document.getElementById('wlOk');
+        var addr = inp ? String(inp.value || '').trim() : '';
+        var good = /^[^\s@]+@[^\s@]+\.[A-Za-z]{2,}$/.test(addr);
+        if (!good) {
+          if (err) { err.hidden = false; }
+          if (inp) {
+            inp.setAttribute('aria-invalid', 'true');
+            try { inp.focus(); } catch (e2) {}
+          }
+          return;
+        }
+        if (err) { err.hidden = true; }
+        if (inp) { inp.removeAttribute('aria-invalid'); }
+        try {
+          var body = new URLSearchParams();
+          body.append('entry.673760116', addr);
+          fetch(wl.getAttribute('action'), { method: 'POST', mode: 'no-cors', body: body });
+        } catch (e3) { /* 네트워크가 막혀도 화면은 그대로 안내를 마칩니다 */ }
+        wl.hidden = true;
+        var again = document.querySelector('#payFallback .micro--sentence');
+        if (again) { again.hidden = true; }
+        if (ok) {
+          ok.hidden = false;
+          try { ok.focus(); } catch (e4) {}
+        }
+      });
+      var wlIn = document.getElementById('wlEmail');
+      if (wlIn) {
+        wlIn.addEventListener('input', function () {
+          var err = document.getElementById('wlErr');
+          if (err && !err.hidden) { err.hidden = true; }
+          wlIn.removeAttribute('aria-invalid');
+        });
+      }
     }
   } catch (e) {}
 })();

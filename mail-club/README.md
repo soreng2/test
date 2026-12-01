@@ -1,11 +1,25 @@
-# Other than Works Mail Club — v9 (5 페이지 + `/admin`)
+# Other than Works Mail Club — v10 (6 페이지 + `/admin`)
 
-월 $15 글로벌 일러스트 우편 구독 사이트입니다. **소개 · 지난 호 · 가입 · 후기** 네 페이지, 호 하나를 보여 주는 **상세 페이지(`issue.html`)**, 그리고 소형 님이 직접 사진과 글을 올리는 **`/admin`** 으로 이루어져 있습니다.
+월 $15 글로벌 일러스트 우편 구독 사이트입니다. **소개 · 지난 호 · 작업실 · 가입 · 후기** 다섯 페이지, 호 하나를 보여 주는 **상세 페이지(`issue.html`)**, 그리고 소형 님이 직접 사진과 글을 올리는 **`/admin`** 으로 이루어져 있습니다.
 
 - **라이브**: https://soreng2.github.io/test/mail-club/
 - **관리자**: https://soreng2.github.io/test/mail-club/admin/
 - 원본(워크스페이스): `documents/vintage-mail-club/` → `soreng2/test` 레포의 `mail-club/` 로 올립니다.
 - 디자인: 흰 종이(#FFFFFF) · 검정 잉크(#111111) · 1px 헤어라인 · 포인트 컬러 1개(#E2542C) · Instrument Serif + Gowun Batang + Noto Serif KR + IBM Plex Mono.
+
+## v10에서 달라진 것 (2026-12-02)
+
+1. **작업실 탭을 따로 뺐습니다.** 소개 페이지에 있던 작업실·가게 사진 여덟 장을 걷어내고 `studio.html` 한 페이지로 옮겼습니다. 소개 페이지에는 한 줄 안내(`#studio-link`)와 링크만 남겼습니다.
+2. **작업실 페이지는 사진 한 장입니다.** 소형 님이 만든 플랫레이(`downloads/otw_studio_prints_flatlay.png` → `assets/studio-flatlay.jpg`, 최대 1400px · JPEG q88)를 1px 테두리로 넓게 걸었습니다. 사진마다 카드를 만들지 않아 페이지가 조용합니다.
+3. **상단 메뉴·푸터에 `Studio / 작업실`** 이 여섯 페이지 모두에 들어갔습니다(소개 · 지난 호 · 작업실 · 가입 · 후기 · 상세). 순서는 소개 → 지난 호 → 작업실 → 가입 → 후기.
+4. **오픈 알림이 진짜 명단이 됐습니다.** `subscribe.html` 의 `mailto:` 버튼을 **이메일 한 줄 + `Notify me / 오픈 알림 받기`** 로 바꿨습니다. 보내면 화면을 떠나지 않고 감사 문구로 바뀝니다. 주소는 **구글 설문지 `Other than Works Mail Club — Waitlist`**(mon.mut.friends@gmail.com 계정)로 바로 들어갑니다.
+   - 응답 보기(편집): https://docs.google.com/forms/d/1TLaC2zBR74IpQ5LKZQK-Q3a5elsRPI75lq4hzOZ64-Y/edit
+   - 손님용 주소: https://docs.google.com/forms/d/e/1FAIpQLSf0TLhsPQaejjRJpANw-qyjJeDBWy1jYuim9KaY2h8n26FAXg/viewform
+   - 문항은 `Email Address (이메일 주소)` 하나, 필수. 전송 주소는 `…/formResponse`, 칸 이름은 `entry.673760116`.
+   - JavaScript 가 없으면 같은 폼이 설문지 응답 페이지로 그대로 넘어갑니다(그래도 명단에 들어갑니다).
+5. **가입 페이지 첫 카드의 한국어를 `첫 결제` → `첫 봉투에 함께`** 로 고쳤습니다.
+6. **25일 기준을 한 곳에서.** 이번 호 미리보기(`#joinFeatEmpty`)와 첫 편지 안내(`#firstIssue`)가 같은 `nextDispatch()`(한국 시간 오늘 · 25일 마감 → 26일 발송)를 씁니다. 사진이 아직 없을 때 보이는 자리도 "12월 편지 · 12월 26일에 보내요"처럼 같은 기준으로 적힙니다.
+7. **검사 추가.** `tools/verify_local.py` 가 (a) 작업실 페이지 사진이 **한 장뿐**이고 실제로 불러와지는지, (b) 오픈 알림 입력·버튼이 화면 안에 있고(JS OFF 포함) 잘못된 주소는 막고 맞는 주소는 감사 문구로 바뀌는지, (c) 모든 페이지의 모든 사진이 `naturalWidth > 0` 인지 확인합니다. 전송은 가로채서 실제 명단에 테스트 응답을 남기지 않습니다.
 
 ## v9에서 달라진 것 (2026-12-02)
 
@@ -57,6 +71,7 @@ ChatGPT·Claude 감사를 합쳐 반영한 판입니다. **디자인 규칙(흰 
 |---|---|
 | `index.html` | 소개(About) — 히어로 편지 + 한 줄 카피("One print to keep. One sheet to make your own."), **이번 호 카드**, 구성(**매달 기본** / **달마다 달라지는 구성** — 이번 호 `items` 자동), 발송 일정, 지난 호 미리보기, FAQ |
 | `archive.html` | 지난 호 게시판 — **이번 달 우편**(발송 전) + **지난 호** 그리드, 각 호는 `issue.html?id=…` 로 연결 |
+| `studio.html` | 작업실 — 사진 한 장(플랫레이)과 두 줄 소개, 구독 CTA |
 | `issue.html` | 한 호의 상세 페이지 — 제목 · 발송일 · 이번 호/지난 호 표시 · 사진 · 소제목/글/사진 블록 · 구성 · 구독 CTA |
 | `subscribe.html` | 가입 안내 — **첫 화면에 이번 호 카드 · `$15` · 알림/결제 버튼**, 구독에 포함되는 것, 이달의 드로잉 미션, 혜택(창립 멤버 001–050 · ID 카드 · 생일 달 프린트), 발송 안내, FAQ |
 | `reviews.html` | 후기 게시판 — `data/reviews.json` 목록 + ‘후기 남기기’ 폼 |
@@ -202,9 +217,9 @@ ChatGPT·Claude 감사를 합쳐 반영한 판입니다. **디자인 규칙(흰 
 ## 디자인 규칙 (깨지지 않게)
 
 - **EN | KR 토글은 JavaScript 0줄**: `<body>` 맨 위 라디오 2개 + 헤더의 `<label for="lang-en">`/`<label for="lang-ko">` + CSS `:checked`. 아이폰 인앱 뷰어가 스크립트를 막아도 작동합니다. 새 문구를 넣을 때도 `.t-en` / `.t-ko` 쌍으로 넣어 주세요.
-- **언어 기억 스크립트**는 라디오 바로 뒤, `.page` 앞의 작은 `<script>` 하나입니다(5페이지 모두). 이 자리를 지켜야 화면을 그리기 전에 KR 이 체크되어 영어가 번쩍이지 않고, `#lang-ko:checked~.page` 선택자도 그대로입니다. 값을 읽고 쓰는 곳은 `localStorage('otw_mc_lang')` + `?lang=ko` 두 곳뿐입니다.
+- **언어 기억 스크립트**는 라디오 바로 뒤, `.page` 앞의 작은 `<script>` 하나입니다(6페이지 모두). 이 자리를 지켜야 화면을 그리기 전에 KR 이 체크되어 영어가 번쩍이지 않고, `#lang-ko:checked~.page` 선택자도 그대로입니다. 값을 읽고 쓰는 곳은 `localStorage('otw_mc_lang')` + `?lang=ko` 두 곳뿐입니다.
 - **상단 후기 메뉴**는 `hidden` 으로 적혀 있고 `revealReviews()` 가 채웁니다. `hidden` 을 지우지 마세요(후기가 0개인 동안은 감추는 것이 규칙).
-- 헤더·푸터·페이지 머리는 5개 페이지가 같은 구조입니다. 한 곳을 고치면 나머지도 같이 고쳐야 합니다.
+- 헤더·푸터·페이지 머리는 6개 페이지가 같은 구조입니다. 한 곳을 고치면 나머지도 같이 고쳐야 합니다.
 - 목록·상세는 자바스크립트로 JSON을 읽어 그립니다(데이터가 있어야 보입니다). `<noscript>` 안내는 각 페이지에 있습니다.
 - `.blk` 안에서는 `.t-en`/`.t-ko` 가 `block` 이어야 해서 `assets/style.css` v6 구역에 따로 규칙이 있습니다. 새 블록 종류를 넣으면 같은 규칙을 따라 주세요.
 - `[hidden]` 은 `display:none !important` 로 잡아 두었습니다(flex 카드가 hidden 을 무시하지 않도록).
@@ -213,7 +228,8 @@ ChatGPT·Claude 감사를 합쳐 반영한 판입니다. **디자인 규칙(흰 
 ## 검증
 
 ```bash
-python3 tools/verify_local.py --shots      # 5페이지 × 1440/390, EN|KR, JS OFF, 콘솔·404·가로스크롤,
+python3 tools/verify_local.py --shots      # 6페이지 × 1440/390, EN|KR, JS OFF, 콘솔·404·가로스크롤,
+                                          # 작업실 사진 한 장·오픈 알림 폼 동작·모든 사진 로드,
                                           # 문구 점검(50g·따로 낼 비용·Goyang 없음), 후기 메뉴, 알림 버튼,
                                           # KR 고르고 페이지를 넘어도 KR 유지 + ?lang=ko
 python3 tools/verify_fixtures.py           # 샘플 데이터로 발송일 규칙·이번 호 카드·지난 호 그리드·issue.html 블록 순서 확인
@@ -226,13 +242,13 @@ python3 tools/build_standalone.py          # index-standalone.html 다시 만들
 
 ## 배포
 
-이 폴더의 `index.html`·`archive.html`·`issue.html`·`subscribe.html`·`reviews.html`·`admin/`·`assets/`·`data/`·`README.md` 를 `soreng2/test` 레포의 `mail-club/` 에 그대로 올립니다. 레포 루트의 `.nojekyll` 은 지우지 마세요(이 레포는 Jekyll 빌드가 실패해서 끈 상태입니다). 실제 홈페이지 레포 `otherthanworks-pages` 는 건드리지 않습니다.
+이 폴더의 `index.html`·`archive.html`·`studio.html`·`issue.html`·`subscribe.html`·`reviews.html`·`admin/`·`assets/`·`data/`·`README.md` 를 `soreng2/test` 레포의 `mail-club/` 에 그대로 올립니다. 레포 루트의 `.nojekyll` 은 지우지 마세요(이 레포는 Jekyll 빌드가 실패해서 끈 상태입니다). 실제 홈페이지 레포 `otherthanworks-pages` 는 건드리지 않습니다.
 
 > ⚠️ `data/archive.json` 은 **사이트에서 이미 쓰고 있는 실제 데이터**입니다. 코드를 새로 올릴 때 이 파일과 `assets/archive/` 사진은 덮어쓰지 말고 그대로 두세요.
 
 ## 아직 남은 것
 
-1. **결제 연동** — PayPal 구독 링크 미연결. 그동안 가입 페이지는 **"오픈 알림 신청"**(짧은 메일)만 받습니다. 링크가 나오면 관리자 **설정** 탭에 붙여넣기만 하면 그 버튼으로 바뀝니다.
+1. **결제 연동** — PayPal 구독 링크 미연결. 그동안 가입 페이지는 **"오픈 알림 신청"**(화면 안 이메일 한 줄 → 구글 설문지)만 받습니다. 링크가 나오면 관리자 **설정** 탭에 붙여넣기만 하면 그 버튼으로 바뀝니다.
 2. **로그인 잠금의 한계** — 정적 페이지라 소스를 보면 해시가 보입니다(비밀번호 자체는 없음). 사이트 내용은 공개 정보이고, 수정은 토큰이 있어야만 가능합니다.
 3. **인스타 핸들** — `@other.than.works` 임시.
 4. **후기 사진** — 공개 폼에는 사진 첨부가 없습니다(저장할 곳이 없어서). 사진 후기는 메일/DM으로 받아 관리자에서 올립니다.

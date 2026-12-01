@@ -1,0 +1,168 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+<meta charset="utf-8">
+<meta name="viewport" content="width=device-width, initial-scale=1">
+<meta name="robots" content="index,follow">
+<link rel="icon" href="data:image/svg+xml,%3Csvg xmlns='http://www.w3.org/2000/svg' viewBox='0 0 64 64'%3E%3Crect width='64' height='64' fill='%23ffffff'/%3E%3Crect x='9' y='9' width='46' height='46' fill='none' stroke='%23111111' stroke-width='4'/%3E%3C/svg%3E">
+<title data-en="Studio — Other than Works Mail Club" data-ko="작업실 — 아더댄웍스 메일 클럽" id="docTitle">Studio — Other than Works Mail Club</title>
+<meta name="description" id="docDesc"
+  data-en="From our studio in Korea: the press, the printer, the cutter and the desk where every Other than Works Mail Club letter is printed, cut, folded and sealed before it goes to the post office."
+  data-ko="한국의 작업실에서 직접 만들어요. 아더댄웍스 메일 클럽의 편지는 이 작업실에서 인쇄하고, 자르고, 접고, 봉해서 우체국으로 가요."
+  content="From our studio in Korea: the press, the printer, the cutter and the desk where every Other than Works Mail Club letter is printed, cut, folded and sealed before it goes to the post office.">
+<link rel="preconnect" href="https://fonts.googleapis.com"><link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
+<link href="https://fonts.googleapis.com/css2?family=Gowun+Batang:wght@400;700&family=Noto+Serif+KR:wght@400;600;700&display=swap" rel="stylesheet">
+<link rel="stylesheet" href="assets/style.css">
+</head>
+<body>
+
+<!-- language state: no script, no storage — just two radios -->
+<input class="lang-in" type="radio" name="lang" id="lang-en" checked>
+<input class="lang-in" type="radio" name="lang" id="lang-ko">
+<script>
+/* 언어 기억 — JavaScript 가 있을 때만 하는 일입니다. 없으면 위의 두 라디오와
+   CSS(:checked)만으로 지금처럼 바뀝니다. 페이지를 넘어가도 KR 이 유지되도록
+   화면을 그리기 전에 여기서 바로 체크하고, <title>·설명도 그 언어로 맞춥니다.
+   ?lang=ko 처럼 주소에 적힌 값이 있으면 그쪽이 우선입니다(공유용). */
+(function () {
+  try {
+    var K = 'otw_mc_lang';
+    var ko = document.getElementById('lang-ko'), en = document.getElementById('lang-en');
+    function save(x) {
+      try { localStorage.setItem(K, x); } catch (e) {}
+      try { sessionStorage.setItem(K, x); } catch (e) {}
+    }
+    function read() {
+      try { var a = localStorage.getItem(K); if (a) { return a; } } catch (e) {}
+      try { return sessionStorage.getItem(K) || ''; } catch (e) {}
+      return '';
+    }
+    if (ko) { ko.addEventListener('change', function () { if (ko.checked) { save('ko'); } }); }
+    if (en) { en.addEventListener('change', function () { if (en.checked) { save('en'); } }); }
+    var q = /[?&]lang=(ko|en)(?:&|$)/.exec(location.search);
+    var v = (q && q[1]) || read();
+    if (v !== 'ko' && v !== 'en') { return; }
+    var el = v === 'ko' ? ko : en;
+    if (!el) { return; }
+    el.checked = true;
+    document.documentElement.setAttribute('lang', v);
+    var t = document.getElementById('docTitle');
+    if (t) { var tv = t.getAttribute('data-' + v); if (tv) { document.title = tv; } }
+    var d = document.getElementById('docDesc');
+    if (d) { var dv = d.getAttribute('data-' + v); if (dv) { d.setAttribute('content', dv); } }
+    save(v);
+  } catch (e) {}
+})();
+</script>
+
+<div class="page">
+
+<header class="hdr">
+  <div class="hdr__in">
+    <a class="brand" href="index.html">Other than Works Mail Club</a>
+    <nav class="nav" aria-label="Pages / 페이지">
+      <a class="nav__a" href="index.html"><span class="t-en">About</span><span class="t-ko">소개</span></a>
+      <a class="nav__a" href="archive.html"><span class="t-en">Archive</span><span class="t-ko">지난 호</span></a>
+      <a class="nav__a" href="studio.html" aria-current="page"><span class="t-en">Studio</span><span class="t-ko">작업실</span></a>
+      <a class="nav__a" href="subscribe.html"><span class="t-en">Subscribe</span><span class="t-ko">가입</span></a>
+      <a class="nav__a" href="reviews.html" data-nav="reviews" hidden><span class="t-en">Reviews</span><span class="t-ko">후기</span></a>
+    </nav>
+    <div class="hdr__right">
+      <div class="lang" role="group" aria-label="Language / 언어">
+        <label class="lang__btn lang__en" for="lang-en">EN</label>
+        <label class="lang__btn lang__ko" for="lang-ko">KR</label>
+      </div>
+      <a class="btn btn--sm hdr__cta" href="subscribe.html" data-waitlist-cta><span class="t-en">Subscribe</span><span class="t-ko">구독하기</span></a>
+    </div>
+  </div>
+</header>
+
+<main>
+
+  <section class="phead">
+    <div class="wrap">
+      <p class="label"><span class="t-en">From our studio in Korea</span><span class="t-ko">한국의 작업실에서</span></p>
+      <h1 class="h1">
+        <span class="t-en">Everything in the envelope is made here.</span><span class="t-ko">봉투에 담기는 건, 모두 여기서 만들어요.</span>
+      </h1>
+      <p class="lead">
+        <span class="t-en">A small studio outside Seoul — a press, a printer, a cutter and a desk by the window. The drawing starts here, and so does the paper it is printed on.</span><span class="t-ko">서울 근처의 작은 작업실이에요. 압착기와 프린터, 재단기, 그리고 창가의 책상. 그림도 여기서 시작하고, 그 그림이 인쇄되는 종이도 여기서 나와요.</span>
+      </p>
+    </div>
+  </section>
+
+  <section class="sec sec--tight">
+    <div class="wrap">
+      <figure class="st-wide">
+        <img src="assets/studio-flatlay.jpg" width="1400" height="1330" fetchpriority="high" decoding="async"
+             alt="Seven photographs from the Other than Works studio and shop, each printed with a white border and labelled: binding and press, print and cutting, Cricut and goods, the studio and shop, die-cut stickers, the desk, and the bookshelf"
+             data-alt-ko="아더댄웍스 작업실과 가게의 사진 일곱 장. 흰 테두리를 두르고 제본과 압착, 인쇄와 재단, 커팅, 작업실과 가게, 다이컷 스티커, 책상, 책장이라고 적어 두었어요">
+        <figcaption class="st-wide__cap">
+          <span class="t-en">Binding &amp; pressing, printing &amp; cutting, the die-cut stickers, the bookshelf — and the shop where the finished drawings end up.</span><span class="t-ko">제본과 압착, 인쇄와 재단, 다이컷 스티커, 책장 — 그리고 완성된 그림이 놓이는 가게까지요.</span>
+        </figcaption>
+      </figure>
+
+      <div class="st-cta">
+        <p class="st-cta__t">
+          <span class="t-en">One letter a month, posted from this room.</span><span class="t-ko">매달 한 통, 이 방에서 접어서 보내요.</span>
+        </p>
+        <a class="btn" href="subscribe.html">
+          <span class="t-en">Subscribe — $15 / month</span><span class="t-ko">구독하기 — 월 $15</span>
+        </a>
+        <p class="micro">
+          <span class="t-en">Worldwide postage included · Cancel anytime</span><span class="t-ko">전 세계 배송비 포함 · 언제든 해지</span>
+        </p>
+      </div>
+    </div>
+  </section>
+
+</main>
+
+<footer class="ftr">
+  <div class="wrap">
+    <div class="ftr__top">
+      <div>
+        <p class="brand brand--big">Other than Works Mail Club</p>
+        <p class="ftr__note"><span class="t-en">A monthly paper letter from Korea.</span><span class="t-ko">매달 한 통, 한국에서 보내는 종이 편지.</span></p>
+      </div>
+      <div class="ftr__links">
+        <a href="index.html"><span class="t-en">About</span><span class="t-ko">소개</span></a>
+        <a href="archive.html"><span class="t-en">Archive</span><span class="t-ko">지난 호</span></a>
+        <a href="studio.html"><span class="t-en">Studio</span><span class="t-ko">작업실</span></a>
+        <a href="subscribe.html"><span class="t-en">Subscribe</span><span class="t-ko">가입</span></a>
+        <a href="reviews.html" data-nav="reviews" hidden><span class="t-en">Reviews</span><span class="t-ko">후기</span></a>
+        <a href="mailto:mon.mut.friends@gmail.com">mon.mut.friends@gmail.com</a>
+        <a href="https://www.instagram.com/other.than.works" target="_blank" rel="noopener">@other.than.works</a>
+      </div>
+    </div>
+    <div class="ftr__bot">
+      <span class="micro">© 2026 Other than Works Mail Club</span>
+      <span class="micro ftr__credit">Drawings by Soreng · Korea</span>
+    </div>
+  </div>
+</footer>
+
+</div><!-- /.page -->
+
+<script src="assets/issues.js"></script>
+<script>
+/* The EN | KR switch is pure CSS — this block only keeps <title> and the
+   meta description in the chosen language. Nothing here is needed to read
+   the page. */
+function langMeta(lang) {
+  try {
+    document.documentElement.setAttribute('lang', lang === 'ko' ? 'ko' : 'en');
+    var t = document.getElementById('docTitle');
+    if (t) { var tv = t.getAttribute('data-' + lang); if (tv) { document.title = tv; } }
+    var d = document.getElementById('docDesc');
+    if (d) { var dv = d.getAttribute('data-' + lang); if (dv) { d.setAttribute('content', dv); } }
+  } catch (e) {}
+}
+try {
+  var rbEn = document.getElementById('lang-en'), rbKo = document.getElementById('lang-ko');
+  if (rbEn) { rbEn.onchange = function () { langMeta('en'); }; }
+  if (rbKo) { rbKo.onchange = function () { langMeta('ko'); }; }
+} catch (e) {}
+</script>
+</body>
+</html>
