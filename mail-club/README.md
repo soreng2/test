@@ -20,7 +20,7 @@
 5. **뺀 것** — `#member` plan 블록, 정회원 perks 섹션(내용은 정회원 탭의 3줄로 옮겼습니다), 이달의 드로잉 제안·정회원 발송 안내 섹션(소개 페이지에 같은 내용이 있습니다), '지난 호를 살 수 있나요' FAQ, kit 플랫레이 사진(가입 창의 봉투 사진과 겹칩니다).
    - **아직 남은 것**: `index.html` 히어로·FAQ와 `archive.html`은 **월 $15 · 지난 호 $20**으로 적혀 있습니다. 값이 $13 / $15로 정해졌으니 다음 정리 때 사이트 전체를 통일해야 합니다.
 
-> **결제 링크는 2026-12-02 저녁에 Gumroad로 연결했습니다.** PayPal은 만들었다가 막혀(은행 연결) `""`으로 비워 두었고, 대신 Gumroad 상품 두 개를 붙였습니다 — 정기 `gumroad_url` = `https://otherthanworks.gumroad.com/l/mail-club-monthly`($13/월 Membership), 단회 `gumroad_single_url` = `https://otherthanworks.gumroad.com/l/mail-club-single`($15). 정회원 탭은 **'정회원 · 신청 가능'** 이고 결제 버튼 두 개(**월 $13 정기구독 · Gumroad** / **이번 호만 $15 · Gumroad**)가 나갑니다. PayPal·Payhip 칸은 비어 있으면 버튼이 나가지 않습니다. 결제 수단을 또 바꾸면 관리자 **설정** 탭에서 붙여넣는 순간 같은 일이 일어납니다(`subscribe.html` → `#payRow`, `#regLabel`, `#faqRegEn`/`#faqRegKo`).
+> **결제 링크는 2026-12-02 밤에 다시 내렸습니다(오픈 알림 상태로 복귀).** 같은 날 저녁 Gumroad로 붙였던 정기($13)·단회($15) 링크를 `gumroad_url`·`gumroad_single_url` 두 칸에서 `""`으로 비웠습니다 — Gumroad 약관(`Things not allowed on Gumroad`)이 **실물 상품(Physical products)** 을 판매 제한 항목으로 명시하는데, 이 클럽은 실제 종이 편지를 우편으로 보내는 상품이라 그대로 두면 계정 정지 위험이 있기 때문입니다. 이제 정회원 탭은 **'정회원 · 준비 중'** 이고 결제 버튼 자리에 **오픈 알림(Waitlist)** 한 줄이 나갑니다 — 위 v11 2번 규칙 그대로, 링크가 비면 저절로 그렇게 됩니다. Gumroad 상품 페이지 자체는 손대지 않았습니다(사이트에서 링크만 뺐습니다). PayPal은 은행 연결에서 막혀 `""` 그대로이고, 실물 우편을 지원하는 결제 수단(패트리온·크티 등 검토 중)이 정해지면 관리자 **설정** 탭에 붙여넣는 순간 결제 버튼이 다시 나갑니다(`subscribe.html` → `#payRow`, `#regLabel`, `#faqRegEn`/`#faqRegKo`).
 
 ## v10에서 달라진 것 (2026-12-02)
 
@@ -202,14 +202,15 @@ ChatGPT·Claude 감사를 합쳐 반영한 판입니다. **디자인 규칙(흰 
 
 ```json
 {
-  "gumroad_url": "https://otherthanworks.gumroad.com/l/mail-club-monthly",
-  "gumroad_single_url": "https://otherthanworks.gumroad.com/l/mail-club-single",
+  "gumroad_url": "",
+  "gumroad_single_url": "",
   "payhip_url": "",
   "paypal_url": "",
   "review_webhook_url": "",
   "email": "mon.mut.friends@gmail.com",
   "instagram": "other.than.works",
-  "price_monthly_usd": 15,
+  "price_monthly_usd": 13,
+  "price_single_usd": 15,
   "price_archive_usd": 20
 }
 ```
@@ -251,7 +252,7 @@ ChatGPT·Claude 감사를 합쳐 반영한 판입니다. **디자인 규칙(흰 
 | 트랙 | 무엇 | 어디로 저장되나 |
 |---|---|---|
 | **테스트 멤버** (선착순 50명, 무료) | 2027 신년 카드·레터 무료 시범 발송 신청 — `#join` 구역의 7문항 폼(`#betaForm`) | 구글 설문지 `2027 신년카드 · 레터 시범 발송 신청서` → `formResponse` POST, 시트 `New Year Mail Test` |
-| **정회원** (월 US$13 정기 · 단회 $15, 신청 가능) | 결제 버튼 2개(`#payRow`) | Gumroad — 월 $13 Membership / 단회 $15 |
+| **정회원** (월 US$13 정기 · 단회 $15, 준비 중) | 오픈 알림 한 줄(`#paySoon`) — 결제 링크가 들어오면 결제 버튼 2개(`#payRow`) | 지금은 없음(링크 비움) |
 
 - **구글폼 화면은 방문자에게 보이지 않습니다.** `#betaForm` 은 숨은 iframe(`#otwBetaSink`)을 `target` 으로 POST 하고, 보내면 페이지 안에서 완료 카드(`#betaOk`)로 바뀝니다. `entry.<id>` 와 라디오 `value` 는 `handoffs/💌-신년카드-베타-테스트-구글폼-생성/work/entry_map.json` 과 글자까지 같아야 합니다(폼에서 선택지 문구를 고치면 HTML 도 같이).
 - **자동 마감(2026-12-02 추가)은 `data/config.json` 두 값으로**:
