@@ -384,7 +384,18 @@ ol.guide code{font-family:var(--mono);font-size:11.5px;background:var(--fill);pa
   <section class="panel" id="pCfg" role="tabpanel" aria-labelledby="tabCfg" hidden>
     <div class="card">
       <p class="card__t">결제·후기 링크</p>
-      <p class="card__d" style="margin-bottom:16px">비워 두면 가입 페이지의 <b>정회원</b> 칸은 “곧 열어요” 안내와 오픈 알림만 보여줍니다. 링크가 생기면 붙여넣고 저장하세요 — 같은 자리에 결제 버튼이 바로 나갑니다. <b>정기결제는 PayPal이 기본</b>입니다.</p>
+      <p class="card__d" style="margin-bottom:16px">비워 두면 가입 페이지의 <b>정회원</b> 칸은 “곧 열어요” 안내와 오픈 알림만 보여줍니다. 링크가 생기면 붙여넣고 저장하세요 — 같은 자리에 결제 버튼이 바로 나갑니다. <b>지금은 Gumroad가 기본</b>이고, PayPal은 비워 두면 버튼이 나가지 않습니다.</p>
+
+      <div class="field">
+        <label for="cGumroad">Gumroad 정기구독 링크 (월 $13)</label>
+        <input id="cGumroad" type="url" placeholder="https://otherthanworks.gumroad.com/l/mail-club-monthly" autocomplete="off">
+        <p class="hint">Gumroad에서 <b>Membership</b>으로 만든 상품의 링크입니다. 붙여넣으면 정회원 칸에 “월 $13 정기구독 · Gumroad” 버튼이 나갑니다.</p>
+      </div>
+      <div class="field">
+        <label for="cGumroadSingle">Gumroad 단회 결제 링크 (한 통 $15)</label>
+        <input id="cGumroadSingle" type="url" placeholder="https://otherthanworks.gumroad.com/l/mail-club-single" autocomplete="off">
+        <p class="hint">구독 없이 한 통만 받는 사람이 쓰는 링크입니다. 붙여넣으면 “이번 호만 $15 · Gumroad” 버튼이 나갑니다.</p>
+      </div>
 
       <div class="field">
         <label for="cPaypal">PayPal 구독 링크 (정기결제 · 월 $13)</label>
@@ -1284,6 +1295,8 @@ ol.guide code{font-family:var(--mono);font-size:11.5px;background:var(--fill);pa
     getFile(BASE + '/data/config.json').then(function (f) {
       var cfg = {};
       if (f) { try { cfg = JSON.parse(f.text) || {}; } catch (e) { cfg = {}; } }
+      $('cGumroad').value = cfg.gumroad_url || '';
+      $('cGumroadSingle').value = cfg.gumroad_single_url || '';
       $('cPayhip').value = cfg.payhip_url || '';
       $('cPaypal').value = cfg.paypal_url || '';
       $('cPaypalSingle').value = cfg.paypal_single_url || '';
@@ -1302,6 +1315,8 @@ ol.guide code{font-family:var(--mono);font-size:11.5px;background:var(--fill);pa
     getFile(BASE + '/data/config.json').then(function (f) {
       var cfg = {};
       if (f) { try { cfg = JSON.parse(f.text) || {}; } catch (e) { cfg = {}; } }
+      cfg.gumroad_url = ($('cGumroad').value || '').trim();
+      cfg.gumroad_single_url = ($('cGumroadSingle').value || '').trim();
       cfg.payhip_url = ($('cPayhip').value || '').trim();
       cfg.paypal_url = ($('cPaypal').value || '').trim();
       cfg.paypal_single_url = ($('cPaypalSingle').value || '').trim();

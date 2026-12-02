@@ -14,13 +14,13 @@
 1. **가입 창은 페이지에 하나뿐.** `#member` 별도 섹션과 두 번째 이메일 폼(정회원 오픈 알림 자리)을 없앴습니다. 페이지 순서: 첫 화면 → 가입 창(봉투 사진 + 신청) → 안내 표(언제 / 주소 / 비용) → FAQ.
 2. **가입 창 맨 위에 회원 유형 선택 두 칸** (`#mt-beta` / `#mt-regular` 라디오). 창 안의 내용은 CSS(`:checked`)만으로 바뀌어 JavaScript가 없어도 동작합니다.
    - **테스트 멤버**(베타 기간 기본): 선착순 50명 무료 신년 레터 — 7문항 신청서(구글폼 `formResponse`, 숨은 iframe, 보내면 완료 카드).
-   - **정회원**: **월 $13 정기 구독 / 단회 $15** — 값과 구성 3줄. `paypal_url`(정기)·`paypal_single_url`(단회)·`payhip_url`(카드)이 비어 있는 동안에는 "곧 열어요" 안내와 오픈 알림 한 줄(Waitlist 구글폼)만, 하나라도 채워지면 같은 자리에 결제 버튼이 나갑니다.
+   - **정회원**: **월 $13 정기 구독 / 단회 $15** — 값과 구성 3줄. `gumroad_url`(정기)·`gumroad_single_url`(단회)·`paypal_url`(정기)·`paypal_single_url`(단회)·`payhip_url`(카드)이 모두 비어 있는 동안에는 "곧 열어요" 안내와 오픈 알림 한 줄(Waitlist 구글폼)만, 하나라도 채워지면 같은 자리에 결제 버튼이 나갑니다.
 3. **안내 표가 고른 유형을 따라갑니다.** 테스트 멤버는 신년 발송 기준, 정회원은 25일 마감·26일 발송에 월 $13·단회 $15.
 4. **`data/config.json`** — `paypal_single_url`을 추가하고 `price_monthly_usd`를 13, `price_single_usd`를 15로 맞췄습니다(`price_archive_usd` 20은 그대로).
 5. **뺀 것** — `#member` plan 블록, 정회원 perks 섹션(내용은 정회원 탭의 3줄로 옮겼습니다), 이달의 드로잉 제안·정회원 발송 안내 섹션(소개 페이지에 같은 내용이 있습니다), '지난 호를 살 수 있나요' FAQ, kit 플랫레이 사진(가입 창의 봉투 사진과 겹칩니다).
    - **아직 남은 것**: `index.html` 히어로·FAQ와 `archive.html`은 **월 $15 · 지난 호 $20**으로 적혀 있습니다. 값이 $13 / $15로 정해졌으니 다음 정리 때 사이트 전체를 통일해야 합니다.
 
-> **결제 링크는 2026-12-02에 비워 두었습니다.** `data/config.json`의 `paypal_url`·`paypal_single_url`을 `""`로 되돌렸고, 정회원 탭은 **'정회원 · 준비 중'** + 오픈 알림(이메일 한 줄)만 보입니다. 결제 수단을 바꿔 새 링크(Gumroad 등)가 나오면 관리자 **설정** 탭에서 붙여넣는 순간 라벨이 **'정회원 · 신청 가능'** 으로 돌아오고 그 자리에 결제 버튼이 생깁니다(`subscribe.html` → `#regLabel`, `#faqRegEn`/`#faqRegKo`).
+> **결제 링크는 2026-12-02 저녁에 Gumroad로 연결했습니다.** PayPal은 만들었다가 막혀(은행 연결) `""`으로 비워 두었고, 대신 Gumroad 상품 두 개를 붙였습니다 — 정기 `gumroad_url` = `https://otherthanworks.gumroad.com/l/mail-club-monthly`($13/월 Membership), 단회 `gumroad_single_url` = `https://otherthanworks.gumroad.com/l/mail-club-single`($15). 정회원 탭은 **'정회원 · 신청 가능'** 이고 결제 버튼 두 개(**월 $13 정기구독 · Gumroad** / **이번 호만 $15 · Gumroad**)가 나갑니다. PayPal·Payhip 칸은 비어 있으면 버튼이 나가지 않습니다. 결제 수단을 또 바꾸면 관리자 **설정** 탭에서 붙여넣는 순간 같은 일이 일어납니다(`subscribe.html` → `#payRow`, `#regLabel`, `#faqRegEn`/`#faqRegKo`).
 
 ## v10에서 달라진 것 (2026-12-02)
 
@@ -202,6 +202,8 @@ ChatGPT·Claude 감사를 합쳐 반영한 판입니다. **디자인 규칙(흰 
 
 ```json
 {
+  "gumroad_url": "https://otherthanworks.gumroad.com/l/mail-club-monthly",
+  "gumroad_single_url": "https://otherthanworks.gumroad.com/l/mail-club-single",
   "payhip_url": "",
   "paypal_url": "",
   "review_webhook_url": "",
@@ -249,10 +251,10 @@ ChatGPT·Claude 감사를 합쳐 반영한 판입니다. **디자인 규칙(흰 
 | 트랙 | 무엇 | 어디로 저장되나 |
 |---|---|---|
 | **테스트 멤버** (선착순 50명, 무료) | 2027 신년 카드·레터 무료 시범 발송 신청 — `#join` 구역의 7문항 폼(`#betaForm`) | 구글 설문지 `2027 신년카드 · 레터 시범 발송 신청서` → `formResponse` POST, 시트 `New Year Mail Test` |
-| **정회원** (월 US$15 정기구독, 곧 오픈) | 오픈 알림 한 줄(`#wlForm`) 또는 결제 버튼 | 구글 설문지 Waitlist / PayPal·Payhip 링크 |
+| **정회원** (월 US$13 정기 · 단회 $15, 신청 가능) | 결제 버튼 2개(`#payRow`) | Gumroad — 월 $13 Membership / 단회 $15 |
 
 - **구글폼 화면은 방문자에게 보이지 않습니다.** `#betaForm` 은 숨은 iframe(`#otwBetaSink`)을 `target` 으로 POST 하고, 보내면 페이지 안에서 완료 카드(`#betaOk`)로 바뀝니다. `entry.<id>` 와 라디오 `value` 는 `handoffs/💌-신년카드-베타-테스트-구글폼-생성/work/entry_map.json` 과 글자까지 같아야 합니다(폼에서 선택지 문구를 고치면 HTML 도 같이).
-- **모드 전환은 `data/config.json` 한 곳에서**: `"mode": "beta"` (지금) / `"waitlist"` (시범 발송 마감 → 신청 폼을 감추고 `#betaClosed` 안내). `"beta": { "spots": 50, "form_action": "...", "iframe_name": "otwBetaSink" }` 로 폼 주소도 바꿀 수 있습니다. `paypal_url`/`payhip_url` 이 채워지면 정회원 카드에 결제 버튼이 나오고 오픈 알림은 숨습니다.
+- **모드 전환은 `data/config.json` 한 곳에서**: `"mode": "beta"` (지금) / `"waitlist"` (시범 발송 마감 → 신청 폼을 감추고 `#betaClosed` 안내). `"beta": { "spots": 50, "form_action": "...", "iframe_name": "otwBetaSink" }` 로 폼 주소도 바꿀 수 있습니다. `gumroad_url`·`gumroad_single_url`·`paypal_url`·`payhip_url` 중 하나라도 채워지면 정회원 카드에 결제 버튼이 나오고 오픈 알림은 숨습니다.
 - 배송 지역 라디오를 바꾸면 주소 칸 이름·안내·예시가 국내(도로명+우편번호) / 해외(영문 주소)로 바뀝니다.
 - 상단·히어로 CTA(`data-waitlist-cta`)는 6페이지 모두 베타 문구로 적혀 있고, `mode` 가 `waitlist` 로 돌아가면 `assets/issues.js` 가 오픈 알림 문구로 되돌립니다.
 - 가짜 잔여 인원 카운터는 넣지 않았습니다. "50" 은 정원 표시일 뿐, 실시간 숫자가 아닙니다.

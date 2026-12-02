@@ -220,8 +220,8 @@
     } catch (e) { /* no fetch — the link simply stays as written */ }
   }
 
-  /* 결제 링크가 아직 비어 있을 때(data/config.json 의 paypal_url·payhip_url 이
-     둘 다 없음) 상단·히어로 버튼의 문구를 지금 모드에 맞춘다.
+  /* 결제 링크가 아직 비어 있을 때(data/config.json 의 gumroad_url·paypal_url·payhip_url 이
+     모두 없음) 상단·히어로 버튼의 문구를 지금 모드에 맞춘다.
        · mode 'beta'     — 페이지에 적힌 그대로 둔다(선착순 50명 무료 신년 레터).
        · mode 'waitlist' — 오픈 알림 문구로 바꾼다(무료 시범이 끝난 뒤).
      결제 링크가 채워지면 손대지 않고 'Subscribe' 문구로 돌아온다. */
@@ -233,7 +233,7 @@
         return r.ok ? r.json() : {};
       }).then(function (cfg) {
         cfg = cfg || {};
-        if (cfg.paypal_url || cfg.payhip_url) { return; }
+        if (cfg.gumroad_url || cfg.paypal_url || cfg.payhip_url) { return; }
         if ((cfg.mode || 'beta') === 'beta') { return; }
         for (var i = 0; i < nodes.length; i++) {
           var n = nodes[i];
