@@ -1,0 +1,498 @@
+<!DOCTYPE html>
+<html lang="ko" data-wide>
+<head>
+  <meta charset="UTF-8">
+  <meta name="viewport" content="width=device-width, initial-scale=1.0, viewport-fit=cover">
+  <title>아더댄웍스 수업 타이머</title>
+  <style>
+    :root {
+      --bg: #F9F8F5;
+      --card-bg: #FFFFFF;
+      --text-main: #1A1A1A;
+      --text-muted: #737373;
+      --text-light: #A0A0A0;
+      --border: #E5E4DE;
+      --border-dark: #2B2A27;
+      --accent-active: #4A3527;
+      --accent-bg: #F4F3EE;
+      --highlight: #B96A4B;
+      --sage: #8B9C82;
+    }
+
+    * {
+      box-sizing: border-box;
+      margin: 0;
+      padding: 0;
+      -webkit-tap-highlight-color: transparent;
+    }
+
+    body {
+      font-family: Pretendard, -apple-system, BlinkMacSystemFont, "Segoe UI", Roboto, sans-serif;
+      background-color: var(--bg);
+      color: var(--text-main);
+      min-height: 100vh;
+      display: flex;
+      flex-direction: column;
+      padding: 20px 20px calc(40px + env(safe-area-inset-bottom)) 20px;
+    }
+
+    .container {
+      max-width: 600px;
+      margin: 0 auto;
+      width: 100%;
+      display: flex;
+      flex-direction: column;
+      gap: 16px;
+    }
+
+    /* Top Brand Strip */
+    .brand-header {
+      display: flex;
+      justify-content: space-between;
+      align-items: center;
+      padding-bottom: 12px;
+      border-bottom: 1px solid var(--border);
+    }
+    .brand-title {
+      font-size: 13px;
+      letter-spacing: 0.08em;
+      font-weight: 700;
+      color: var(--text-muted);
+      text-transform: uppercase;
+    }
+    .class-badge {
+      font-size: 12px;
+      padding: 4px 10px;
+      background: var(--accent-bg);
+      border: 1px solid var(--border);
+      border-radius: 20px;
+      font-weight: 600;
+      color: var(--accent-active);
+    }
+
+    /* Main Timer Hero Card */
+    .timer-hero {
+      background: var(--card-bg);
+      border: 1px solid var(--border);
+      border-radius: 16px;
+      padding: 24px 20px;
+      text-align: center;
+      box-shadow: 0 2px 10px rgba(0,0,0,0.02);
+    }
+
+    .stage-title {
+      font-size: 14px;
+      font-weight: 600;
+      color: var(--highlight);
+      margin-bottom: 4px;
+      letter-spacing: -0.02em;
+    }
+
+    .stage-desc {
+      font-size: 20px;
+      font-weight: 800;
+      color: var(--text-main);
+      margin-bottom: 16px;
+      letter-spacing: -0.03em;
+    }
+
+    .time-display {
+      font-variant-numeric: tabular-nums;
+      font-size: 64px;
+      font-weight: 800;
+      letter-spacing: -0.03em;
+      line-height: 1;
+      margin-bottom: 16px;
+      color: var(--text-main);
+    }
+
+    .progress-bar-wrap {
+      width: 100%;
+      height: 8px;
+      background: var(--accent-bg);
+      border-radius: 4px;
+      overflow: hidden;
+      margin-bottom: 24px;
+    }
+
+    .progress-bar-fill {
+      height: 100%;
+      width: 0%;
+      background: var(--accent-active);
+      transition: width 0.3s ease;
+    }
+
+    /* Controls */
+    .controls {
+      display: flex;
+      justify-content: center;
+      gap: 12px;
+    }
+
+    .btn {
+      appearance: none;
+      border: none;
+      outline: none;
+      font-family: inherit;
+      font-size: 16px;
+      font-weight: 700;
+      padding: 14px 28px;
+      border-radius: 12px;
+      cursor: pointer;
+      display: inline-flex;
+      align-items: center;
+      justify-content: center;
+      gap: 8px;
+      transition: all 0.15s ease;
+    }
+
+    .btn:active {
+      transform: scale(0.97);
+    }
+
+    .btn-primary {
+      background: var(--border-dark);
+      color: #FFFFFF;
+      flex: 1;
+      max-width: 200px;
+    }
+
+    .btn-secondary {
+      background: var(--accent-bg);
+      color: var(--text-main);
+      border: 1px solid var(--border);
+    }
+
+    /* Overall Info Strip */
+    .meta-strip {
+      display: flex;
+      justify-content: space-between;
+      align-items: center;
+      background: var(--card-bg);
+      border: 1px solid var(--border);
+      border-radius: 12px;
+      padding: 12px 16px;
+      font-size: 13px;
+    }
+    .meta-item {
+      display: flex;
+      gap: 6px;
+      color: var(--text-muted);
+    }
+    .meta-item strong {
+      color: var(--text-main);
+    }
+
+    /* Steps List */
+    .section-title {
+      font-size: 13px;
+      font-weight: 700;
+      color: var(--text-muted);
+      letter-spacing: 0.05em;
+      margin-top: 4px;
+      text-transform: uppercase;
+    }
+
+    .steps-card {
+      background: var(--card-bg);
+      border: 1px solid var(--border);
+      border-radius: 16px;
+      overflow: hidden;
+    }
+
+    .step-row {
+      display: flex;
+      align-items: center;
+      padding: 14px 16px;
+      border-bottom: 1px solid var(--border);
+      cursor: pointer;
+      transition: background 0.15s ease;
+    }
+
+    .step-row:last-child {
+      border-bottom: none;
+    }
+
+    .step-row.active {
+      background: #FDFBF7;
+    }
+
+    .step-row.completed {
+      opacity: 0.55;
+    }
+
+    .step-check {
+      width: 24px;
+      height: 24px;
+      border-radius: 50%;
+      border: 2px solid var(--border);
+      display: flex;
+      align-items: center;
+      justify-content: center;
+      margin-right: 12px;
+      font-size: 11px;
+      font-weight: 800;
+      color: var(--text-muted);
+      flex-shrink: 0;
+    }
+
+    .step-row.active .step-check {
+      border-color: var(--highlight);
+      background: var(--highlight);
+      color: #FFFFFF;
+    }
+
+    .step-row.completed .step-check {
+      border-color: var(--sage);
+      background: var(--sage);
+      color: #FFFFFF;
+    }
+
+    .step-info {
+      flex: 1;
+    }
+
+    .step-name {
+      font-size: 15px;
+      font-weight: 700;
+      color: var(--text-main);
+      margin-bottom: 2px;
+    }
+
+    .step-sub {
+      font-size: 12px;
+      color: var(--text-muted);
+    }
+
+    .step-duration {
+      font-size: 14px;
+      font-weight: 800;
+      font-variant-numeric: tabular-nums;
+      color: var(--text-muted);
+      margin-left: 10px;
+    }
+
+    .step-row.active .step-duration {
+      color: var(--highlight);
+    }
+
+    /* Sound chime toggle */
+    .sound-row {
+      display: flex;
+      justify-content: space-between;
+      align-items: center;
+      padding: 8px 4px;
+      font-size: 12px;
+      color: var(--text-muted);
+    }
+
+    .sound-row label {
+      display: flex;
+      align-items: center;
+      gap: 6px;
+      cursor: pointer;
+    }
+  </style>
+</head>
+<body>
+  <div class="container">
+    <!-- Header -->
+    <div class="brand-header">
+      <div class="brand-title">OTHER THAN WORKS · CLASS TIMER</div>
+      <div class="class-badge">12월 빈티지반 1주차</div>
+    </div>
+
+    <!-- Main Active Hero Timer -->
+    <div class="timer-hero">
+      <div class="stage-title" id="stageTag">STEP 1 / 5 · 5분</div>
+      <div class="stage-desc" id="stageName">인사 & 펜 세팅 확인</div>
+      <div class="time-display" id="timeRemaining">05:00</div>
+      
+      <div class="progress-bar-wrap">
+        <div class="progress-bar-fill" id="progressBar"></div>
+      </div>
+
+      <div class="controls">
+        <button class="btn btn-secondary" id="btnPrev" onclick="prevStep()">이전</button>
+        <button class="btn btn-primary" id="btnPlay" onclick="toggleTimer()">
+          <span id="playIcon">▶</span>
+          <span id="playText">시작</span>
+        </button>
+        <button class="btn btn-secondary" id="btnNext" onclick="nextStep()">다음</button>
+      </div>
+    </div>
+
+    <!-- Meta Info -->
+    <div class="meta-strip">
+      <div class="meta-item">전체 총 시간: <strong>90분</strong></div>
+      <div class="meta-item">남은 전체 시간: <strong id="totalRemaining">90:00</strong></div>
+    </div>
+
+    <!-- Step Checklist & Navigation -->
+    <div class="section-title">90분 수업 순서 (터치 시 해당 단계로 이동)</div>
+    <div class="steps-card" id="stepsList">
+      <!-- Steps injected by JS -->
+    </div>
+
+    <div class="sound-row">
+      <span>💡 아이패드 옆에 폰을 켜두고 수업 시간을 한눈에 체크하세요.</span>
+      <button class="btn btn-secondary" style="padding: 6px 12px; font-size: 12px;" onclick="resetAll()">처음부터</button>
+    </div>
+  </div>
+
+  <script>
+    const STEPS = [
+      { id: 0, name: "인사 & 펜 세팅 확인", sub: "완성 예시 1장 미리보기 · 캔버스 세팅", duration: 5 * 60 },
+      { id: 1, name: "브러시 비교 · 펜 고르기", sub: "선 브러시 2~3종 비교 실습 · 워크시트에 이름 적기", duration: 15 * 60 },
+      { id: 2, name: "빈티지 요소 4개 실습", sub: "리본 → 하트 → 작은 새 → 레이스 (각 8~10분)", duration: 40 * 60 },
+      { id: 3, name: "한 장에 모아 완성 컷", sub: "캔버스에 4개 요소 조화롭게 배치 · 색감 채우기", duration: 20 * 60 },
+      { id: 4, name: "화면 공유 · 피드백 · 다음 주 예고", sub: "수강생 2명 칭찬&조언 · 2주차 정사각형 패턴 안내", duration: 10 * 60 }
+    ];
+
+    let currentStepIdx = 0;
+    let stepTimeRemaining = STEPS[0].duration;
+    let isRunning = false;
+    let timerInterval = null;
+
+    // Load initial state if saved
+    try {
+      const savedStep = localStorage.getItem("otw_timer_step");
+      if (savedStep !== null) {
+        currentStepIdx = parseInt(savedStep, 10);
+        stepTimeRemaining = STEPS[currentStepIdx].duration;
+      }
+    } catch(e) {}
+
+    function renderSteps() {
+      const list = document.getElementById("stepsList");
+      list.innerHTML = "";
+      STEPS.forEach((step, idx) => {
+        const row = document.createElement("div");
+        row.className = "step-row" + (idx === currentStepIdx ? " active" : "") + (idx < currentStepIdx ? " completed" : "");
+        row.onclick = () => jumpToStep(idx);
+
+        const checkText = idx < currentStepIdx ? "✓" : (idx + 1);
+        const mins = Math.floor(step.duration / 60);
+
+        row.innerHTML = `
+          <div class="step-check">${checkText}</div>
+          <div class="step-info">
+            <div class="step-name">${step.name}</div>
+            <div class="step-sub">${step.sub}</div>
+          </div>
+          <div class="step-duration">${mins}분</div>
+        `;
+        list.appendChild(row);
+      });
+
+      // Update hero
+      const curr = STEPS[currentStepIdx];
+      document.getElementById("stageTag").innerText = `STEP ${currentStepIdx + 1} / ${STEPS.length} · ${Math.floor(curr.duration / 60)}분`;
+      document.getElementById("stageName").innerText = curr.name;
+      updateDisplay();
+    }
+
+    function formatTime(sec) {
+      const m = Math.floor(sec / 60);
+      const s = sec % 60;
+      return `${String(m).padStart(2, '0')}:${String(s).padStart(2, '0')}`;
+    }
+
+    function updateDisplay() {
+      document.getElementById("timeRemaining").innerText = formatTime(stepTimeRemaining);
+      
+      const curr = STEPS[currentStepIdx];
+      const pct = ((curr.duration - stepTimeRemaining) / curr.duration) * 100;
+      document.getElementById("progressBar").style.width = pct + "%";
+
+      // Calculate total remaining
+      let totalRem = stepTimeRemaining;
+      for (let i = currentStepIdx + 1; i < STEPS.length; i++) {
+        totalRem += STEPS[i].duration;
+      }
+      document.getElementById("totalRemaining").innerText = formatTime(totalRem);
+    }
+
+    function toggleTimer() {
+      if (isRunning) {
+        pauseTimer();
+      } else {
+        startTimer();
+      }
+    }
+
+    function startTimer() {
+      isRunning = true;
+      document.getElementById("playIcon").innerText = "❚❚";
+      document.getElementById("playText").innerText = "일시정지";
+      document.getElementById("btnPlay").style.background = "#4A3527";
+
+      timerInterval = setInterval(() => {
+        if (stepTimeRemaining > 0) {
+          stepTimeRemaining--;
+          updateDisplay();
+        } else {
+          // Step completed!
+          if (currentStepIdx < STEPS.length - 1) {
+            nextStep();
+          } else {
+            pauseTimer();
+            // Done banner
+            document.getElementById("stageDesc").innerText = "🎉 90분 수업 완료!";
+          }
+        }
+      }, 1000);
+    }
+
+    function pauseTimer() {
+      isRunning = false;
+      clearInterval(timerInterval);
+      document.getElementById("playIcon").innerText = "▶";
+      document.getElementById("playText").innerText = "계속";
+      document.getElementById("btnPlay").style.background = "#2B2A27";
+    }
+
+    function nextStep() {
+      if (currentStepIdx < STEPS.length - 1) {
+        currentStepIdx++;
+        stepTimeRemaining = STEPS[currentStepIdx].duration;
+        saveState();
+        renderSteps();
+      }
+    }
+
+    function prevStep() {
+      if (currentStepIdx > 0) {
+        currentStepIdx--;
+        stepTimeRemaining = STEPS[currentStepIdx].duration;
+        saveState();
+        renderSteps();
+      }
+    }
+
+    function jumpToStep(idx) {
+      currentStepIdx = idx;
+      stepTimeRemaining = STEPS[currentStepIdx].duration;
+      saveState();
+      renderSteps();
+    }
+
+    function resetAll() {
+      pauseTimer();
+      currentStepIdx = 0;
+      stepTimeRemaining = STEPS[0].duration;
+      saveState();
+      renderSteps();
+    }
+
+    function saveState() {
+      try {
+        localStorage.setItem("otw_timer_step", currentStepIdx.toString());
+      } catch(e) {}
+    }
+
+    // Init
+    renderSteps();
+  </script>
+</body>
+</html>
