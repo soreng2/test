@@ -1,0 +1,8 @@
+<!doctype html><html><head><meta charset="utf-8"><title>viewport check</title>
+<style>html,body{margin:0;padding:0;background:#ddd}iframe{border:0;display:block;background:#fff}</style></head>
+<body><iframe id="f"></iframe>
+<script>
+var q=new URLSearchParams(location.search);
+var w=parseInt(q.get('w')||'390',10), h=parseInt(q.get('h')||'900',10);
+var f=document.getElementById('f');f.width=w;f.height=h;f.src='../subscribe.html?vh=1#join';
+</script></body></html>
