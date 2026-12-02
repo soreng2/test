@@ -1098,9 +1098,62 @@ details p{padding:0 24px 20px 0;font-size:13.5px;line-height:1.7;color:var(--ink
 .member-cta .join-first{margin:0}
 .member-cta #payFallback .wl{margin-bottom:0}
 
+/* ---------- 회원 유형 선택 — 한 가입 창 안의 두 탭 ----------
+   라디오 두 개(#mt-beta / #mt-regular)로 CSS 만으로 pane 이 바뀝니다.
+   JavaScript 는 안내 표만 같이 바꿔 줍니다. */
+.mt-in{position:absolute;left:-9999px;width:1px;height:1px;margin:0}
+.mtype .mt-label{grid-column:1/-1;margin:0;padding:12px 13px 0}
+.mtype{display:grid;grid-template-columns:1fr 1fr;border:1px solid var(--line);background:#fff}
+.mtype__o{
+  display:flex;flex-direction:column;gap:5px;cursor:pointer;
+  padding:12px 13px;min-width:0;
+}
+.mtype__o+.mtype__o{border-left:1px solid var(--line)}
+.mtype__o:hover{background:var(--fill)}
+.mtype__k{
+  font-family:var(--mono);font-size:9.5px;letter-spacing:.13em;text-transform:uppercase;
+  color:var(--ink-3);line-height:1.4;
+}
+#lang-ko:checked~.page .mtype__k{
+  font-family:var(--kr-sans);text-transform:none;letter-spacing:.02em;font-size:11px;
+}
+.mtype__t{font-size:12.5px;line-height:1.5;color:var(--ink-2)}
+#lang-ko:checked~.page .mtype__t{font-family:var(--kr-text);font-size:12.3px;line-height:1.65;letter-spacing:-.01em}
+#mt-beta:checked~.mtype .mtype__o[for="mt-beta"],
+#mt-regular:checked~.mtype .mtype__o[for="mt-regular"]{background:var(--ink);color:#fff}
+#mt-beta:checked~.mtype .mtype__o[for="mt-beta"] .mtype__k,
+#mt-regular:checked~.mtype .mtype__o[for="mt-regular"] .mtype__k{color:rgba(255,255,255,.72)}
+#mt-beta:checked~.mtype .mtype__o[for="mt-beta"] .mtype__t,
+#mt-regular:checked~.mtype .mtype__o[for="mt-regular"] .mtype__t{color:#fff}
+#mt-beta:focus-visible~.mtype .mtype__o[for="mt-beta"],
+#mt-regular:focus-visible~.mtype .mtype__o[for="mt-regular"]{outline:2px solid var(--accent);outline-offset:-4px}
+
+.pane{display:flex;flex-direction:column;gap:clamp(12px,1.6vw,16px)}
+.pane .label{margin:0}
+.pane--regular{display:none}
+#mt-regular:checked~.pane--regular{display:flex}
+#mt-regular:checked~.pane--beta{display:none}
+
+/* 정회원 값 — 월 $13 정기 / 단회 $15 */
+.plan2{border-top:1px solid var(--line);border-bottom:1px solid var(--line);padding:clamp(14px,2vw,20px) 0;display:flex;flex-direction:column;gap:7px}
+.plan2__p{display:flex;align-items:baseline;gap:12px;flex-wrap:wrap}
+.plan2__num{font-family:var(--serif);font-size:clamp(40px,4.8vw,56px);line-height:.95;letter-spacing:-.02em}
+.plan2__num em{font-family:var(--mono);font-style:normal;font-size:11px;letter-spacing:.12em;text-transform:uppercase;margin-left:4px}
+#lang-ko:checked~.page .plan2__num em{font-family:var(--kr-sans);text-transform:none;letter-spacing:.02em;font-size:12px}
+.plan2__alt{font-size:13.5px;line-height:1.5;color:var(--ink)}
+#lang-ko:checked~.page .plan2__alt{font-family:var(--kr-text);font-size:13px;letter-spacing:-.01em}
+.plan2__sub{font-size:12.5px;line-height:1.7;color:var(--ink-3)}
+#lang-ko:checked~.page .plan2__sub{font-family:var(--kr-text);font-size:12.3px;line-height:1.85;letter-spacing:-.01em}
+.plist{list-style:none;margin:0;padding:0;display:flex;flex-direction:column;gap:8px}
+.plist li{display:flex;gap:10px;font-size:12.6px;line-height:1.6;color:var(--ink-2)}
+.plist li::before{content:"—";color:var(--ink-3);flex:0 0 auto}
+#lang-ko:checked~.page .plist li{font-family:var(--kr-text);font-size:12.3px;line-height:1.75;letter-spacing:-.01em}
+
 @media (max-width:560px){
   .bf__pair{grid-template-columns:1fr}
   .track__t{max-width:none}
+  .mtype{grid-template-columns:1fr}
+  .mtype__o+.mtype__o{border-left:0;border-top:1px solid var(--line)}
 }
 
 /* 고정 헤더 아래로 앵커가 들어가지 않게 — 첫 화면 CTA 가 #join 으로 바로 내려옵니다 */

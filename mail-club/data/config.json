@@ -5,11 +5,13 @@
     "form_action": "https://docs.google.com/forms/d/e/1FAIpQLSezUs5IN7CyT6WUZx-bBZwUJDUM44aJ7gfBES_S__VlSJyEnw/formResponse",
     "iframe_name": "otwBetaSink"
   },
-  "payhip_url": "",
   "paypal_url": "",
+  "paypal_single_url": "",
+  "payhip_url": "",
   "review_webhook_url": "",
   "email": "mon.mut.friends@gmail.com",
   "instagram": "other.than.works",
-  "price_monthly_usd": 15,
+  "price_monthly_usd": 13,
+  "price_single_usd": 15,
   "price_archive_usd": 20
 }
