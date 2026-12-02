@@ -254,9 +254,15 @@ ChatGPT·Claude 감사를 합쳐 반영한 판입니다. **디자인 규칙(흰 
 | **정회원** (월 US$13 정기 · 단회 $15, 신청 가능) | 결제 버튼 2개(`#payRow`) | Gumroad — 월 $13 Membership / 단회 $15 |
 
 - **구글폼 화면은 방문자에게 보이지 않습니다.** `#betaForm` 은 숨은 iframe(`#otwBetaSink`)을 `target` 으로 POST 하고, 보내면 페이지 안에서 완료 카드(`#betaOk`)로 바뀝니다. `entry.<id>` 와 라디오 `value` 는 `handoffs/💌-신년카드-베타-테스트-구글폼-생성/work/entry_map.json` 과 글자까지 같아야 합니다(폼에서 선택지 문구를 고치면 HTML 도 같이).
-- **모드 전환은 `data/config.json` 한 곳에서**: `"mode": "beta"` (지금) / `"waitlist"` (시범 발송 마감 → 신청 폼을 감추고 `#betaClosed` 안내). `"beta": { "spots": 50, "form_action": "...", "iframe_name": "otwBetaSink" }` 로 폼 주소도 바꿀 수 있습니다. `gumroad_url`·`gumroad_single_url`·`paypal_url`·`payhip_url` 중 하나라도 채워지면 정회원 카드에 결제 버튼이 나오고 오픈 알림은 숨습니다.
+- **자동 마감(2026-12-02 추가)은 `data/config.json` 두 값으로**:
+  - `"beta_deadline": "2026-12-25T23:59:59+09:00"` — 이 시각이 지나면 방문자 브라우저가 스스로 마감으로 판단합니다(서버·스케줄러 필요 없음).
+  - `"beta_closed": false` — **50자리가 다 차면 `true` 로** 바꿉니다. `/admin` → **설정** 탭의 “신년 레터 시범(테스트 멤버 무료) 접수 마감” 체크박스로 한 번에 바꿀 수 있고, 깃허브에서 `config.json` 을 직접 고쳐도 됩니다.
+  둘 중 하나라도 참이면 `assets/issues.js` 의 `betaClosed()` 가 마감으로 보고, 상단 CTA(`data-beta-cta`)를 `Subscribe / 구독하기` 로 바꾸며(`applyBetaCta()`), `subscribe.html` 은 테스트 멤버 탭·신청서·시범 안내 표·시범 FAQ 를 내리고 **정회원 결제 칸만** 남깁니다(머리글도 정회원 안내로 바뀜).
+  설정을 못 읽거나 날짜가 깨져 있으면 **마감이 아닌 것**으로 봅니다 — 무료 신청 창이 그대로 보이는 쪽이 안전합니다.
+  ⚠️ 별도 서버가 없으므로 **50명 도달을 세어 주는 자동화는 아직 없습니다.** 50번째 신청이 들어오면 관리자 설정 탭에서 체크 한 번, 그게 마감입니다. 날짜(12/25)는 체크를 잊어도 알아서 닫힙니다.
+- **예전 방식의 모드 전환도 그대로**: `"mode": "beta"` (지금) / `"waitlist"` (시범 발송을 손수 닫고 `#betaClosed` 안내 한 줄을 남김). `"beta": { "spots": 50, "form_action": "...", "iframe_name": "otwBetaSink" }` 로 폼 주소도 바꿀 수 있습니다. `gumroad_url`·`gumroad_single_url`·`paypal_url`·`payhip_url` 중 하나라도 채워지면 정회원 카드에 결제 버튼이 나오고 오픈 알림은 숨습니다.
 - 배송 지역 라디오를 바꾸면 주소 칸 이름·안내·예시가 국내(도로명+우편번호) / 해외(영문 주소)로 바뀝니다.
-- 상단·히어로 CTA(`data-waitlist-cta`)는 6페이지 모두 베타 문구로 적혀 있고, `mode` 가 `waitlist` 로 돌아가면 `assets/issues.js` 가 오픈 알림 문구로 되돌립니다.
+- 상단·히어로 CTA 는 6페이지 모두 베타 문구로 적혀 있고, `mode` 가 `waitlist` 로 돌아가면 `assets/issues.js` 가 오픈 알림 문구로 되돌립니다(`data-waitlist-cta`). 마감(`beta_closed`·`beta_deadline`)이면 `data-beta-cta` 쪽이 `Subscribe / 구독하기` 로 바꿉니다.
 - 가짜 잔여 인원 카운터는 넣지 않았습니다. "50" 은 정원 표시일 뿐, 실시간 숫자가 아닙니다.
 
 - **CSS 캐시**: 모든 페이지가 `assets/style.css?v=11` 로 부릅니다. `style.css` 를 고치면 이 숫자(`v=11`)를 올려 주세요 — GitHub Pages 가 10분 캐시를 주기 때문에, 안 올리면 방문자가 옛 스타일을 봅니다.

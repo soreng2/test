@@ -72,7 +72,7 @@
         <label class="lang__btn lang__en" for="lang-en">EN</label>
         <label class="lang__btn lang__ko" for="lang-ko">KR</label>
       </div>
-      <a class="btn btn--sm hdr__cta" href="#join"><span class="t-en">Free beta</span><span class="t-ko">무료 신청</span></a>
+      <a class="btn btn--sm hdr__cta" href="#join" data-beta-cta data-beta-closed-en="Subscribe" data-beta-closed-ko="구독하기"><span class="t-en">Free beta</span><span class="t-ko">무료 신청</span></a>
     </div>
   </div>
 </header>
@@ -81,12 +81,12 @@
 
   <section class="phead">
     <div class="wrap">
-      <p class="label"><span class="t-en">2027 New Year letter · beta</span><span class="t-ko">2027 신년 레터 · 시범 발송</span></p>
+      <p class="label"><span class="t-en" id="phLabelEn">2027 New Year letter · beta</span><span class="t-ko" id="phLabelKo">2027 신년 레터 · 시범 발송</span></p>
       <h1 class="h1">
-        <span class="t-en">One free New Year letter.</span><span class="t-ko">신년 레터 한 통, 무료로.</span>
+        <span class="t-en" id="phTitleEn">One free New Year letter.</span><span class="t-ko" id="phTitleKo">신년 레터 한 통, 무료로.</span>
       </h1>
       <p class="lead">
-        <span class="t-en">To the first fifty applicants we post a 2027 New Year card and a short letter — free, postage included, in Korea or anywhere in the world.</span><span class="t-ko">선착순 50명에게 2027년 신년 카드와 짧은 편지를 우편으로 보내드려요. 배송비 없이, 국내든 해외든.</span>
+        <span class="t-en" id="phLeadEn">To the first fifty applicants we post a 2027 New Year card and a short letter — free, postage included, in Korea or anywhere in the world.</span><span class="t-ko" id="phLeadKo">선착순 50명에게 2027년 신년 카드와 짧은 편지를 우편으로 보내드려요. 배송비 없이, 국내든 해외든.</span>
       </p>
     </div>
   </section>
@@ -107,12 +107,12 @@
                  alt="An open sky-blue Other than Works envelope holding an art print, a sticker sheet, a folded note and a blank sheet of drawing paper, the drawings softly blurred"
                  data-alt-ko="아트 프린트와 스티커 시트, 접힌 노트, 빈 드로잉 종이가 담긴 아더댄웍스 하늘색 봉투. 그림 부분은 부드럽게 가려져 있어요">
             <figcaption class="buy__cap">
-              <span class="t-en">A New Year card, a short letter on paper, and one blank sheet to draw on — sealed in our own sky-blue envelope.</span><span class="t-ko">신년 카드 한 장과 짧은 편지, 그리고 직접 그려 볼 빈 종이 한 장을 하늘색 봉투에 담아 보내요.</span>
+              <span class="t-en" id="capEn">A New Year card, a short letter on paper, and one blank sheet to draw on — sealed in our own sky-blue envelope.</span><span class="t-ko" id="capKo">신년 카드 한 장과 짧은 편지, 그리고 직접 그려 볼 빈 종이 한 장을 하늘색 봉투에 담아 보내요.</span>
             </figcaption>
           </figure>
           <div class="buy__ph">
             <p class="buy__ph-t"><span class="t-en">What comes in the envelope.</span><span class="t-ko">봉투에 담기는 것.</span></p>
-            <p class="card__d"><span class="t-en">2026 has been the year the drawings finally left the screen, so the first thing to post is a New Year card: one drawing, printed small, with a short letter behind it. Something to keep on a desk in January.</span><span class="t-ko">화면 안에만 있던 그림을 종이로 꺼내는 해예요. 그래서 첫 우편은 신년 카드로 시작해요. 작게 인쇄한 그림 한 장과, 그 뒤에 적은 짧은 편지. 1월의 책상 한쪽에 두고 보시라고요.</span></p>
+            <p class="card__d"><span class="t-en" id="envDescEn">2026 has been the year the drawings finally left the screen, so the first thing to post is a New Year card: one drawing, printed small, with a short letter behind it. Something to keep on a desk in January.</span><span class="t-ko" id="envDescKo">화면 안에만 있던 그림을 종이로 꺼내는 해예요. 그래서 첫 우편은 신년 카드로 시작해요. 작게 인쇄한 그림 한 장과, 그 뒤에 적은 짧은 편지. 1월의 책상 한쪽에 두고 보시라고요.</span></p>
           </div>
         </div>
 
@@ -317,19 +317,19 @@
         <h2 class="h2"><span class="t-en">A few things, briefly.</span><span class="t-ko">짧게, 몇 가지만.</span></h2>
       </div>
       <div class="faq__list">
-        <details>
+        <details data-faq-beta>
           <summary><span class="t-en">What is this New Year beta, and is it really free?</span><span class="t-ko">신년 레터 시범 발송이 뭔가요? 정말 무료인가요?</span></summary>
           <p><span class="t-en">Before the monthly club opens, we post a 2027 New Year card and a short letter to the first fifty people who apply — free, postage paid by the studio, in Korea or overseas. Nothing is charged.</span><span class="t-ko">정회원 구독을 열기 전에, 신청하신 선착순 50명에게 2027년 신년 카드와 짧은 편지를 보내드려요. 참가비도 배송비도 받지 않고, 해외도 같아요.</span></p>
         </details>
-        <details>
+        <details data-faq-beta>
           <summary><span class="t-en">What happens when the fifty spots fill up?</span><span class="t-ko">50명이 다 차면 어떻게 되나요?</span></summary>
           <p><span class="t-en">Applications after the fiftieth are kept in order, and if a spot opens or a few extra envelopes fit in the studio run, we write to you first. Either way you will hear from us — nobody is left wondering.</span><span class="t-ko">50명이 넘는 신청은 순서대로 받아 두고, 자리가 나거나 봉투를 조금 더 만들 수 있으면 먼저 연락드려요. 어느 쪽이든 꼭 알려드릴게요.</span></p>
         </details>
-        <details>
+        <details data-faq-beta>
           <summary><span class="t-en">Does the free beta make me a subscribing member?</span><span class="t-ko">무료로 신청하면 정회원이 되나요?</span></summary>
           <p><span class="t-en" id="faqRegEn">No. The beta is a one-off posting. The monthly club is $13 a month, or $15 for a single letter, and opens shortly — leave your email in the open-notice box and you will hear first.</span><span class="t-ko" id="faqRegKo">아니요, 시범 발송은 한 번짜리예요. 정회원은 월 $13 정기 구독이나 단회 $15이고 곧 열어요. 오픈 알림 칸에 이메일을 남겨 주시면 가장 먼저 알려드릴게요.</span></p>
         </details>
-        <details>
+        <details data-faq-beta>
           <summary><span class="t-en">Is postage really included?</span><span class="t-ko">배송비가 정말 포함인가요?</span></summary>
           <p><span class="t-en">Yes — there is no charge at all for the New Year beta. The monthly club's $13, or the single $15, covers the letter and air mail anywhere in the world. Customs or import duty charged by your own country, if any, is not included.</span><span class="t-ko">네, 신년 레터 시범은 아예 받는 돈이 없어요. 정회원은 월 $13, 단회 $15에 편지와 전 세계 항공 우편비가 모두 포함되고, 받는 나라에서 매기는 관세나 부가세는 별도예요.</span></p>
         </details>
@@ -455,6 +455,40 @@ function langMeta(lang) {
   var betaOk = document.getElementById('betaOk');
   var betaClosed = document.getElementById('betaClosed');
 
+  /* 마감된 뒤의 머리글 — 무료 신년 레터 대신 정회원 안내로 바꿉니다.
+     제목·설명(검색· 공유 미리보기)도 같이 맞춥니다. */
+  function closedHead() {
+    function txt(id, v) { var n = document.getElementById(id); if (n) { n.textContent = v; } }
+    txt('phLabelEn', 'Monthly letter · regular member');
+    txt('phLabelKo', '매달 오는 편지 · 정회원');
+    txt('phTitleEn', 'One illustrated letter, every month.');
+    txt('phTitleKo', '매달, 그림 편지 한 통.');
+    txt('phLeadEn', 'An A5 art print, a folded note and a blank sheet of drawing paper, posted on the 26th — postage included, anywhere in the world. $13 a month, or $15 for a single letter.');
+    txt('phLeadKo', 'A5 아트 프린트와 접힌 노트, 빈 드로잉 종이를 담아 매달 26일에 보내요. 배송비는 전 세계 포함, 월 $13 또는 단회 $15예요.');
+    txt('capEn', 'An A5 art print, a folded note and a blank sheet of drawing paper — sealed in our own sky-blue envelope.');
+    txt('capKo', 'A5 아트 프린트와 접힌 노트, 빈 드로잉 종이를 하늘색 봉투에 담아 보내요.');
+    txt('envDescEn', 'Each month one new drawing, printed small, with a short letter behind it and a blank sheet for you to draw on. Something to keep on a desk.');
+    txt('envDescKo', '매달 새 그림 한 장을 작게 인쇄하고, 짧은 편지와 직접 그려 볼 빈 종이를 함께 보내요. 책상 한쪽에 두고 보시라고요.');
+    var isKo = !!(document.getElementById('lang-ko') && document.getElementById('lang-ko').checked);
+    var t = document.getElementById('docTitle');
+    if (t) {
+      t.setAttribute('data-en', 'Subscribe — the monthly letter — Other than Works Mail Club');
+      t.setAttribute('data-ko', '구독 — 매달 오는 그림 편지 — 아더댄웍스 메일 클럽');
+      t.textContent = isKo ? t.getAttribute('data-ko') : t.getAttribute('data-en');
+    }
+    var d = document.getElementById('docDesc');
+    if (d) {
+      var en = 'One illustrated letter every month — an A5 art print, a folded note and a blank sheet of drawing paper, posted on the 26th, postage included. $13 a month, or $15 for a single letter.';
+      var ko = '매달 그림 편지 한 통 — A5 아트 프린트와 접힌 노트, 빈 드로잉 종이를 26일에 보내요. 배송비 포함, 월 $13 또는 단회 $15.';
+      d.setAttribute('data-en', en);
+      d.setAttribute('data-ko', ko);
+      d.setAttribute('content', isKo ? ko : en);
+    }
+    /* 시범 안내만 있던 질문 네 개는 내립니다(주소·해지·드로잉 질문은 그대로). */
+    var faq = document.querySelectorAll('details[data-faq-beta]');
+    for (var i = 0; i < faq.length; i++) { faq[i].hidden = true; }
+  }
+
   loadCfg().then(function (cfg) {
     var beta = cfg.beta || {};
     /* 테스트 멤버 — 주소·폼 주소는 설정에서 바꿀 수 있게 (HTML 은 지금 값 그대로) */
@@ -500,13 +534,36 @@ function langMeta(lang) {
       }
     }
 
-    /* 마감 — 신청서를 내리고 안내로 바꿉니다. 이때는 정회원 탭을 먼저 보여 줍니다. */
-    if (betaForm && (cfg.mode || 'beta') !== 'beta') {
+    /* 마감 — 신청서를 내립니다. 정회원 탭을 먼저 보여 줍니다.
+       두 가지 경우입니다.
+         · mode 가 beta 가 아님 — 예전 방식의 손수 마감(안내 한 줄 남김)
+         · beta_closed=true  — 50자리가 찼을 때(관리자 설정 탭에서 켬)
+         · beta_deadline(2026-12-25 23:59:59 서울)이 지남 — 날짜로 자동 마감
+       마감이면 테스트 멤버 탭·신청서·시범 안내 표·시범 FAQ 를 모두 내려
+       화면에는 정회원 결제 칸만 남깁니다. */
+    var closedByMode = (cfg.mode || 'beta') !== 'beta';
+    var closedByBeta = !closedByMode && !!(window.OTWMC && OTWMC.betaClosed) && OTWMC.betaClosed(cfg);
+    if (betaForm && closedByMode) {
+      /* 예전 방식 — 신청서만 내리고 신청 칸 안에 안내 한 줄을 남깁니다. */
       betaForm.hidden = true;
       if (betaOk) { betaOk.hidden = true; }
       if (betaClosed) { betaClosed.hidden = false; }
       if (mtRegular) { mtRegular.checked = true; }
       syncRows();
+    } else if (betaForm && closedByBeta) {
+      /* 자동 마감 — 테스트 멤버 탭을 아예 없애고 정회원 칸만 남깁니다. */
+      var betaRadio = document.getElementById('mt-beta');
+      var betaOpt = document.querySelector('.mtype__o[for="mt-beta"]');
+      var mtypeBox = document.querySelector('.buy__pay .mtype');
+      if (betaRadio) { betaRadio.checked = false; betaRadio.disabled = true; betaRadio.hidden = true; }
+      if (betaOpt) { betaOpt.hidden = true; }
+      if (mtypeBox) { mtypeBox.hidden = true; }
+      betaForm.hidden = true;
+      if (betaOk) { betaOk.hidden = true; }
+      if (betaClosed) { betaClosed.hidden = true; }
+      if (mtRegular) { mtRegular.checked = true; }
+      syncRows();
+      closedHead();
     }
   });
 

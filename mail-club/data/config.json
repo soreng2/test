@@ -5,6 +5,8 @@
     "form_action": "https://docs.google.com/forms/d/e/1FAIpQLSezUs5IN7CyT6WUZx-bBZwUJDUM44aJ7gfBES_S__VlSJyEnw/formResponse",
     "iframe_name": "otwBetaSink"
   },
+  "beta_deadline": "2026-12-25T23:59:59+09:00",
+  "beta_closed": false,
   "gumroad_url": "https://otherthanworks.gumroad.com/l/mail-club-monthly",
   "gumroad_single_url": "https://otherthanworks.gumroad.com/l/mail-club-single",
   "paypal_url": "",

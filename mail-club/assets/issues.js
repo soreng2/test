@@ -247,6 +247,49 @@
     } catch (e) { /* no fetch — the button keeps the wording in the page */ }
   }
 
+  /* ------------------------------------------------------------------
+     신년 레터 시범(테스트 멤버 무료 신청) 접수 마감.
+
+     마감은 둘 중 먼저 오는 쪽입니다. 소형 님 기준 그대로입니다.
+       · 50자리가 차면 — data/config.json 의 beta_closed 를 true 로
+         (관리자 설정 탭에서 한 번 누르면 됩니다)
+       · 2026-12-25 23:59:59(서울)이 지나면 — beta_deadline
+
+     마감이면 페이지 위쪽 버튼은 '구독하기'(정회원)로 바뀌고,
+     subscribe.html 은 테스트 멤버 탭과 신청서를 내리고 정회원을 먼저 엽니다.
+
+     설정을 못 읽으면(파일 없음·옛 설정) 마감이 아닌 것으로 봅니다 —
+     지금처럼 무료 신청 창이 그대로 보이는 쪽이 방문자에게 덜 놀랍습니다.
+  ------------------------------------------------------------------ */
+  function betaClosed(cfg, now) {
+    cfg = cfg || {};
+    if (cfg.beta_closed === true) { return true; }
+    var t = Date.parse(String(cfg.beta_deadline || ''));
+    if (isNaN(t)) { return false; }
+    return (typeof now === 'number' ? now : Date.now()) > t;
+  }
+
+  /* data-beta-cta 가 적힌 버튼만 문구를 바꿉니다. */
+  function applyBetaCta() {
+    var nodes = document.querySelectorAll('[data-beta-cta]');
+    if (!nodes.length) { return; }
+    try {
+      fetch('data/config.json', { cache: 'no-store' }).then(function (r) {
+        return r.ok ? r.json() : {};
+      }).then(function (cfg) {
+        if (!betaClosed(cfg)) { return; }
+        for (var i = 0; i < nodes.length; i++) {
+          var n = nodes[i];
+          var en = n.querySelector('.t-en'), ko = n.querySelector('.t-ko');
+          if (en) { en.textContent = n.getAttribute('data-beta-closed-en') || 'Subscribe'; }
+          if (ko) { ko.textContent = n.getAttribute('data-beta-closed-ko') || '구독하기'; }
+          var h = n.getAttribute('href');
+          if (h && h.charAt(0) !== '#') { n.setAttribute('href', 'subscribe.html#join'); }
+        }
+      }).catch(function () {});
+    } catch (e) { /* no fetch — the button keeps the wording in the page */ }
+  }
+
   /* 사진 설명(alt) — 화면 언어를 따라간다. data-alt-ko 가 적힌 사진만
      대상이고, JavaScript 가 없으면 페이지에 적힌 alt 그대로 남는다. */
   function applyLangAlt() {
@@ -264,10 +307,11 @@
   }
 
   if (document.readyState === 'loading') {
-    document.addEventListener('DOMContentLoaded', function () { revealReviews(); applyWaitlistCta(); applyLangAlt(); });
+    document.addEventListener('DOMContentLoaded', function () { revealReviews(); applyWaitlistCta(); applyBetaCta(); applyLangAlt(); });
   } else {
     revealReviews();
     applyWaitlistCta();
+    applyBetaCta();
     applyLangAlt();
   }
   document.addEventListener('change', function (e) {
@@ -292,6 +336,8 @@
     itemsPaired: itemsPaired,
     find: find,
     issueHref: issueHref,
+    betaClosed: betaClosed,
+    applyBetaCta: applyBetaCta,
     revealReviews: revealReviews,
     applyLangAlt: applyLangAlt
   };
