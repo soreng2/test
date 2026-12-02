@@ -94,9 +94,11 @@
   <!-- ============ 신청 창 — 이 페이지에 하나뿐인 가입 창 ============
        위의 두 라디오(mt-beta / mt-regular)로 같은 창 안의 내용만 바뀝니다.
        지금(mode: beta)은 테스트 멤버 신청서가 기본, 정회원을 고르면 값과 결제 자리.
-       gumroad_url · gumroad_single_url · paypal_url · paypal_single_url · payhip_url 중
-       채워진 것이 있으면 그 자리에 결제 버튼이 바로 나갑니다(모두 빈 동안에는 '준비 중'
-       안내 + 오픈 알림 한 줄). -->
+       머리글(제목·소개·봉투 설명)도 고른 쪽에 맞춰 같이 바뀝니다.
+       patreon_url · gumroad_url · gumroad_single_url · paypal_url · paypal_single_url ·
+       payhip_url 중 채워진 것이 있으면 그 자리에 결제 버튼이 바로 나갑니다(모두 빈
+       동안에는 '준비 중' 안내 + 오픈 알림 한 줄). 지금은 patreon_url 하나만 채워 두어
+       정기(월 $13)만 결제 버튼이 나가고, 단회($15)는 '아직 준비 중' 한 줄로 남습니다. -->
   <section class="sec sec--tight" id="join">
     <div class="wrap">
 
@@ -156,14 +158,14 @@
               </div>
 
               <div class="field">
-                <label class="field__l" for="bMail"><span class="t-en">Email (optional)</span><span class="t-ko">이메일 (선택)</span></label>
-                <input id="bMail" name="entry.527542628" type="email" autocomplete="email" spellcheck="false" inputmode="email" placeholder="you@example.com">
-                <p class="field__h"><span class="t-en">Leave one and the posting notice comes by email too.</span><span class="t-ko">적어 주시면 발송 안내를 메일로도 보내드려요.</span></p>
+                <label class="field__l bf__req" for="bMail"><span class="t-en">Email</span><span class="t-ko">이메일</span></label>
+                <input id="bMail" name="entry.527542628" type="email" autocomplete="email" spellcheck="false" inputmode="email" placeholder="you@example.com" required aria-describedby="bMailH">
+                <p class="field__h" id="bMailH"><span class="t-en">The posting date and anything about your envelope come here.</span><span class="t-ko">발송일과 봉투에 대한 안내를 이 메일로 보내드려요.</span></p>
               </div>
 
               <fieldset class="bf__set">
                 <legend class="field__l bf__req"><span class="t-en">Where we post it</span><span class="t-ko">배송 지역</span></legend>
-                <label class="bf__opt"><input type="radio" name="entry.1302320677" value="국내 (Korea)" checked><span class="t-en">Korea</span><span class="t-ko">국내</span></label>
+                <label class="bf__opt"><input type="radio" name="entry.1302320677" value="국내 (Korea)"><span class="t-en">Korea</span><span class="t-ko">국내</span></label>
                 <label class="bf__opt"><input type="radio" name="entry.1302320677" value="해외 (International - JP/CA/AU etc.)"><span class="t-en">Outside Korea — Japan, Canada, Australia, anywhere</span><span class="t-ko">해외 — 일본·캐나다·호주 등 어디든</span></label>
               </fieldset>
 
@@ -186,8 +188,8 @@
               </div>
 
               <p class="notice notice--err bf__err" id="bErr" role="alert" hidden>
-                <span class="t-en" id="bErrEn">Please fill in your name, a way to reach you and the shipping address.</span>
-                <span class="t-ko" id="bErrKo">성함, 연락처, 받으실 주소를 적어 주세요.</span>
+                <span class="t-en" id="bErrEn">Please fill in your name, a way to reach you, your email and the shipping address.</span>
+                <span class="t-ko" id="bErrKo">성함, 연락처, 이메일, 받으실 주소를 적어 주세요.</span>
               </p>
 
               <div class="bf__foot">
@@ -240,6 +242,10 @@
             </ul>
 
             <div class="cta-row" id="payRow" hidden></div>
+            <!-- 단회($15)는 아직 열지 않았습니다 — 정기 링크만 있을 때 이 한 줄이 나갑니다. -->
+            <p class="pay-note" id="paySingleSoon" style="margin-top:12px;max-width:52ch" hidden>
+              <span class="t-en">A single letter — $15 — is still being prepared. For now only the monthly membership is open.</span><span class="t-ko">한 통만 받는 단회 결제($15)는 아직 준비 중이에요. 지금은 매달 오는 정기 멤버십만 신청할 수 있어요.</span>
+            </p>
             <p class="pay-note" id="payNote" style="margin-top:12px;max-width:52ch" hidden>
               <span class="t-en">Cancel before the 26th and the month is refunded; once a letter has been posted it is a real envelope in the mail and cannot be refunded.</span><span class="t-ko">매월 26일 발송 전에는 해지·취소되고 그달 금액은 환불돼요. 발송 뒤에는 실물 우편이라 환불이 어려워요.</span>
             </p>
@@ -299,7 +305,7 @@
         </div>
         <div class="row">
           <p class="row__k"><span class="t-en">The address</span><span class="t-ko">주소</span></p>
-          <p class="row__v"><span class="t-en">In Korea, a street address and postal code. Overseas, please write it in English with the country and postal code — that is what the post office reads. In the checkout, Korean addresses please type in Korean (한글) — it prints as you write it.</span><span class="t-ko">국내는 도로명 주소와 우편번호를, 해외는 영문 주소와 국가명·우편번호를 적어 주세요. 우체국에서 읽는 그대로예요. 결제(Gumroad) 창에서 주소를 여쭤보면 한국 배송지는 한글 주소로 적어 주세요.</span></p>
+          <p class="row__v"><span class="t-en">In Korea, a street address and postal code. Overseas, please write it in English with the country and postal code — that is what the post office reads. In the checkout, if the address is in Korea, type it in Korean (한글) — it prints as you write it.</span><span class="t-ko">국내는 도로명 주소와 우편번호를, 해외는 영문 주소와 국가명·우편번호를 적어 주세요. 우체국에서 읽는 그대로예요. 결제창에서 주소를 여쭤보면 한국 배송지는 한글 주소로 적어 주세요.</span></p>
         </div>
         <div class="row">
           <p class="row__k"><span class="t-en">What it costs</span><span class="t-ko">비용</span></p>
@@ -335,7 +341,7 @@
         </details>
         <details>
           <summary><span class="t-en">Can I change my address?</span><span class="t-ko">주소를 바꿀 수 있나요?</span></summary>
-          <p><span class="t-en">Yes — write to mon.mut.friends@gmail.com before the posting date and we will use the new address. At the Gumroad checkout, Korean addresses are best typed in Korean (한글).</span><span class="t-ko">네, 보내는 날 전에 mon.mut.friends@gmail.com 으로 알려주시면 새 주소로 보내드려요. 결제창에서는 한국 배송지를 한글 주소로 적어 주세요.</span></p>
+          <p><span class="t-en">Yes — write to mon.mut.friends@gmail.com before the posting date and we will use the new address. At the checkout, Korean addresses are best typed in Korean (한글).</span><span class="t-ko">네, 보내는 날 전에 mon.mut.friends@gmail.com 으로 알려주시면 새 주소로 보내드려요. 결제창에서는 한국 배송지를 한글 주소로 적어 주세요.</span></p>
         </details>
         <details>
           <summary><span class="t-en">Can I cancel, and is there a refund?</span><span class="t-ko">해지나 환불이 되나요?</span></summary>
@@ -382,15 +388,17 @@
 /* The EN | KR switch is pure CSS — nothing here is needed to read the page.
    What is left in this block:
      1. <title> and <meta description> follow the language.
-     2. The member-type radio (테스트 멤버 / 정회원) switches the guide table.
-        The two panes themselves switch with CSS alone; this only syncs the table.
+     2. The member-type radio (테스트 멤버 / 정회원) switches the guide table
+        and the page heading. The two panes themselves switch with CSS alone.
      3. data/config.json decides what the regular-member pane shows.
+          patreon_url         → 정기 구독(월 $13) 결제 버튼 · Patreon
           gumroad_url         → 정기 구독(월 $13) 결제 버튼 · Gumroad
           gumroad_single_url  → 단회($15) 결제 버튼 · Gumroad
           paypal_url         → 정기 구독(월 $13) 결제 버튼
           paypal_single_url  → 단회($15) 결제 버튼
           payhip_url         → 카드 결제 버튼
         하나라도 있으면 '준비 중' 안내와 오픈 알림 대신 결제 버튼이 나갑니다.
+        정기 링크만 있고 단회 링크가 없으면 단회 자리에 '아직 준비 중' 한 줄이 나갑니다.
         "mode": "waitlist" 이면 테스트 멤버 신청서를 내리고 마감 안내로 바꿉니다.
      4. 테스트 멤버 신청 — 숨은 iframe 으로 보내고, 페이지 안에서 완료 카드로 바꿉니다.
      5. 정회원 오픈 알림 — 이메일 한 줄.
@@ -420,7 +428,53 @@ function langMeta(lang) {
     return n;
   }
 
-  /* ---------- 회원 유형 — 안내 표만 같이 바꿉니다 ---------- */
+  /* ---------- 회원 유형 — 안내 표와 머리글을 같이 바꿉니다 ----------
+     정회원을 고르면 아래 안내 표만 바뀌고 위 제목이 '무료 신년 레터'로 남아 있으면
+     결제하러 온 사람이 자기 자리를 못 찾습니다. 그래서 페이지를 열었을 때의 문구를
+     그대로 기억해 두었다가, 정회원 쪽을 고르면 머리글도 정회원 안내로 바꾸고
+     테스트 멤버로 되돌리면 원래 문구로 되돌립니다. */
+  var headBeta = null;
+  function snapshotHead() {
+    headBeta = {};
+    var ids = ['phLabelEn', 'phLabelKo', 'phTitleEn', 'phTitleKo', 'phLeadEn', 'phLeadKo', 'capEn', 'capKo', 'envDescEn', 'envDescKo'];
+    for (var i = 0; i < ids.length; i++) {
+      var n = document.getElementById(ids[i]);
+      if (n) { headBeta[ids[i]] = n.textContent; }
+    }
+    var t = document.getElementById('docTitle');
+    if (t) { headBeta.docTitleEn = t.getAttribute('data-en'); headBeta.docTitleKo = t.getAttribute('data-ko'); }
+    var d = document.getElementById('docDesc');
+    if (d) { headBeta.docDescEn = d.getAttribute('data-en'); headBeta.docDescKo = d.getAttribute('data-ko'); }
+  }
+  function isKoUi() {
+    var ko = document.getElementById('lang-ko');
+    return !!(ko && ko.checked);
+  }
+  function restoreBetaHead() {
+    if (!headBeta) { return; }
+    for (var k in headBeta) {
+      if (!headBeta.hasOwnProperty(k)) { continue; }
+      if (k.indexOf('docTitle') === 0 || k.indexOf('docDesc') === 0) { continue; }
+      var n = document.getElementById(k);
+      if (n) { n.textContent = headBeta[k]; }
+    }
+    var t = document.getElementById('docTitle');
+    if (t) {
+      t.setAttribute('data-en', headBeta.docTitleEn || '');
+      t.setAttribute('data-ko', headBeta.docTitleKo || '');
+      t.textContent = isKoUi() ? (headBeta.docTitleKo || '') : (headBeta.docTitleEn || '');
+    }
+    var d = document.getElementById('docDesc');
+    if (d) {
+      d.setAttribute('data-en', headBeta.docDescEn || '');
+      d.setAttribute('data-ko', headBeta.docDescKo || '');
+      d.setAttribute('content', isKoUi() ? (headBeta.docDescKo || '') : (headBeta.docDescEn || ''));
+    }
+    /* 테스트 멤버 FAQ 는 다시 펼쳐 둡니다 */
+    var faq = document.querySelectorAll('details[data-faq-beta]');
+    for (var j = 0; j < faq.length; j++) { faq[j].hidden = false; }
+  }
+
   var betaRows = document.getElementById('betaRows');
   var paidRows = document.getElementById('paidRows');
   var mtRegular = document.getElementById('mt-regular');
@@ -428,7 +482,9 @@ function langMeta(lang) {
     var paid = !!(mtRegular && mtRegular.checked);
     if (betaRows) { betaRows.hidden = paid; }
     if (paidRows) { paidRows.hidden = !paid; }
+    if (paid) { regularHead(); } else { restoreBetaHead(); }
   }
+  snapshotHead();
   try {
     var mts = document.querySelectorAll('input[name="mtype"]');
     for (var mi = 0; mi < mts.length; mi++) {
@@ -455,9 +511,10 @@ function langMeta(lang) {
   var betaOk = document.getElementById('betaOk');
   var betaClosed = document.getElementById('betaClosed');
 
-  /* 마감된 뒤의 머리글 — 무료 신년 레터 대신 정회원 안내로 바꿉니다.
-     제목·설명(검색· 공유 미리보기)도 같이 맞춥니다. */
-  function closedHead() {
+  /* 정회원 머리글 — 테스트 멤버를 고를 때는 '무료 신년 레터', 정회원을 고르면
+     '매달 오는 편지'. 시범 발송이 마감된 뒤에도 같은 문구를 씁니다.
+     제목·설명(검색·공유 미리보기)도 같이 맞춥니다. */
+  function regularHead() {
     function txt(id, v) { var n = document.getElementById(id); if (n) { n.textContent = v; } }
     txt('phLabelEn', 'Monthly letter · regular member');
     txt('phLabelKo', '매달 오는 편지 · 정회원');
@@ -503,6 +560,7 @@ function langMeta(lang) {
     var made = 0;
     if (row) {
       var links = [
+        [cfg.patreon_url, 'btn btn--block', 'Subscribe — $13 / month · Patreon', '월 $13 정기구독 · Patreon'],
         [cfg.gumroad_url, 'btn btn--block', 'Subscribe — $13 / month · Gumroad', '월 $13 정기구독 · Gumroad'],
         [cfg.gumroad_single_url, 'btn btn--block btn--line', 'One letter — $15 · Gumroad', '이번 호만 $15 · Gumroad'],
         [cfg.paypal_url, 'btn btn--block', 'Subscribe — $13 / month · PayPal', '정기 구독 — 월 $13 · PayPal'],
@@ -521,6 +579,9 @@ function langMeta(lang) {
         var pn = document.getElementById('payNote');
         if (pn) { pn.hidden = false; }
         if (soon) { soon.hidden = true; }
+        /* 단회($15) 링크가 아직 없으면 그 자리에 '준비 중' 한 줄만 남깁니다 */
+        var singleSoon = document.getElementById('paySingleSoon');
+        if (singleSoon && !cfg.gumroad_single_url && !cfg.paypal_single_url) { singleSoon.hidden = false; }
         /* 결제 링크가 들어오면 '준비 중' 문구를 '신청 가능'으로 되돌립니다 */
         var rl = document.getElementById('regLabel');
         if (rl) {
@@ -563,7 +624,7 @@ function langMeta(lang) {
       if (betaClosed) { betaClosed.hidden = true; }
       if (mtRegular) { mtRegular.checked = true; }
       syncRows();
-      closedHead();
+      regularHead();
     }
   });
 
@@ -584,7 +645,7 @@ function langMeta(lang) {
 
       function regionValue() {
         for (var i = 0; i < regions.length; i++) { if (regions[i].checked) { return regions[i].value; } }
-        return '국내 (Korea)';
+        return '';
       }
       function isKo() {
         var ko = document.getElementById('lang-ko');
@@ -617,7 +678,7 @@ function langMeta(lang) {
         }
       }
       for (var ri = 0; ri < regions.length; ri++) {
-        regions[ri].addEventListener('change', syncAddr);
+        regions[ri].addEventListener('change', function () { if (errBox) { errBox.hidden = true; } syncAddr(); });
       }
       /* 언어를 바꾸면 주소 예시도 그 언어로 */
       document.addEventListener('change', function (e) {
@@ -643,10 +704,11 @@ function langMeta(lang) {
         mark(fName, false); mark(fContact, false); mark(addrEl, false); mark(fMail, false);
         if (!fName || !fName.value.trim()) { missing.push(fName); mark(fName, true); }
         if (!fContact || !fContact.value.trim()) { missing.push(fContact); mark(fContact, true); }
+        if (!fMail || !fMail.value.trim()) { missing.push(fMail); mark(fMail, true); }
         if (!addrEl || !addrEl.value.trim()) { missing.push(addrEl); mark(addrEl, true); }
         if (missing.length) {
-          showErr('Please fill in your name, a way to reach you and the shipping address.',
-            '성함, 연락처, 받으실 주소를 적어 주세요.');
+          showErr('Please fill in your name, a way to reach you, your email and the shipping address.',
+            '성함, 연락처, 이메일, 받으실 주소를 적어 주세요.');
           if (errBox) { errBox.hidden = false; }
           if (missing[0] && missing[0].focus) { try { missing[0].focus(); } catch (e1) {} }
           return;
@@ -663,6 +725,12 @@ function langMeta(lang) {
           showErr('Please choose one: a photo and a short review, or quietly.',
             '도착 후 후기 공유 여부를 하나 골라 주세요.');
           try { if (reviews[0]) { reviews[0].focus(); } } catch (e3) {}
+          return;
+        }
+        if (!regionValue()) {
+          showErr('Please choose where we post it — Korea, or outside Korea.',
+            '배송 지역을 골라 주세요 — 국내 또는 해외.');
+          try { if (regions[0]) { regions[0].focus(); } } catch (e6) {}
           return;
         }
         if (errBox) { errBox.hidden = true; }

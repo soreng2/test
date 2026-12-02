@@ -384,7 +384,7 @@ ol.guide code{font-family:var(--mono);font-size:11.5px;background:var(--fill);pa
   <section class="panel" id="pCfg" role="tabpanel" aria-labelledby="tabCfg" hidden>
     <div class="card">
       <p class="card__t">결제·후기 링크</p>
-      <p class="card__d" style="margin-bottom:16px">비워 두면 가입 페이지의 <b>정회원</b> 칸은 “곧 열어요” 안내와 오픈 알림만 보여줍니다. 링크가 생기면 붙여넣고 저장하세요 — 같은 자리에 결제 버튼이 바로 나갑니다. <b>지금은 Gumroad가 기본</b>이고, PayPal은 비워 두면 버튼이 나가지 않습니다.</p>
+      <p class="card__d" style="margin-bottom:16px">비워 두면 가입 페이지의 <b>정회원</b> 칸은 “곧 열어요” 안내와 오픈 알림만 보여줍니다. 링크가 생기면 붙여넣고 저장하세요 — 같은 자리에 결제 버튼이 바로 나갑니다. <b>지금은 Patreon이 기본</b>이고, 단회($15) 링크가 비어 있으면 그 자리에 “아직 준비 중” 한 줄이 남습니다.</p>
 
       <div class="field">
         <label for="cBetaClosed" style="display:flex;align-items:center;gap:10px">
@@ -392,6 +392,12 @@ ol.guide code{font-family:var(--mono);font-size:11.5px;background:var(--fill);pa
           <span>신년 레터 시범(테스트 멤버 무료) 접수 마감</span>
         </label>
         <p class="hint">선착순 <b>50명이 다 차면 체크하고 저장</b>하세요. 바로 신청서가 내려가고 정회원 결제 칸이 먼저 보입니다. 체크하지 않아도 <b>2026-12-25 23:59:59</b>(한국 시간)이 지나면 날짜로 자동 마감됩니다. 다시 열려면 체크를 풀고 저장하세요.</p>
+      </div>
+
+      <div class="field">
+        <label for="cPatreon">Patreon 멤버십 링크 (월 $13 정기구독)</label>
+        <input id="cPatreon" type="url" placeholder="https://www.patreon.com/OtherthanWorksMailClub/membership" autocomplete="off">
+        <p class="hint"><b>지금 기본 결제 수단</b>입니다. Patreon 크리에이터 페이지의 <b>멤버십</b> 주소를 그대로 붙여넣으면 정회원 칸에 “월 $13 정기구독 · Patreon” 버튼이 나갑니다. 등급 설정에서 <b>배송 주소 받기</b>를 꺼 두면 봉투를 보낼 주소를 못 받으니 켜 두세요.</p>
       </div>
 
       <div class="field">
@@ -1304,6 +1310,7 @@ ol.guide code{font-family:var(--mono);font-size:11.5px;background:var(--fill);pa
       var cfg = {};
       if (f) { try { cfg = JSON.parse(f.text) || {}; } catch (e) { cfg = {}; } }
       $('cGumroad').value = cfg.gumroad_url || '';
+      $('cPatreon').value = cfg.patreon_url || '';
       $('cBetaClosed').checked = cfg.beta_closed === true;
       $('cGumroadSingle').value = cfg.gumroad_single_url || '';
       $('cPayhip').value = cfg.payhip_url || '';
@@ -1325,6 +1332,7 @@ ol.guide code{font-family:var(--mono);font-size:11.5px;background:var(--fill);pa
       var cfg = {};
       if (f) { try { cfg = JSON.parse(f.text) || {}; } catch (e) { cfg = {}; } }
       cfg.gumroad_url = ($('cGumroad').value || '').trim();
+      cfg.patreon_url = ($('cPatreon').value || '').trim();
       cfg.beta_closed = !!($('cBetaClosed') && $('cBetaClosed').checked);
       if (cfg.beta_deadline === undefined) { cfg.beta_deadline = '2026-12-25T23:59:59+09:00'; }
       cfg.gumroad_single_url = ($('cGumroadSingle').value || '').trim();

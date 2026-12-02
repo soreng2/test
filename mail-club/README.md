@@ -14,13 +14,31 @@
 1. **가입 창은 페이지에 하나뿐.** `#member` 별도 섹션과 두 번째 이메일 폼(정회원 오픈 알림 자리)을 없앴습니다. 페이지 순서: 첫 화면 → 가입 창(봉투 사진 + 신청) → 안내 표(언제 / 주소 / 비용) → FAQ.
 2. **가입 창 맨 위에 회원 유형 선택 두 칸** (`#mt-beta` / `#mt-regular` 라디오). 창 안의 내용은 CSS(`:checked`)만으로 바뀌어 JavaScript가 없어도 동작합니다.
    - **테스트 멤버**(베타 기간 기본): 선착순 50명 무료 신년 레터 — 7문항 신청서(구글폼 `formResponse`, 숨은 iframe, 보내면 완료 카드).
-   - **정회원**: **월 $13 정기 구독 / 단회 $15** — 값과 구성 3줄. `gumroad_url`(정기)·`gumroad_single_url`(단회)·`paypal_url`(정기)·`paypal_single_url`(단회)·`payhip_url`(카드)이 모두 비어 있는 동안에는 "곧 열어요" 안내와 오픈 알림 한 줄(Waitlist 구글폼)만, 하나라도 채워지면 같은 자리에 결제 버튼이 나갑니다.
+   - **정회원**: **월 $13 정기 구독 / 단회 $15** — 값과 구성 3줄. `patreon_url`(정기)·`gumroad_url`(정기)·`gumroad_single_url`(단회)·`paypal_url`(정기)·`paypal_single_url`(단회)·`payhip_url`(카드)이 모두 비어 있는 동안에는 "곧 열어요" 안내와 오픈 알림 한 줄(Waitlist 구글폼)만, 하나라도 채워지면 같은 자리에 결제 버튼이 나갑니다. 정기 링크만 있고 단회 링크가 없으면 단회 자리에 "아직 준비 중" 한 줄(`#paySingleSoon`)이 남습니다.
 3. **안내 표가 고른 유형을 따라갑니다.** 테스트 멤버는 신년 발송 기준, 정회원은 25일 마감·26일 발송에 월 $13·단회 $15.
 4. **`data/config.json`** — `paypal_single_url`을 추가하고 `price_monthly_usd`를 13, `price_single_usd`를 15로 맞췄습니다(`price_archive_usd` 20은 그대로).
 5. **뺀 것** — `#member` plan 블록, 정회원 perks 섹션(내용은 정회원 탭의 3줄로 옮겼습니다), 이달의 드로잉 제안·정회원 발송 안내 섹션(소개 페이지에 같은 내용이 있습니다), '지난 호를 살 수 있나요' FAQ, kit 플랫레이 사진(가입 창의 봉투 사진과 겹칩니다).
    - **아직 남은 것**: `index.html` 히어로·FAQ와 `archive.html`은 **월 $15 · 지난 호 $20**으로 적혀 있습니다. 값이 $13 / $15로 정해졌으니 다음 정리 때 사이트 전체를 통일해야 합니다.
 
-> **결제 링크는 2026-12-02 밤에 다시 내렸습니다(오픈 알림 상태로 복귀).** 같은 날 저녁 Gumroad로 붙였던 정기($13)·단회($15) 링크를 `gumroad_url`·`gumroad_single_url` 두 칸에서 `""`으로 비웠습니다 — Gumroad 약관(`Things not allowed on Gumroad`)이 **실물 상품(Physical products)** 을 판매 제한 항목으로 명시하는데, 이 클럽은 실제 종이 편지를 우편으로 보내는 상품이라 그대로 두면 계정 정지 위험이 있기 때문입니다. 이제 정회원 탭은 **'정회원 · 준비 중'** 이고 결제 버튼 자리에 **오픈 알림(Waitlist)** 한 줄이 나갑니다 — 위 v11 2번 규칙 그대로, 링크가 비면 저절로 그렇게 됩니다. Gumroad 상품 페이지 자체는 손대지 않았습니다(사이트에서 링크만 뺐습니다). PayPal은 은행 연결에서 막혀 `""` 그대로이고, 실물 우편을 지원하는 결제 수단(패트리온·크티 등 검토 중)이 정해지면 관리자 **설정** 탭에 붙여넣는 순간 결제 버튼이 다시 나갑니다(`subscribe.html` → `#payRow`, `#regLabel`, `#faqRegEn`/`#faqRegKo`).
+> **결제 링크는 2026-12-02 밤에 다시 내렸습니다(오픈 알림 상태로 복귀).** 같은 날 저녁 Gumroad로 붙였던 정기($13)·단회($15) 링크를 `gumroad_url`·`gumroad_single_url` 두 칸에서 `""`으로 비웠습니다 — Gumroad 약관(`Things not allowed on Gumroad`)이 **실물 상품(Physical products)** 을 판매 제한 항목으로 명시하는데, 이 클럽은 실제 종이 편지를 우편으로 보내는 상품이라 그대로 두면 계정 정지 위험이 있기 때문입니다. 이제 정회원 탭은 **'정회원 · 준비 중'** 이고 결제 버튼 자리에 **오픈 알림(Waitlist)** 한 줄이 나갑니다 — 위 v11 2번 규칙 그대로, 링크가 비면 저절로 그렇게 됩니다. Gumroad 상품 페이지 자체는 손대지 않았습니다(사이트에서 링크만 뺐습니다). PayPal은 은행 연결에서 막혀 `""` 그대로이고, 실물 우편을 지원하는 결제 수단(패트리온·크티 등 검토 중)이 정해지면 관리자 **설정** 탭에 붙여넣는 순간 결제 버튼이 다시 나갑니다(`subscribe.html` → `#payRow`, `#regLabel`, `#faqRegEn`/`#faqRegKo`). → **같은 날 밤 Patreon으로 연결했습니다** — 아래 `Patreon 결제 연결 (2026-12-02 밤)` 항을 보세요.
+
+## Patreon 결제 연결 (2026-12-02 밤)
+
+Gumroad가 실물 배송 상품을 막아 링크를 내린 뒤, 정회원 결제를 **Patreon** 으로 붙였습니다.
+
+1. **`data/config.json` 에 `patreon_url` 추가** — `https://www.patreon.com/OtherthanWorksMailClub/membership` (Patreon 등급 `Other than Works Mail Club — Monthly`, 월 $13, 결제 단계에서 배송 주소 받기 켜짐). `gumroad_url`·`gumroad_single_url` 은 `" "` 아닌 `""` 그대로 두었습니다.
+2. **정회원 칸 첫 버튼이 '월 $13 정기구독 · Patreon'** — `#payRow` 맨 위에 나갑니다(다른 링크를 나중에 채우면 그 아래로 붙습니다). 단회($15) 링크가 없으므로 같은 자리에 `#paySingleSoon` 한 줄("한 통만 받는 단회 결제($15)는 아직 준비 중이에요…")이 나가고, 오픈 알림 대장(`#paySoon`)은 숨겨집니다.
+3. **상단 CTA 판단에도 patreon_url 포함** — `assets/issues.js` 의 `applyWaitlistCta()` 가 patreon_url 을 '결제 있음'으로 보지 않으면, 시범 발송이 끝나는 순간 상단 버튼이 '오픈 알림 받기'로 되돌아가 버리므로 함께 고쳤습니다.
+4. **관리자 설정에 Patreon 칸 추가** — `/admin` → 설정 → **Patreon 멤버십 링크**. 앞으로 주소가 바뀌면 여기서 붙여넣고 저장하면 됩니다.
+5. **Gumroad 상품 2종은 그대로 공개 상태입니다** — `otherthanworks.gumroad.com/l/mail-club-monthly`·`/l/mail-club-single`. 사이트에서 링크를 빼 두었을 뿐이고, 정지 위험을 없애려면 Gumroad에서 **비공개/초안으로 돌려 두는 것이 안전합니다**(소형 님 결정 필요).
+6. **Patreon은 국가에 따라 결제 단계에서 VAT를 더합니다** — 사이트의 "배송비 포함"은 그대로고, 나라별 세금은 FAQ의 관세 안내와 같은 성격입니다.
+7. **영수증·해지는 Patreon 계정에서** — 영수증의 멤버십 관리 링크나 메일 한 통으로 해지되고, 26일 발송 전이면 그달 금액을 환불합니다(Patreon에서 직접 환불).
+
+### 가입 창 손질 (2026-12-02 밤, 외부 검수 반영)
+
+1. **배송 지역 기본값을 비웠습니다.** `국내 (Korea)` 가 미리 찍혀 있으면 해외 손님이 그대로 보내기 쉬워, 아무것도 고르지 않은 상태로 열립니다. 고르지 않고 보내면 “배송 지역을 골라 주세요” 안내가 뜨고, 고르면 사라집니다(구글폼의 배송 지역 문항이 필수라 빈 채로 보내면 조용히 실패할 수 있어 보내기 전에 막습니다).
+2. **이메일을 필수로** — 라벨 `Email` + `required` + 스크립트 검증(형식). 발송일·봉투 안내가 메일로 가므로 빠지면 안 되는 칸이 되었습니다.
+3. **회원 유형을 바꾸면 머리글도 바뀝니다** — 테스트 멤버를 고른 동안은 “신년 레터 한 통, 무료로.”, 정회원을 고르면 “매달, 그림 편지 한 통.”으로 제목·소개·봉투 설명·`<title>`·설명 메타가 함께 바뀌고, 다시 테스트 멤버로 돌아오면 원래 문구로 되돌아갑니다(`snapshotHead()` / `restoreBetaHead()` / `regularHead()`).
 
 ## v10에서 달라진 것 (2026-12-02)
 
@@ -147,7 +165,7 @@ ChatGPT·Claude 감사를 합쳐 반영한 판입니다. **디자인 규칙(흰 
 이름 · 계신 곳 · 별점 · 호 · 내용 → (사진 선택) → **사이트에 올리기**. 손님이 사이트 폼으로 보낸 후기도 여기서 확인·정리합니다.
 
 ### 5) 설정 — 결제 링크
-**정기결제는 PayPal이 기본**입니다(Payhip 정기결제는 별도 Stripe 계정이 필요합니다). PayPal 구독 링크가 생기면 **설정** 탭에 붙여넣고 저장하세요. 그러면 `subscribe.html` 의 첫 버튼이 그 링크(PayPal)로 바뀌고, Payhip 링크가 있으면 옆에 ‘카드로 결제’ 버튼으로 붙습니다(둘 다 없으면 **“오픈 알림 신청”** 버튼이 나옵니다).
+**정기결제는 Patreon이 기본**입니다(2026-12-02 밤부터). `data/config.json` 의 `patreon_url` 에 멤버십 주소가 들어 있고, **설정** 탭의 **Patreon 멤버십 링크** 칸에서 바꿉니다. 붙여넣고 저장하면 `subscribe.html` 정회원 칸의 첫 버튼이 그 주소로 나갑니다. Gumroad·PayPal·Payhip 칸은 비워 두면 버튼이 나가지 않고, 채우면 Patreon 버튼 아래에 줄을 따라 붙습니다(모두 비면 **“오픈 알림 신청”** 버튼이 나옵니다).
 
 ## 데이터 형식
 
@@ -202,10 +220,12 @@ ChatGPT·Claude 감사를 합쳐 반영한 판입니다. **디자인 규칙(흰 
 
 ```json
 {
+  "patreon_url": "https://www.patreon.com/OtherthanWorksMailClub/membership",
   "gumroad_url": "",
   "gumroad_single_url": "",
   "payhip_url": "",
   "paypal_url": "",
+  "paypal_single_url": "",
   "review_webhook_url": "",
   "email": "mon.mut.friends@gmail.com",
   "instagram": "other.than.works",
@@ -252,7 +272,7 @@ ChatGPT·Claude 감사를 합쳐 반영한 판입니다. **디자인 규칙(흰 
 | 트랙 | 무엇 | 어디로 저장되나 |
 |---|---|---|
 | **테스트 멤버** (선착순 50명, 무료) | 2027 신년 카드·레터 무료 시범 발송 신청 — `#join` 구역의 7문항 폼(`#betaForm`) | 구글 설문지 `2027 신년카드 · 레터 시범 발송 신청서` → `formResponse` POST, 시트 `New Year Mail Test` |
-| **정회원** (월 US$13 정기 · 단회 $15, 준비 중) | 오픈 알림 한 줄(`#paySoon`) — 결제 링크가 들어오면 결제 버튼 2개(`#payRow`) | 지금은 없음(링크 비움) |
+| **정회원** (월 US$13 정기 · 단회 $15, 준비 중) | Patreon 결제 버튼(`#payRow`) — 정기 $13만 열려 있고 단회 $15는 ‘아직 준비 중’ 한 줄(`#paySingleSoon`) | Patreon 멤버십(배송 주소는 Patreon 결제 단계에서 받음) |
 
 - **구글폼 화면은 방문자에게 보이지 않습니다.** `#betaForm` 은 숨은 iframe(`#otwBetaSink`)을 `target` 으로 POST 하고, 보내면 페이지 안에서 완료 카드(`#betaOk`)로 바뀝니다. `entry.<id>` 와 라디오 `value` 는 `handoffs/💌-신년카드-베타-테스트-구글폼-생성/work/entry_map.json` 과 글자까지 같아야 합니다(폼에서 선택지 문구를 고치면 HTML 도 같이).
 - **자동 마감(2026-12-02 추가)은 `data/config.json` 두 값으로**:
@@ -261,7 +281,7 @@ ChatGPT·Claude 감사를 합쳐 반영한 판입니다. **디자인 규칙(흰 
   둘 중 하나라도 참이면 `assets/issues.js` 의 `betaClosed()` 가 마감으로 보고, 상단 CTA(`data-beta-cta`)를 `Subscribe / 구독하기` 로 바꾸며(`applyBetaCta()`), `subscribe.html` 은 테스트 멤버 탭·신청서·시범 안내 표·시범 FAQ 를 내리고 **정회원 결제 칸만** 남깁니다(머리글도 정회원 안내로 바뀜).
   설정을 못 읽거나 날짜가 깨져 있으면 **마감이 아닌 것**으로 봅니다 — 무료 신청 창이 그대로 보이는 쪽이 안전합니다.
   ⚠️ 별도 서버가 없으므로 **50명 도달을 세어 주는 자동화는 아직 없습니다.** 50번째 신청이 들어오면 관리자 설정 탭에서 체크 한 번, 그게 마감입니다. 날짜(12/25)는 체크를 잊어도 알아서 닫힙니다.
-- **예전 방식의 모드 전환도 그대로**: `"mode": "beta"` (지금) / `"waitlist"` (시범 발송을 손수 닫고 `#betaClosed` 안내 한 줄을 남김). `"beta": { "spots": 50, "form_action": "...", "iframe_name": "otwBetaSink" }` 로 폼 주소도 바꿀 수 있습니다. `gumroad_url`·`gumroad_single_url`·`paypal_url`·`payhip_url` 중 하나라도 채워지면 정회원 카드에 결제 버튼이 나오고 오픈 알림은 숨습니다.
+- **예전 방식의 모드 전환도 그대로**: `"mode": "beta"` (지금) / `"waitlist"` (시범 발송을 손수 닫고 `#betaClosed` 안내 한 줄을 남김). `"beta": { "spots": 50, "form_action": "...", "iframe_name": "otwBetaSink" }` 로 폼 주소도 바꿀 수 있습니다. `patreon_url`·`gumroad_url`·`gumroad_single_url`·`paypal_url`·`paypal_single_url`·`payhip_url` 중 하나라도 채워지면 정회원 카드에 결제 버튼이 나오고 오픈 알림은 숨습니다.
 - 배송 지역 라디오를 바꾸면 주소 칸 이름·안내·예시가 국내(도로명+우편번호) / 해외(영문 주소)로 바뀝니다.
 - 상단·히어로 CTA 는 6페이지 모두 베타 문구로 적혀 있고, `mode` 가 `waitlist` 로 돌아가면 `assets/issues.js` 가 오픈 알림 문구로 되돌립니다(`data-waitlist-cta`). 마감(`beta_closed`·`beta_deadline`)이면 `data-beta-cta` 쪽이 `Subscribe / 구독하기` 로 바꿉니다.
 - 가짜 잔여 인원 카운터는 넣지 않았습니다. "50" 은 정원 표시일 뿐, 실시간 숫자가 아닙니다.
@@ -291,7 +311,7 @@ python3 tools/build_standalone.py          # index-standalone.html 다시 만들
 
 ## 아직 남은 것
 
-1. **결제 연동** — PayPal 구독 링크 미연결. 그동안 가입 페이지는 **"오픈 알림 신청"**(화면 안 이메일 한 줄 → 구글 설문지)만 받습니다. 링크가 나오면 관리자 **설정** 탭에 붙여넣기만 하면 그 버튼으로 바뀝니다.
+1. **결제 연동 — 끝났습니다(2026-12-02 밤).** 정기(월 $13)는 **Patreon** 으로 받습니다(`patreon_url`). 단회($15)는 아직 준비 중이라 가입 페이지에 ‘아직 준비 중’ 한 줄만 나가고, 결제 수단이 정해지면 `gumroad_single_url`·`paypal_single_url` 같은 칸에 넣으면 그 자리에 버튼이 나갑니다.
 2. **로그인 잠금의 한계** — 정적 페이지라 소스를 보면 해시가 보입니다(비밀번호 자체는 없음). 사이트 내용은 공개 정보이고, 수정은 토큰이 있어야만 가능합니다.
 3. **인스타 핸들** — `@other.than.works` 임시.
 4. **후기 사진** — 공개 폼에는 사진 첨부가 없습니다(저장할 곳이 없어서). 사진 후기는 메일/DM으로 받아 관리자에서 올립니다.
