@@ -4,5 +4,12 @@
 <script>
 var q=new URLSearchParams(location.search);
 var w=parseInt(q.get('w')||'390',10), h=parseInt(q.get('h')||'900',10);
-var f=document.getElementById('f');f.width=w;f.height=h;f.src='../subscribe.html?vh=1#join';
+var sel=q.get('sel')||'regular', lang=q.get('lang')||'en', scroll=q.get('scroll')||'payRow';
+var f=document.getElementById('f');f.width=w;f.height=h;f.src='../subscribe.html?vh=2#join';
+f.onload=function(){
+  var d=f.contentDocument;
+  var r=d.getElementById(sel==='beta'?'mt-beta':'mt-regular'); if(r){r.checked=true;}
+  var l=d.getElementById(lang==='ko'?'lang-ko':'lang-en'); if(l){l.checked=true;}
+  var t=d.getElementById(scroll); if(t){t.scrollIntoView({block:'center'});}
+};
 </script></body></html>
