@@ -1102,3 +1102,6 @@ details p{padding:0 24px 20px 0;font-size:13.5px;line-height:1.7;color:var(--ink
   .bf__pair{grid-template-columns:1fr}
   .track__t{max-width:none}
 }
+
+/* 고정 헤더 아래로 앵커가 들어가지 않게 — 첫 화면 CTA 가 #join 으로 바로 내려옵니다 */
+#join,#member{scroll-margin-top:88px}
