@@ -26,7 +26,7 @@
 
 Gumroad가 실물 배송 상품을 막아 링크를 내린 뒤, 정회원 결제를 **Patreon** 으로 붙였습니다.
 
-1. **`data/config.json` 에 `patreon_url` 추가** — `https://www.patreon.com/OtherthanWorksMailClub/membership` (Patreon 등급 `Other than Works Mail Club — Monthly`, 월 $13, 결제 단계에서 배송 주소 받기 켜짐). `gumroad_url`·`gumroad_single_url` 은 `" "` 아닌 `""` 그대로 두었습니다.
+1. **`data/config.json` 에 `patreon_url` 추가** — `https://www.patreon.com/OtherthanWorksMailClub/membership` (Patreon 등급 `Other than Works Mail Club — Monthly`, 월 $13, 결제 단계에서 배송 주소 받기 켜짐). `gumroad_url`·`gumroad_single_url` 은 예전처럼 빈 값(`""`)으로 두었습니다.
 2. **정회원 칸 첫 버튼이 '월 $13 정기구독 · Patreon'** — `#payRow` 맨 위에 나갑니다(다른 링크를 나중에 채우면 그 아래로 붙습니다). 단회($15) 링크가 없으므로 같은 자리에 `#paySingleSoon` 한 줄("한 통만 받는 단회 결제($15)는 아직 준비 중이에요…")이 나가고, 오픈 알림 대장(`#paySoon`)은 숨겨집니다.
 3. **상단 CTA 판단에도 patreon_url 포함** — `assets/issues.js` 의 `applyWaitlistCta()` 가 patreon_url 을 '결제 있음'으로 보지 않으면, 시범 발송이 끝나는 순간 상단 버튼이 '오픈 알림 받기'로 되돌아가 버리므로 함께 고쳤습니다.
 4. **관리자 설정에 Patreon 칸 추가** — `/admin` → 설정 → **Patreon 멤버십 링크**. 앞으로 주소가 바뀌면 여기서 붙여넣고 저장하면 됩니다.
