@@ -5,8 +5,8 @@
     "form_action": "https://docs.google.com/forms/d/e/1FAIpQLSezUs5IN7CyT6WUZx-bBZwUJDUM44aJ7gfBES_S__VlSJyEnw/formResponse",
     "iframe_name": "otwBetaSink"
   },
-  "paypal_url": "https://www.paypal.com/webapps/billing/plans/subscribe?plan_id=P-9V323572WN746184DNMH2RJI",
-  "paypal_single_url": "https://www.paypal.com/ncp/payment/6XEA9NP2WQCEY",
+  "paypal_url": "",
+  "paypal_single_url": "",
   "payhip_url": "",
   "review_webhook_url": "",
   "email": "mon.mut.friends@gmail.com",

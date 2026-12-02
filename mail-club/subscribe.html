@@ -222,7 +222,7 @@
 
           <!-- ---------- 정회원 — 월 $13 정기 · 단회 $15 ---------- -->
           <div class="pane pane--regular" id="paneRegular">
-            <p class="label"><span class="t-en">Regular member · open now</span><span class="t-ko">정회원 · 신청 가능</span></p>
+            <p class="label" id="regLabel"><span class="t-en">Regular member · opening soon</span><span class="t-ko">정회원 · 준비 중</span></p>
 
             <div class="plan2">
               <p class="plan2__p">
@@ -323,7 +323,7 @@
         </details>
         <details>
           <summary><span class="t-en">Does the free beta make me a subscribing member?</span><span class="t-ko">무료로 신청하면 정회원이 되나요?</span></summary>
-          <p><span class="t-en">No. The beta is a one-off posting. The monthly club is $13 a month, or $15 for a single letter, and is open now — choose Regular member above to join.</span><span class="t-ko">아니요, 시범 발송은 한 번짜리예요. 정회원은 월 $13 정기 구독이나 단회 $15이고 지금 신청할 수 있어요. 위에서 정회원을 골라 주세요.</span></p>
+          <p><span class="t-en" id="faqRegEn">No. The beta is a one-off posting. The monthly club is $13 a month, or $15 for a single letter, and opens shortly — leave your email in the open-notice box and you will hear first.</span><span class="t-ko" id="faqRegKo">아니요, 시범 발송은 한 번짜리예요. 정회원은 월 $13 정기 구독이나 단회 $15이고 곧 열어요. 오픈 알림 칸에 이메일을 남겨 주시면 가장 먼저 알려드릴게요.</span></p>
         </details>
         <details>
           <summary><span class="t-en">Is postage really included?</span><span class="t-ko">배송비가 정말 포함인가요?</span></summary>
@@ -473,6 +473,16 @@ function langMeta(lang) {
       if (made) {
         row.hidden = false;
         if (soon) { soon.hidden = true; }
+        /* 결제 링크가 들어오면 '준비 중' 문구를 '신청 가능'으로 되돌립니다 */
+        var rl = document.getElementById('regLabel');
+        if (rl) {
+          var rlEn = rl.querySelector('.t-en'), rlKo = rl.querySelector('.t-ko');
+          if (rlEn) { rlEn.textContent = 'Regular member · open now'; }
+          if (rlKo) { rlKo.textContent = '정회원 · 신청 가능'; }
+        }
+        var fe = document.getElementById('faqRegEn'), fk = document.getElementById('faqRegKo');
+        if (fe) { fe.textContent = 'No. The beta is a one-off posting. The monthly club is $13 a month, or $15 for a single letter, and is open now — choose Regular member above to join.'; }
+        if (fk) { fk.textContent = '아니요, 시범 발송은 한 번짜리예요. 정회원은 월 $13 정기 구독이나 단회 $15이고 지금 신청할 수 있어요. 위에서 정회원을 골라 주세요.'; }
       }
     }
 
