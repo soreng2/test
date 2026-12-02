@@ -227,6 +227,21 @@ ChatGPT·Claude 감사를 합쳐 반영한 판입니다. **디자인 규칙(흰 
 - `[hidden]` 은 `display:none !important` 로 잡아 두었습니다(flex 카드가 hidden 을 무시하지 않도록).
 - 사진 캡션의 `.t-en` / `.t-ko` 에는 **`display` 규칙을 새로 주지 마세요** — `.page .t-ko{display:none}` 을 이겨서 두 언어가 같이 보입니다. (`.blk` 만 예외로 `#lang-ko:checked~.page` 로 명시해 두었습니다.) 스튜디오·가게 사진도 그 규칙을 그대로 따릅니다.
 
+## 테스트 멤버 (2027 신년 레터 무료 시범) — 2026-12-02
+
+가입 페이지(`subscribe.html`)는 지금 **두 트랙**입니다.
+
+| 트랙 | 무엇 | 어디로 저장되나 |
+|---|---|---|
+| **테스트 멤버** (선착순 50명, 무료) | 2027 신년 카드·레터 무료 시범 발송 신청 — `#join` 구역의 7문항 폼(`#betaForm`) | 구글 설문지 `2027 신년카드 · 레터 시범 발송 신청서` → `formResponse` POST, 시트 `New Year Mail Test` |
+| **정회원** (월 US$15 정기구독, 곧 오픈) | 오픈 알림 한 줄(`#wlForm`) 또는 결제 버튼 | 구글 설문지 Waitlist / PayPal·Payhip 링크 |
+
+- **구글폼 화면은 방문자에게 보이지 않습니다.** `#betaForm` 은 숨은 iframe(`#otwBetaSink`)을 `target` 으로 POST 하고, 보내면 페이지 안에서 완료 카드(`#betaOk`)로 바뀝니다. `entry.<id>` 와 라디오 `value` 는 `handoffs/💌-신년카드-베타-테스트-구글폼-생성/work/entry_map.json` 과 글자까지 같아야 합니다(폼에서 선택지 문구를 고치면 HTML 도 같이).
+- **모드 전환은 `data/config.json` 한 곳에서**: `"mode": "beta"` (지금) / `"waitlist"` (시범 발송 마감 → 신청 폼을 감추고 `#betaClosed` 안내). `"beta": { "spots": 50, "form_action": "...", "iframe_name": "otwBetaSink" }` 로 폼 주소도 바꿀 수 있습니다. `paypal_url`/`payhip_url` 이 채워지면 정회원 카드에 결제 버튼이 나오고 오픈 알림은 숨습니다.
+- 배송 지역 라디오를 바꾸면 주소 칸 이름·안내·예시가 국내(도로명+우편번호) / 해외(영문 주소)로 바뀝니다.
+- 상단·히어로 CTA(`data-waitlist-cta`)는 6페이지 모두 베타 문구로 적혀 있고, `mode` 가 `waitlist` 로 돌아가면 `assets/issues.js` 가 오픈 알림 문구로 되돌립니다.
+- 가짜 잔여 인원 카운터는 넣지 않았습니다. "50" 은 정원 표시일 뿐, 실시간 숫자가 아닙니다.
+
 ## 검증
 
 ```bash

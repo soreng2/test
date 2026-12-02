@@ -1,4 +1,10 @@
 {
+  "mode": "beta",
+  "beta": {
+    "spots": 50,
+    "form_action": "https://docs.google.com/forms/d/e/1FAIpQLSezUs5IN7CyT6WUZx-bBZwUJDUM44aJ7gfBES_S__VlSJyEnw/formResponse",
+    "iframe_name": "otwBetaSink"
+  },
   "payhip_url": "",
   "paypal_url": "",
   "review_webhook_url": "",
