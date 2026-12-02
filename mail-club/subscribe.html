@@ -578,6 +578,10 @@ function langMeta(lang) {
         for (var i = 0; i < regions.length; i++) { if (regions[i].checked) { return regions[i].value; } }
         return '국내 (Korea)';
       }
+      function isKo() {
+        var ko = document.getElementById('lang-ko');
+        return !!(ko && ko.checked);
+      }
       function reviewPicked() {
         for (var i = 0; i < reviews.length; i++) { if (reviews[i].checked) { return true; } }
         return false;
@@ -589,13 +593,17 @@ function langMeta(lang) {
         if (out) {
           if (addrLEn) { addrLEn.textContent = 'Shipping address in English (with postal code)'; }
           if (addrLKo) { addrLKo.textContent = '받으실 주소 — 영문 (우편번호 포함)'; }
-          addrEl.placeholder = 'Full name\nStreet address\nCity, State / Province\nPostal code\nCountry';
+          addrEl.placeholder = isKo()
+            ? '받는 분 영문 이름\n도로명 주소\n도시, 주 / 도\n우편번호\n국가명'
+            : 'Full name\nStreet address\nCity, State / Province\nPostal code\nCountry';
           if (addrHEn) { addrHEn.textContent = 'In English, please: full name, street, city and state, postal code and country.'; }
           if (addrHKo) { addrHKo.textContent = '영문으로 적어 주세요 — 받는 분 영문 이름, 도로명, 도시·주, 우편번호, 국가명.'; }
         } else {
           if (addrLEn) { addrLEn.textContent = 'Shipping address (with postal code)'; }
           if (addrLKo) { addrLKo.textContent = '받으실 주소 (우편번호 포함)'; }
-          addrEl.placeholder = '예) 경기도 양주시 평화로 1234, 11400\n동·호수까지 적어 주세요';
+          addrEl.placeholder = isKo()
+            ? '예) 경기도 양주시 평화로 1234, 11400\n동·호수까지 적어 주세요'
+            : 'e.g. 1234 Pyeonghwa-ro, Yangju-si, Gyeonggi-do 11400\nInclude the unit number';
           if (addrHEn) { addrHEn.textContent = 'Street address and postal code, please.'; }
           if (addrHKo) { addrHKo.textContent = '도로명 주소와 우편번호를 함께 적어 주세요.'; }
         }
@@ -603,6 +611,10 @@ function langMeta(lang) {
       for (var ri = 0; ri < regions.length; ri++) {
         regions[ri].addEventListener('change', syncAddr);
       }
+      /* 언어를 바꾸면 주소 예시도 그 언어로 */
+      document.addEventListener('change', function (e) {
+        if (e.target && e.target.name === 'lang') { syncAddr(); }
+      });
       syncAddr();
 
       function mark(el, bad) {
