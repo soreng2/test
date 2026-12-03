@@ -256,7 +256,7 @@
 <script>
 (function () {
   'use strict';
-  var S = { me: null, student: null, bookings: [], classes: [], tab: 'mine', busy: false };
+  var S = { me: null, student: null, bookings: [], classes: [], tab: 'mine', busy: false, loaded: false };
   var $ = function (id) { return document.getElementById(id); };
 
   /* ---------- 토스트 ---------- */
@@ -360,6 +360,7 @@
     $('loginView').hidden = true;
     $('homeView').hidden = false;
     $('demoBanner').innerHTML = OTW.mode === 'demo' ? demoBannerHtml() : '';
+    $('classList').innerHTML = '<div class="empty">수업 일정을 불러오는 중…</div>';
     renderTicket();
     renderMy();
     renderClasses();
@@ -445,6 +446,7 @@
 
   function renderClasses() {
     var s = S.student;
+    if (!S.loaded) { $('classList').innerHTML = '<div class="empty">수업 일정을 불러오는 중…</div>'; return; }
     var mine = myClassIds();
     var bookedTimes = {};
     (S.bookings || []).forEach(function (b) {
@@ -516,6 +518,7 @@
   function loadSchedule() {
     OTW.call('schedule', {}).then(function (r) {
       S.classes = (r && r.classes) || [];
+      S.loaded = true;
       renderClasses();
     }).catch(function () {});
   }
