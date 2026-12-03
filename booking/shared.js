@@ -207,10 +207,10 @@
     return 'B' + Date.now().toString(36).toUpperCase() + Math.floor(Math.random() * 90 + 10);
   }
   function fail(code, message) { return { ok: false, error: code, message: message }; }
-  function sameTrack(group, className) {
-    group = String(group || ''); className = String(className || '');
-    if (group.indexOf('정규') >= 0) return className.indexOf('정규') >= 0;
-    if (group.indexOf('빈티지') >= 0) return className.indexOf('빈티지') >= 0;
+  function sameTrackName(a, b) {
+    a = String(a || ''); b = String(b || '');
+    if (a.indexOf('정규') >= 0) return b.indexOf('정규') >= 0;
+    if (a.indexOf('빈티지') >= 0) return b.indexOf('빈티지') >= 0;
     return true;
   }
   function findStudent(st, name, pin) {
@@ -313,7 +313,7 @@
       if (!k) return fail('no_class', '옮겨갈 수업을 찾지 못했어요.');
       if (k.classId === b.classId) return fail('same_class', '지금 예약한 수업이에요.');
       if (dtStr(k.date, k.time) <= nowStr()) return fail('past', '이미 지난 수업으로는 옮길 수 없어요.');
-      if (!sameTrack(s.group, k.name)) return fail('wrong_class', '날짜 변경은 같은 과정(반)의 수업끼리만 할 수 있어요.');
+      if (!sameTrackName(b.className, k.name)) return fail('wrong_class', '날짜 변경은 같은 과정(반)의 수업끼리만 할 수 있어요.');
       for (i = 0; i < st.bookings.length; i++) {
         var o = st.bookings[i];
         if (o.name !== s.name || o.pin !== s.pin || OCCUPY.indexOf(o.status) < 0) continue;
