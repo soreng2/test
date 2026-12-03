@@ -115,7 +115,7 @@
         classes.push(mkClass('D' + d.replace(/-/g, '') + '1000', d, '10:00', '정규반 · 토 오전', 6));
       } else if (w === '수') {
         classes.push(mkClass('D' + d.replace(/-/g, '') + '1000', d, '10:00', '정규반 · 수 오전 (신규)', 6));
-        classes.push(mkClass('D' + d.replace(/-/g, '') + '2030', d, '20:30', '12월 빈티지 온라인반', 10));
+        if (i < 22) classes.push(mkClass('D' + d.replace(/-/g, '') + '2030', d, '20:30', '12월 빈티지 온라인반', 10));
       }
     }
     // 데모 예약 2건
@@ -207,6 +207,12 @@
     return 'B' + Date.now().toString(36).toUpperCase() + Math.floor(Math.random() * 90 + 10);
   }
   function fail(code, message) { return { ok: false, error: code, message: message }; }
+  function sameTrack(group, className) {
+    group = String(group || ''); className = String(className || '');
+    if (group.indexOf('정규') >= 0) return className.indexOf('정규') >= 0;
+    if (group.indexOf('빈티지') >= 0) return className.indexOf('빈티지') >= 0;
+    return true;
+  }
   function findStudent(st, name, pin) {
     name = String(name || '').trim();
     pin = String(pin || '').replace(/\D/g, '');
@@ -307,6 +313,7 @@
       if (!k) return fail('no_class', '옮겨갈 수업을 찾지 못했어요.');
       if (k.classId === b.classId) return fail('same_class', '지금 예약한 수업이에요.');
       if (dtStr(k.date, k.time) <= nowStr()) return fail('past', '이미 지난 수업으로는 옮길 수 없어요.');
+      if (!sameTrack(s.group, k.name)) return fail('wrong_class', '날짜 변경은 같은 과정(반)의 수업끼리만 할 수 있어요.');
       for (i = 0; i < st.bookings.length; i++) {
         var o = st.bookings[i];
         if (o.name !== s.name || o.pin !== s.pin || OCCUPY.indexOf(o.status) < 0) continue;

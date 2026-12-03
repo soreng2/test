@@ -281,6 +281,9 @@
     $('sheetBg').className = 'sheet-bg';
     $('sheet').className = 'sheet';
     sheetOn = false;
+    setTimeout(function () {
+      if (!sheetOn) { $('sheetBody').innerHTML = ''; $('sheetFoot').innerHTML = ''; }
+    }, 260);
   }
   $('sheetBg').addEventListener('click', closeSheet);
 
@@ -429,6 +432,13 @@
     return ids;
   }
 
+  function sameTrack(c) {
+    var g = (S.student && S.student.group) || '';
+    if (g.indexOf('정규') >= 0) return String(c.name).indexOf('정규') >= 0;
+    if (g.indexOf('빈티지') >= 0) return String(c.name).indexOf('빈티지') >= 0;
+    return true;
+  }
+
   function renderClasses() {
     var s = S.student;
     var mine = myClassIds();
@@ -444,7 +454,7 @@
     for (var i = 0; i < tabs.length; i++) tabs[i].className = 'tab' + (tabs[i].getAttribute('data-tab') === S.tab ? ' on' : '');
     $('slotHint').textContent = hasDefault ? '기본 ' + s.defaultSlot : '';
 
-    var list = (S.classes || []).filter(function (c) { return !c.started; });
+    var list = (S.classes || []).filter(function (c) { return !c.started && sameTrack(c); });
     if (S.tab === 'mine' && hasDefault) {
       var ds = String(s.defaultSlot).trim();
       var parts = ds.split(/\s+/);
@@ -591,6 +601,7 @@
     });
     var cands = (S.classes || []).filter(function (c) {
       if (c.started) return false;
+      if (!sameTrack(c)) return false;
       if (c.classId === b.classId) return false;
       if (mine[c.classId]) return false;
       if (bookedTimes[c.date + ' ' + c.time]) return false;
@@ -618,7 +629,7 @@
 
     openSheet({
       title: '어느 날짜로 옮길까요?',
-      desc: '다른 요일·다른 주도 모두 고를 수 있어요.',
+      desc: '같은 수업의 다른 요일·다른 주로 옮길 수 있어요.',
       body: body,
       foot: '<button class="btn ghost" type="button" data-act="close-sheet">닫기</button>'
     });
