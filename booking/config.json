@@ -1,0 +1,7 @@
+{
+  "studio": "아더댄웍스",
+  "appsScriptUrl": "",
+  "adminKey": "",
+  "note": "appsScriptUrl 에 Apps Script 웹앱 주소(https://script.google.com/macros/s/..../exec)를 넣으면 실제 시트와 연결됩니다. 비어 있으면 데모 모드로 동작합니다.",
+  "updatedAt": "2026-12-03"
+}
