@@ -8,7 +8,7 @@
   var OTW = {};
   var CFG = { url: '', adminKey: '' };
   var LS_USER = 'otw_booking_user';
-  var LS_DEMO = 'otw_booking_demo_v1';
+  var LS_DEMO = 'otw_booking_demo_v2';
 
   /* ---------- 날짜 ---------- */
   function p2(n) { n = String(n); return n.length < 2 ? '0' + n : n; }
