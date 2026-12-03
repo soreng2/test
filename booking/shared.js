@@ -8,7 +8,7 @@
   var OTW = {};
   var CFG = { url: '', adminKey: '' };
   var LS_USER = 'otw_booking_user';
-  var LS_DEMO = 'otw_booking_demo_v2';
+  var LS_DEMO = 'otw_booking_demo_v3';
 
   /* ---------- 날짜 ---------- */
   function p2(n) { n = String(n); return n.length < 2 ? '0' + n : n; }
@@ -114,7 +114,7 @@
       } else if (w === '토') {
         classes.push(mkClass('D' + d.replace(/-/g, '') + '1000', d, '10:00', '정규반 · 토 오전', 6));
       } else if (w === '수') {
-        classes.push(mkClass('D' + d.replace(/-/g, '') + '1000', d, '10:00', '정규반 · 수 오전 (신규)', 6));
+        if (d.slice(0, 7) > '2026-12') classes.push(mkClass('D' + d.replace(/-/g, '') + '1000', d, '10:00', '정규반 · 수 오전 (신규)', 6));
         if (i < 22) classes.push(mkClass('D' + d.replace(/-/g, '') + '2030', d, '20:30', '12월 빈티지 온라인반', 10));
       }
     }

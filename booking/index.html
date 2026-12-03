@@ -147,6 +147,10 @@
   .pick .nm{font-size:13px;font-weight:600}
   .pick .sub{font-size:11px;color:var(--muted);margin-top:2px}
   .pick .go{margin-left:auto;font-size:11.5px;color:var(--green);font-weight:600}
+  .days{display:flex;gap:6px;margin:0 0 4px;overflow:auto;padding-bottom:2px}
+  .daychip{border:1px solid var(--line);background:var(--paper);color:var(--ink-2);font-family:inherit;font-size:12px;font-weight:600;
+           padding:7px 12px;border-radius:20px;cursor:pointer;white-space:nowrap}
+  .daychip.on{background:var(--green);border-color:var(--green);color:#fff}
 
   /* ---------- 토스트 ---------- */
   .toast{
@@ -248,7 +252,7 @@
 </div>
 <div class="toast" id="toast"></div>
 
-<script src="shared.js?v=2"></script>
+<script src="shared.js?v=3"></script>
 <script>
 (function () {
   'use strict';
@@ -528,8 +532,22 @@
     if (act === 'absent') return onAbsent(id);
     if (act === 'move') return onMove(id);
     if (act === 'do-move') return onDoMove(el.getAttribute('data-booking'), id);
+    if (act === 'dayfilter') return filterDay(el);
     if (act === 'close-sheet') return closeSheet();
   });
+
+  function filterDay(btn) {
+    var day = btn.getAttribute('data-day');
+    var chips = document.querySelectorAll('#sheetBody .daychip');
+    for (var i = 0; i < chips.length; i++) chips[i].className = 'daychip' + (chips[i].getAttribute('data-day') === day ? ' on' : '');
+    var picks = document.querySelectorAll('#sheetBody .pick');
+    for (var j = 0; j < picks.length; j++) {
+      var show = (day === 'all' || picks[j].getAttribute('data-day') === day);
+      picks[j].style.display = show ? '' : 'none';
+    }
+    var divs = document.querySelectorAll('#sheetBody .mdiv');
+    for (var k = 0; k < divs.length; k++) divs[k].style.display = (day === 'all') ? '' : 'none';
+  }
 
   function findBooking(id) {
     return (S.bookings || []).filter(function (b) { return b.bookingId === id; })[0];
@@ -616,11 +634,21 @@
     if (!cands.length) {
       body += '<div class="empty">지금은 옮길 수 있는 다른 날짜가 없어요.</div>';
     } else {
+      var dows = [];
+      cands.forEach(function (c) { if (dows.indexOf(c.dow) < 0) dows.push(c.dow); });
+      if (dows.length > 1) {
+        body += '<div class="days">';
+        body += '<button class="daychip on" type="button" data-act="dayfilter" data-day="all">전체</button>';
+        dows.forEach(function (w) {
+          body += '<button class="daychip" type="button" data-act="dayfilter" data-day="' + esc(w) + '">' + esc(w) + '요일</button>';
+        });
+        body += '</div>';
+      }
       var lastMonth = '';
       cands.forEach(function (c) {
         var month = c.date.slice(0, 7);
         if (month !== lastMonth) { body += '<div class="mdiv">' + Number(c.date.slice(5, 7)) + '월</div>'; lastMonth = month; }
-        body += '<button class="pick" type="button" data-act="do-move" data-booking="' + b.bookingId + '" data-id="' + c.classId + '">' +
+        body += '<button class="pick" type="button" data-day="' + esc(c.dow) + '" data-act="do-move" data-booking="' + b.bookingId + '" data-id="' + c.classId + '">' +
           '<div class="when"><span class="md">' + OTW.md(c.date) + '</span><span class="dow">' + esc(c.dow) + '</span><span class="tm">' + esc(c.time) + '</span></div>' +
           '<div><div class="nm">' + esc(c.name) + '</div><div class="sub">' + c.remain + '자리 남음</div></div>' +
           '<span class="go">선택</span></button>';
