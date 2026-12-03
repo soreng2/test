@@ -196,7 +196,7 @@
           '<span class="nm">' + esc(c.name) + ' (' + esc(c.dow) + ')</span>' +
           '<span class="cnt' + (full ? ' full' : '') + '">' + c.booked + '/' + c.cap + '명</span>' +
         '</div>';
-      if (!active.length) {
+      if (!c.roster.length) {
         html += '<div class="rs"><div class="who"><div class="st">예약자가 없어요.</div></div></div>';
       }
       c.roster.forEach(function (p) {
